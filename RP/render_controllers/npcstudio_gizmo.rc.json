@@ -20,7 +20,7 @@
      "root": true
     },
     {
-     "center": "query.property('npcstudio:gmode') == 0 || query.property('npcstudio:gmode') == 1"
+     "center": "query.property('npcstudio:gmode') == 0 || query.property('npcstudio:gmode') == 1 || query.property('npcstudio:gmode') == 4"
     },
     {
      "select": "query.property('npcstudio:gmode') == 2"
@@ -41,6 +41,12 @@
      "rot_x_dim": "query.property('npcstudio:gmode') == 1 && !(query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 1)"
     },
     {
+     "scale_x": "query.property('npcstudio:gmode') == 4 && (query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 1)"
+    },
+    {
+     "scale_x_dim": "query.property('npcstudio:gmode') == 4 && !(query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 1)"
+    },
+    {
      "move_y": "query.property('npcstudio:gmode') == 0 && (query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 2)"
     },
     {
@@ -53,6 +59,12 @@
      "rot_y_dim": "query.property('npcstudio:gmode') == 1 && !(query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 2)"
     },
     {
+     "scale_y": "query.property('npcstudio:gmode') == 4 && (query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 2)"
+    },
+    {
+     "scale_y_dim": "query.property('npcstudio:gmode') == 4 && !(query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 2)"
+    },
+    {
      "move_z": "query.property('npcstudio:gmode') == 0 && (query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 3)"
     },
     {
@@ -63,6 +75,12 @@
     },
     {
      "rot_z_dim": "query.property('npcstudio:gmode') == 1 && !(query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 3)"
+    },
+    {
+     "scale_z": "query.property('npcstudio:gmode') == 4 && (query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 3)"
+    },
+    {
+     "scale_z_dim": "query.property('npcstudio:gmode') == 4 && !(query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 3)"
     }
    ]
   },
@@ -85,7 +103,7 @@
      "root": true
     },
     {
-     "center": "query.property('npcstudio:gmode') == 0 || query.property('npcstudio:gmode') == 1"
+     "center": "query.property('npcstudio:gmode') == 0 || query.property('npcstudio:gmode') == 1 || query.property('npcstudio:gmode') == 4"
     },
     {
      "select": "query.property('npcstudio:gmode') == 2"
@@ -106,6 +124,12 @@
      "rot_x_dim": "query.property('npcstudio:gmode') == 1 && !(query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 1)"
     },
     {
+     "scale_x": "query.property('npcstudio:gmode') == 4 && (query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 1)"
+    },
+    {
+     "scale_x_dim": "query.property('npcstudio:gmode') == 4 && !(query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 1)"
+    },
+    {
      "move_y": "query.property('npcstudio:gmode') == 0 && (query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 2)"
     },
     {
@@ -118,6 +142,12 @@
      "rot_y_dim": "query.property('npcstudio:gmode') == 1 && !(query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 2)"
     },
     {
+     "scale_y": "query.property('npcstudio:gmode') == 4 && (query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 2)"
+    },
+    {
+     "scale_y_dim": "query.property('npcstudio:gmode') == 4 && !(query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 2)"
+    },
+    {
      "move_z": "query.property('npcstudio:gmode') == 0 && (query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 3)"
     },
     {
@@ -128,6 +158,12 @@
     },
     {
      "rot_z_dim": "query.property('npcstudio:gmode') == 1 && !(query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 3)"
+    },
+    {
+     "scale_z": "query.property('npcstudio:gmode') == 4 && (query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 3)"
+    },
+    {
+     "scale_z_dim": "query.property('npcstudio:gmode') == 4 && !(query.property('npcstudio:gaxis') == 0 || query.property('npcstudio:gaxis') == 3)"
     }
    ]
   }

@@ -793,9 +793,37 @@ def tools():
     finish([(h, PAL["gray"]), (w, PAL["cyan"])], "tools")
 
 
+@icon
+def magnet():
+    """Gizmo Snap (like the Java editor's magnet button)."""
+    m, d = mask()
+    d.arc([5, 4, 27, 26], 180, 360, fill=255, width=7)
+    d.rectangle([5, 14, 11, 24], fill=255)
+    d.rectangle([21, 14, 27, 24], fill=255)
+    tips, dt = mask()
+    dt.rectangle([5, 23, 11, 28], fill=255)
+    dt.rectangle([21, 23, 27, 28], fill=255)
+    finish([(m, PAL["red"]), (tips, PAL["white"])], "magnet")
+
+
+@icon
+def settings():
+    """Gizmo Options: a gear."""
+    m, d = mask()
+    for k in range(8):
+        a = math.radians(k * 45)
+        cx, cy = 16 + math.cos(a) * 11, 16 + math.sin(a) * 11
+        d.rectangle([cx - 3, cy - 3, cx + 3, cy + 3], fill=255)
+    d.ellipse([6, 6, 26, 26], fill=255)
+    hole, dh = mask()
+    dh.ellipse([12, 12, 20, 20], fill=255)
+    finish([(ImageChops.subtract(m, hole), PAL["gray"])], "settings")
+
+
 ITEM_ICONS = {  # hotbar tool item -> icon it reuses
     "tool_select": "tool_select", "tool_rotate": "turn", "tool_move": "move", "tool_axis": "tool_axis",
     "tool_undo": "undo", "tool_reset": "clear", "tool_done": "done",
+    "tool_scale": "scale", "tool_snap": "magnet", "tool_options": "settings",
 }
 
 SKIN_FILES = ["steve", "alex", "dream", "technoblade", "warden", "soldier", "knight", "mage", "assassin", "noxeelmc", "mercenary", "scientist"]  # custom slot heads: tools/make_custom.py

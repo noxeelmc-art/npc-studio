@@ -181,13 +181,14 @@ export const CHAPTERS = [
     icon: "gizmo",
     pages: [
       P("gizmo", "Pose Mode (Gizmo)", [
-        "Your hotbar turns into a toolbar:",
-        "§e1 Select§f — just look at a body part to pick it.",
-        "§b2 Rotate§f / §63 Move§f — look around to turn or move it.",
-        "§f4 Axis§f — Free, or lock to §cX§f, §aY§f or §9Z§f.",
-        "§f5 Undo  6 Reset part  9 Done",
+        "Your hotbar turns into a toolbar, like Blender:",
+        "§e1 Select§f — look at a body part, at an NPC's §ffeet§f (the whole NPC) or at an FX Lab effect.",
+        "§62 Move§f / §b3 Rotate§f / §d4 Scale§f — look around and it follows your view.",
+        "§f5 Axis§f — Free, or lock to §cX§f, §aY§f or §9Z§f.  §f6 Snap§f — jump in steps.",
+        "§f7 Undo  8 Options  9 Done",
+        "§7Options: Local / Global axes, snap steps, speed, exact numbers, duplicate, reset, drop to ground, cancel.",
         "",
-        "§aSneak§f = done, §cJump§f = cancel everything.",
+        "§7Frozen mode (Walk off): §aSneak§7 = done, §cJump§7 = cancel.",
         "§7The live numbers show in the top-right corner. Your hotbar items come back when you finish."
       ]),
       P("pose_preset", "Pose Library", [

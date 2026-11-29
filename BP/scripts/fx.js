@@ -16,10 +16,12 @@ import { FX_ID, FX_FAMILY, FX_KINDS } from "./fxdata.js";
 import { getSelection, isHurt, setHurt, isFrozen, setFrozen } from "./selection.js";
 import { getScale } from "./rig.js";
 import { isOnFire, setOnFire } from "./extras.js";
+import { startFxGizmo } from "./poseEditor.js";
 
 const KIND = new Map(FX_KINDS.map((k) => [k.id, k]));
 const BY_KEY = new Map(FX_KINDS.map((k) => [k.key, k]));
 const PARENT = "npcstudio:fx_parent";
+export const FX_PARENT = PARENT;
 const TRAIL = "npcstudio:fx_trail";
 const ANCHOR = "npcstudio:fx_anchor";
 const OFFSET = "npcstudio:fx_off";
@@ -67,10 +69,10 @@ const setP = (e, n, v) => {
 };
 export const fxKind = (e) => KIND.get(Number(prop(e, "fx_kind", 0)));
 export const isFx = (e) => e?.typeId === FX_ID;
-function readFx(e) {
+export function readFx(e) {
   return { kind: Number(prop(e, "fx_kind", 0)), var: Number(prop(e, "fx_var", 0)), yaw: Number(prop(e, "fx_yaw", 0)), pitch: Number(prop(e, "fx_pitch", 0)), scale: Number(prop(e, "fx_scale", 1)) };
 }
-function writeFx(e, o) {
+export function writeFx(e, o) {
   if (o.kind !== undefined) setP(e, "fx_kind", o.kind);
   if (o.var !== undefined) setP(e, "fx_var", clamp(Math.round(o.var), 0, 31));
   if (o.yaw !== undefined) setP(e, "fx_yaw", clamp(((((o.yaw + 180) % 360) + 360) % 360) - 180, -180, 180));
@@ -89,7 +91,7 @@ function spawnRaw(dim, loc, o) {
 }
 
 // ---------- trails (and the sonic boom's ring line) ----------
-function childrenOf(fx) {
+export function childrenOf(fx) {
   try {
     return fx.dimension.getEntities({ type: FX_ID, location: fx.location, maxDistance: 64 }).filter((c) => c.getDynamicProperty(PARENT) === fx.id);
   } catch {
@@ -97,7 +99,7 @@ function childrenOf(fx) {
   }
 }
 /** Rebuild the trail behind a projectile (or the rings in front of a sonic boom). */
-function rebuildChain(fx) {
+export function rebuildChain(fx) {
   for (const c of childrenOf(fx)) c.remove();
   const o = readFx(fx), k = KIND.get(o.kind);
   const n = Number(fx.getDynamicProperty(TRAIL) ?? 0);
@@ -223,11 +225,17 @@ export function openFxMenu(player, back) {
   const where = npc ? `§7On §f${npc.nameTag || "the NPC"}§7.` : "§7At the spot you look at. Look at an NPC to put effects on it.";
   const m = menu("FX Lab", `§7Frozen vanilla effects for your shots. ${where}`).reopen(self);
   m.section("proj", "Projectiles", "textures/items/arrow");
-  for (const k of FX_KINDS.filter((x) => x.group === "proj")) m.btn(k.name, pic(k), () => (spawnFx(player, k.key), self()));
+  const place = (key, opts) => {
+    const onNpc = !opts?.noNpc && !!npc;
+    const fx = spawnFx(player, key, opts);
+    if (fx) startFxGizmo(player, fx, self, onNpc ? "select" : "pos");
+    else self();
+  };
+  for (const k of FX_KINDS.filter((x) => x.group === "proj")) m.btn(k.name, pic(k), () => place(k.key, { noNpc: true }));
   m.btn("Arrow Rain", "textures/items/arrow", () => (arrowRain(player), self()));
   m.section("fx", "Effects", ICON("particle"));
-  for (const k of FX_KINDS.filter((x) => x.group === "fx")) m.btn(k.name, pic(k), () => (spawnFx(player, k.key), self()));
-  m.btn("Sonic Boom", "textures/items/echo_shard", () => (spawnFx(player, "sonic1", { noNpc: true }), self()));
+  for (const k of FX_KINDS.filter((x) => x.group === "fx")) m.btn(k.name, pic(k), () => place(k.key));
+  m.btn("Sonic Boom", "textures/items/echo_shard", () => place("sonic1", { noNpc: true }));
   m.section("npc", "On The NPC", ICON("bright"));
   if (npc) {
     m.toggle("Hurt Flash", isHurt(npc), () => (setHurt(npc, !isHurt(npc)), self()));
@@ -270,6 +278,17 @@ export function fxOwner(e) {
   }
 }
 
+/** A copy of an effect (with its trail), half a block to the side. */
+export function duplicateFx(fx) {
+  if (!fx?.isValid) return undefined;
+  const p = add(fx.location, { x: 0.5, y: 0, z: 0.5 });
+  const c = spawnRaw(fx.dimension, p, readFx(fx));
+  setJson(c, ANCHOR, p);
+  const n = fx.getDynamicProperty(TRAIL);
+  if (n) (c.setDynamicProperty(TRAIL, n), rebuildChain(c));
+  return c;
+}
+
 /** Editor for one effect: look, size, angle, trail, position. Every change shows at once. */
 export function openFxEditor(player, fxIn, back) {
   const fx = fxOwner(fxIn);
@@ -289,7 +308,8 @@ export function openFxEditor(player, fxIn, back) {
   };
   const after = () => system.run(() => fx.isValid && rebuildChain(fx));
   const hasChain = sonic || !!k.trail;
-  const m = menu(`FX · ${sonic ? "Sonic Boom" : k.name}`, "§7Changes show at once. Take your shot when it looks right.").reopen(self);
+  const m = menu(`FX · ${sonic ? "Sonic Boom" : k.name}`, "§7Gizmo: look around to move, turn or size it. The rows below are for exact values.").reopen(self);
+  m.btn("§lGizmo §r§8(move · turn · size)", ICON("gizmo"), () => startFxGizmo(player, fx, self));
 
   m.section("look", "Look", pic(k));
   if (k.vars.length) m.cycle("Style", k.vars[o.var] ?? k.vars[0], (d) => (writeFx(fx, { var: (o.var + d + k.vars.length) % k.vars.length }), after()));
@@ -342,12 +362,8 @@ export function openFxEditor(player, fxIn, back) {
 
   m.section("copy", "Copy & Remove", ICON("crowd"));
   m.btn("Duplicate", ICON("plus"), () => {
-    const p = add(fx.location, { x: 0.5, y: 0, z: 0.5 });
-    const c = spawnRaw(fx.dimension, p, readFx(fx));
-    setJson(c, ANCHOR, p);
-    const n = fx.getDynamicProperty(TRAIL);
-    if (n) (c.setDynamicProperty(TRAIL, n), rebuildChain(c));
-    openFxEditor(player, c, back);
+    const c = duplicateFx(fx);
+    if (c) startFxGizmo(player, c, () => openFxEditor(player, c, back), "pos");
   });
   m.btn("§cDelete", ICON("delete"), () => {
     removeFx(fx);

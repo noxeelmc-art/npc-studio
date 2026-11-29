@@ -55,6 +55,15 @@
     },
     "npcstudio_tool_cancel": {
       "textures": "textures/items/npcstudio_tool_cancel"
+    },
+    "npcstudio_tool_scale": {
+      "textures": "textures/items/npcstudio_tool_scale"
+    },
+    "npcstudio_tool_snap": {
+      "textures": "textures/items/npcstudio_tool_snap"
+    },
+    "npcstudio_tool_options": {
+      "textures": "textures/items/npcstudio_tool_options"
     }
   }
 }

@@ -1,11 +1,10 @@
 /**
  * NPC Studio — poseEditor.js : Blender-style posing.
  *
- * LIVE GIZMO (like pressing R / G in Blender): pick a bone, then just LOOK AROUND — the bone
- * follows your view. Hotbar: 9 = done, 7 = cancel (frozen mode: Sneak = apply, Jump = cancel),
- * V3.3: walk around while posing (Pose tab > Walk in Pose Mode), red / green / blue axes at the feet,
- * scroll/tap hotbar = change axis,
- * hit/swing = switch Rotate <-> Move. Works on touch, controller and mouse.
+ * LIVE GIZMO (like G / R / S in Blender): select a body part, a whole NPC or an FX Lab effect, then
+ * just LOOK AROUND — it follows your view. Hotbar toolbar: Select, Move, Rotate, Scale, Axis, Snap,
+ * Undo, Options, Done (frozen mode: Sneak = apply, Jump = cancel). Walk around while posing,
+ * red / green / blue axes at the feet. Works on touch, controller and mouse.
  * Plus precise sliders, nudge pad, mirror, copy/paste, undo/redo, pose library, scale.
  * Copyright (c) 2026 NoxeelMC.
  */
@@ -15,13 +14,16 @@ import { partLabel } from "./skins.js";
 import { BONES, getRot, setRot, getPos, setPos, getScale, setScale, readPose, applyPose, mirrorPose, expandPreset, pushUndo, undo, redo, historySize, snapPos, POS_LIMIT, getAnim, setAnim } from "./rig.js";
 import { POSE_CATEGORIES, LOOP_ANIMS } from "./poses.js";
 import { swapHotbar, restoreHotbar } from "./hotbar.js";
+import { NPC_FAMILY } from "./core.js";
+import { FX_ID, FX_PARENT, fxKind, readFx, writeFx, rebuildChain, childrenOf, duplicateFx } from "./fx.js";
+import { cloneNpc } from "./npc.js";
 
 const editorState = new Map(); // player.id -> { bone, sens, snap }
 const clipboard = new Map(); // player.id -> pose
 function stateFor(player) {
   let s = editorState.get(player.id);
   if (!s) {
-    s = { bone: 2, sens: 1.0, snap: false };
+    s = { bone: 2, sens: 1, snap: false, space: "local", snapMove: 1, snapRot: 1, snapScale: 1 };
     editorState.set(player.id, s);
   }
   return s;
@@ -284,6 +286,14 @@ export function openLoopAnims(player, npc, back) {
 // =====================================================================================
 // LIVE GIZMO
 // =====================================================================================
+// =====================================================================================
+// GIZMO V4 — one gizmo for body parts, whole NPCs and FX Lab effects (Blender / Java style).
+//   Hotbar: 1 Select · 2 Move · 3 Rotate · 4 Scale · 5 Axis · 6 Snap · 7 Undo · 8 Options · 9 Done
+//   Select: look at a body part, at an NPC's feet (the whole NPC) or at an effect.
+//   Move / Rotate / Scale: just look around and the selection follows your view (Blender's G / R / S).
+//   Axis locks X / Y / Z, Snap jumps in steps, Options has Local / Global, exact numbers, duplicate,
+//   reset, drop to ground and cancel. Every grab is one undo step.
+// =====================================================================================
 const AXES = ["§fFree", "§cX", "§aY", "§9Z"];
 const gizmos = new Map(); // player.id -> session
 
@@ -307,10 +317,20 @@ function setWalk(player, allowed) {
   }
 }
 
-// ---------- the visible gizmo (red/green/blue arrows = move, rings = rotate) ----------
+// snap steps (Options > Snap steps), like the Java editor's configurable steps
+const SNAP_MOVE = [1 / 16, 0.25, 0.5, 1];
+const SNAP_MOVE_LABEL = ["1 pixel", "1/4 block", "1/2 block", "1 block"];
+const SNAP_ROT = [5, 15, 45, 90];
+const SNAP_SCALE = [0.05, 0.1, 0.25];
+const SENS = [0.5, 1, 1.6]; // gizmo speed presets (the Advanced menu can set any value)
+const SENS_LABEL = ["Slow", "Normal", "Fast"];
+
+// ---------- the visible gizmo (red/green/blue arrows = move, rings = rotate, cubes = scale) ----------
 const GIZMO_ID = "npcstudio:gizmo";
 // bone pivot in model pixels: [side (+ = NPC's left), up, forward/back]
 const PIVOTS = { head: [0, 24, 0], body: [0, 24, 0], right_arm: [-5, 22, 0], left_arm: [5, 22, 0], right_leg: [-1.9, 12, 0], left_leg: [1.9, 12, 0], root: [0, 0, 0] };
+// where each part "is" when you look at it (model pixels); root = the feet = the whole NPC
+const CENTERS = { head: [0, 28, 0], body: [0, 18, 0], right_arm: [-6, 16, 0], left_arm: [6, 16, 0], right_leg: [-2, 6, 0], left_leg: [2, 6, 0], root: [0, 0.5, 0] };
 
 function gizmoWorldPos(npc, boneKey, pos) {
   const sc = getScale(npc);
@@ -325,62 +345,169 @@ function gizmoWorldPos(npc, boneKey, pos) {
   return { x: l.x + r.x * side + f.x * fwd, y: l.y + upDist, z: l.z + r.z * side + f.z * fwd };
 }
 
-/** V3.3: red / green / blue axes at the NPC's feet (a 2nd gizmo in "feet" mode). */
+// ---------- what can be selected ----------
+const ROOT_I = BONES.findIndex((b) => b.key === "root");
+const tBone = (npc, i) => ({ kind: "bone", npc, i, key: BONES[i].key, id: `${npc.id}:${BONES[i].key}` });
+const tNpc = (npc) => ({ kind: "npc", npc, id: `${npc.id}:all` });
+const tFx = (fx) => ({ kind: "fx", fx, id: `fx:${fx.id}` });
+const tEntity = (t) => (t.kind === "fx" ? t.fx : t.npc);
+const tValid = (t) => {
+  try {
+    return !!tEntity(t)?.isValid;
+  } catch {
+    return false;
+  }
+};
+function tName(t) {
+  if (t.kind === "fx") return fxKind(t.fx)?.name ?? "Effect";
+  if (t.kind === "npc") return `${t.npc.nameTag || "NPC"}`;
+  return partLabel(t.npc, t.key, BONES[t.i].label);
+}
+function tPoint(t) {
+  if (t.kind === "fx") return t.fx.location;
+  if (t.kind === "npc") return gizmoWorldPos(t.npc, "root", CENTERS.root);
+  const c = CENTERS[t.key], p = getPos(t.npc, t.key);
+  return gizmoWorldPos(t.npc, "root", [c[0] + p[0], c[1] + p[1], c[2]]);
+}
+function candidates(player, s) {
+  if (s.cand && system.currentTick - s.candTick < 10) return s.cand;
+  const out = [];
+  const dim = player.dimension, at = player.location;
+  try {
+    for (const n of dim.getEntities({ families: [NPC_FAMILY], location: at, maxDistance: 24 })) {
+      BONES.forEach((b, i) => out.push(i === ROOT_I ? tNpc(n) : tBone(n, i)));
+    }
+    for (const e of dim.getEntities({ type: FX_ID, location: at, maxDistance: 24 })) if (e.getDynamicProperty(FX_PARENT) === undefined) out.push(tFx(e));
+  } catch {
+    /* ignore */
+  }
+  s.cand = out;
+  s.candTick = system.currentTick;
+  return out;
+}
+/** What the crosshair points at: the target with the smallest angle (a bit sticky, so it doesn't flicker). */
+function pickUnderCrosshair(player, s) {
+  const eye = player.getHeadLocation();
+  const dir = player.getViewDirection();
+  const ang = (t) => {
+    const p = tPoint(t);
+    const v = { x: p.x - eye.x, y: p.y - eye.y, z: p.z - eye.z };
+    const len = Math.hypot(v.x, v.y, v.z) || 1;
+    return (Math.acos(clamp((v.x * dir.x + v.y * dir.y + v.z * dir.z) / len, -1, 1)) * 180) / Math.PI;
+  };
+  let best, bestAng = 12;
+  for (const t of candidates(player, s)) {
+    if (!tValid(t)) continue;
+    const a = ang(t) - (s.target && t.id === s.target.id ? 1.5 : 0);
+    if (a < bestAng) (bestAng = a), (best = t);
+  }
+  return best;
+}
+
+// ---------- reading, writing and remembering a selection ----------
+/** @returns {any} */
+function readT(t) {
+  if (t.kind === "fx") return { loc: { ...t.fx.location }, ...readFx(t.fx) };
+  if (t.kind === "npc") return { loc: { ...t.npc.location }, rot: getRot(t.npc, "root"), scale: getScale(t.npc) };
+  return { rot: getRot(t.npc, t.key), pos: getPos(t.npc, t.key) };
+}
+/** Undo snapshot: the whole NPC (pose, size, place) or the whole effect. */
+function snap(t) {
+  if (t.kind === "fx") return { t, loc: { ...t.fx.location }, fx: readFx(t.fx) };
+  return { t, loc: { ...t.npc.location }, pose: readPose(t.npc), scale: getScale(t.npc) };
+}
+function restore(sn) {
+  if (!tValid(sn.t)) return;
+  const e = tEntity(sn.t);
+  try {
+    e.teleport(sn.loc);
+  } catch {
+    /* ignore */
+  }
+  if (sn.t.kind === "fx") {
+    writeFx(e, sn.fx);
+    rebuildChain(e);
+  } else {
+    applyPose(e, sn.pose);
+    setScale(e, sn.scale);
+  }
+}
+const sameEntity = (a, b) => a && b && tEntity(a)?.id === tEntity(b)?.id;
+
+function moveEntity(s, e, to) {
+  const from = e.location;
+  try {
+    e.teleport(to);
+  } catch {
+    return;
+  }
+  if (s.target.kind === "fx") {
+    // the trail moves with its projectile
+    const d = { x: to.x - from.x, y: to.y - from.y, z: to.z - from.z };
+    for (const c of childrenOf(e)) {
+      try {
+        c.teleport({ x: c.location.x + d.x, y: c.location.y + d.y, z: c.location.z + d.z });
+      } catch {
+        /* ignore */
+      }
+    }
+  }
+}
+
+// ---------- gizmo entities ----------
 function feetPos(npc) {
   const l = npc.location;
   return { x: l.x, y: l.y + 0.02, z: l.z };
 }
-function spawnFeet(s) {
-  try {
-    const f = s.npc.dimension.spawnEntity(GIZMO_ID, feetPos(s.npc));
-    f.setRotation({ x: 0, y: s.npc.getRotation().y });
-    f.setProperty("npcstudio:gmode", 3);
-    f.setProperty("npcstudio:gscale", clamp(getScale(s.npc), 0.3, 4));
-    s.feet = f;
-  } catch (e) {
-    console.warn(`[NPC Studio] feet gizmo: ${e}`);
-  }
-}
 function syncFeet(s) {
-  const f = s.feet;
-  if (!f?.isValid) return;
+  const npc = s.target?.kind === "bone" ? s.target.npc : undefined;
+  if (!npc) {
+    if (s.feet?.isValid) s.feet.remove();
+    s.feet = undefined;
+    return;
+  }
   try {
-    const p = feetPos(s.npc);
-    const o = f.location;
-    if (Math.abs(p.x - o.x) + Math.abs(p.y - o.y) + Math.abs(p.z - o.z) > 0.005) f.teleport(p, { rotation: { x: 0, y: s.npc.getRotation().y } });
+    if (!s.feet?.isValid) {
+      s.feet = npc.dimension.spawnEntity(GIZMO_ID, feetPos(npc));
+      s.feet.setProperty("npcstudio:gmode", 3);
+    }
+    const f = s.feet;
+    if (Math.abs((f.getProperty("npcstudio:gscale") ?? 1) - clamp(getScale(npc), 0.3, 4)) > 0.01) f.setProperty("npcstudio:gscale", clamp(getScale(npc), 0.3, 4));
+    const p = feetPos(npc), o = f.location;
+    if (Math.abs(p.x - o.x) + Math.abs(p.y - o.y) + Math.abs(p.z - o.z) > 0.005) f.teleport(p, { rotation: { x: 0, y: npc.getRotation().y } });
   } catch {
     /* ignore */
   }
 }
-
-function spawnGizmo(s) {
-  try {
-    const g = s.npc.dimension.spawnEntity(GIZMO_ID, gizmoWorldPos(s.npc, s.bone.key, s.pos));
-    g.setRotation({ x: 0, y: s.npc.getRotation().y });
-    g.setProperty("npcstudio:gscale", gizmoScale(s));
-    s.gizmo = g;
-    syncGizmo(s);
-  } catch (e) {
-    console.warn(`[NPC Studio] gizmo spawn failed: ${e}`);
-  }
+function gizmoPlace(s) {
+  const t = s.target;
+  if (!t) return undefined;
+  if (t.kind === "fx") return { pos: t.fx.location, yaw: s.space === "local" ? Number(readFx(t.fx).yaw) : 0, scale: clamp(Number(readFx(t.fx).scale) * 0.9, 0.3, 4) };
+  if (t.kind === "npc") return { pos: gizmoWorldPos(t.npc, "root", [0, 0.2, 0]), yaw: s.space === "local" ? t.npc.getRotation().y : 0, scale: clamp(getScale(t.npc) * 1.8, 0.3, 5) };
+  return { pos: gizmoWorldPos(t.npc, t.key, getPos(t.npc, t.key)), yaw: s.space === "local" ? t.npc.getRotation().y : 0, scale: clamp(getScale(t.npc) * (t.key === "body" ? 1.1 : 0.8), 0.1, 4) };
 }
-
+const GMODE = { pos: 0, rot: 1, select: 2, scale: 4 };
 function syncGizmo(s) {
-  const g = s.gizmo;
-  if (!g?.isValid) return;
+  const place = gizmoPlace(s);
+  if (!place) {
+    if (s.gizmo?.isValid) s.gizmo.remove();
+    s.gizmo = undefined;
+    return;
+  }
   try {
-    const mode = s.mode === "rot" ? 1 : s.mode === "pos" ? 0 : 2;
+    if (!s.gizmo?.isValid) s.gizmo = player0(s).dimension.spawnEntity(GIZMO_ID, place.pos);
+    const g = s.gizmo;
+    const mode = GMODE[s.mode];
     if (g.getProperty("npcstudio:gmode") !== mode) g.setProperty("npcstudio:gmode", mode);
     if (g.getProperty("npcstudio:gaxis") !== s.axis) g.setProperty("npcstudio:gaxis", s.axis);
-    const sc = gizmoScale(s);
-    if (Math.abs((g.getProperty("npcstudio:gscale") ?? 1) - sc) > 0.01) g.setProperty("npcstudio:gscale", sc);
-    const p = gizmoWorldPos(s.npc, s.bone.key, s.pos);
-    const o = g.location;
-    if (Math.abs(p.x - o.x) + Math.abs(p.y - o.y) + Math.abs(p.z - o.z) > 0.005) g.teleport(p, { rotation: { x: 0, y: s.npc.getRotation().y } });
+    if (Math.abs((g.getProperty("npcstudio:gscale") ?? 1) - place.scale) > 0.01) g.setProperty("npcstudio:gscale", place.scale);
+    const o = g.location, p = place.pos;
+    if (Math.abs(p.x - o.x) + Math.abs(p.y - o.y) + Math.abs(p.z - o.z) > 0.005 || Math.abs(g.getRotation().y - place.yaw) > 0.5) g.teleport(p, { rotation: { x: 0, y: place.yaw } });
   } catch {
     /* ignore */
   }
 }
+const player0 = (s) => s.player;
 
 /** Remove leftover gizmos (e.g. after a crash or someone leaving mid-edit). */
 export function cleanupGizmos() {
@@ -395,90 +522,69 @@ export function cleanupGizmos() {
   }
 }
 
-const gizmoScale = (s) => clamp(getScale(s.npc) * (s.bone.key === "root" ? 1.8 : s.bone.key === "body" ? 1.1 : 0.8), 0.1, 4);
+// ---------- start / select / modes ----------
+const TOOLS = ["npcstudio:tool_select", "npcstudio:tool_move", "npcstudio:tool_rotate", "npcstudio:tool_scale", "npcstudio:tool_axis", "npcstudio:tool_snap", "npcstudio:tool_undo", "npcstudio:tool_options", "npcstudio:tool_done"];
+const MODE_SLOT = { select: 0, pos: 1, rot: 2, scale: 3 };
 
-// =====================================================================================
-// POSE MODE: a Blender-style toolbar on your hotbar
-//   1 Select (look at a body part)   2 Rotate   3 Move   4 Axis   5 Undo   6 Reset part   9 Done
-//   While rotating / moving: just look around. Sneak = done, Jump = cancel everything.
-// =====================================================================================
-const TOOLS = ["npcstudio:tool_select", "npcstudio:tool_rotate", "npcstudio:tool_move", "npcstudio:tool_axis", "npcstudio:tool_undo", "npcstudio:tool_reset", "npcstudio:tool_cancel", undefined, "npcstudio:tool_done"];
-const MODE_SLOT = { select: 0, rot: 1, pos: 2 };
-// where each part "is" when you look at it (model pixels)
-const CENTERS = { head: [0, 28, 0], body: [0, 18, 0], right_arm: [-6, 16, 0], left_arm: [6, 16, 0], right_leg: [-2, 6, 0], left_leg: [2, 6, 0], root: [0, 0.5, 0] };
-
-function partUnderCrosshair(player, npc) {
-  const eye = player.getHeadLocation();
-  const dir = player.getViewDirection();
-  let best, bestAng = 16;
-  BONES.forEach((b, i) => {
-    const c = CENTERS[b.key];
-    const p = gizmoWorldPos(npc, "root", [c[0] + getPos(npc, b.key)[0], c[1] + getPos(npc, b.key)[1], c[2]]);
-    const v = { x: p.x - eye.x, y: p.y - eye.y, z: p.z - eye.z };
-    const len = Math.hypot(v.x, v.y, v.z) || 1;
-    const ang = (Math.acos(clamp((v.x * dir.x + v.y * dir.y + v.z * dir.z) / len, -1, 1)) * 180) / Math.PI;
-    if (ang < bestAng) {
-      bestAng = ang;
-      best = i;
-    }
-  });
-  return best;
-}
-
-export function startGizmo(player, npc, back) {
+function begin(player, target, back, mode = "select") {
   if (gizmos.has(player.id)) return;
   if (!swapHotbar(player, TOOLS)) {
-    msg(player, "§cPose Mode needs your hotbar for its tools. Free up some inventory space (up to 9 slots) and try again.");
+    msg(player, "§cThe gizmo needs your hotbar for its tools. Free up some inventory space (up to 9 slots) and try again.");
     return;
   }
-  editorHudReset(player); // Pose Mode needs the hotbar at once
-  const st = stateFor(player);
+  editorHudReset(player); // the gizmo needs the hotbar at once
   const r0 = player.getRotation();
   const s = {
-    npc,
-    bone: BONES[st.bone],
-    mode: "select",
-    axis: 0,
-    rot: [0, 0, 0],
-    pos: [0, 0, 0],
-    last: { x: r0.x, y: r0.y },
-    sneak: player.isSneaking,
-    jump: player.isJumping,
-    back,
-    grace: 4,
-    walk: poseWalkOn(player),
-    start: { pose: readPose(npc), scale: getScale(npc) }
+    player, target, mode: "select", axis: 0, last: { x: r0.x, y: r0.y }, sneak: player.isSneaking, jump: player.isJumping,
+    back, grace: 4, walk: poseWalkOn(player), undo: [], first: new Map(), grab: undefined, dirty: new Set(), space: stateFor(player).space
   };
-  s.rot = getRot(npc, s.bone.key);
-  s.pos = getPos(npc, s.bone.key);
   gizmos.set(player.id, s);
+  if (!s.walk) setWalk(player, false);
+  player.setDynamicProperty("npcstudio:gizmo", true);
+  setMode(player, s, mode);
   try {
-    player.selectedSlotIndex = 0;
+    player.selectedSlotIndex = MODE_SLOT[s.mode];
   } catch {
     /* ignore */
   }
-  if (!s.walk) setWalk(player, false); // walking on: move around freely, the gizmo stays on the NPC
-  player.setDynamicProperty("npcstudio:gizmo", true);
-  spawnGizmo(s);
-  spawnFeet(s);
   sfx(player, "start");
   s.run = system.runInterval(() => tickGizmo(player, s), 1);
+  return s;
+}
+/** Pose Mode on an NPC (starts on its last body part). */
+export function startGizmo(player, npc, back) {
+  const st = stateFor(player);
+  const i = st.bone === ROOT_I ? 2 : st.bone;
+  return begin(player, npc ? tBone(npc, i) : undefined, back);
+}
+/** The gizmo on a FX Lab effect. mode "pos" grabs it at once (like Blender after adding an object). */
+export function startFxGizmo(player, fx, back, mode = "select") {
+  return begin(player, tFx(fx), back, mode);
 }
 
-function setMode(player, s, mode) {
-  if (s.mode === mode) return;
-  s.mode = mode;
-  if (mode !== "select") {
-    s.pushed = false; // the first movement of this grab saves an undo step
-    s.rot = getRot(s.npc, s.bone.key);
-    s.pos = getPos(s.npc, s.bone.key);
-    const r = player.getRotation();
-    s.last = { x: r.x, y: r.y };
-    s.grace = 3;
+function endGrab(s) {
+  if (!s.grab) return;
+  s.grab = undefined;
+  for (const id of s.dirty) {
+    const t = s.target && tEntity(s.target)?.id === id ? s.target : undefined;
+    if (t && t.kind === "fx" && tValid(t)) rebuildChain(t.fx);
   }
+  s.dirty.clear();
+}
+function setMode(player, s, mode) {
+  endGrab(s);
+  if (s.mode === mode) return;
+  if (mode === "scale" && s.target?.kind === "bone") {
+    // body parts have no size of their own: scale the whole NPC
+    s.target = tNpc(s.target.npc);
+    actionbar(player, "§7Scale works on the whole NPC or an effect.");
+  }
+  s.mode = mode;
+  const r = player.getRotation();
+  s.last = { x: r.x, y: r.y };
+  s.grace = 3;
   sfx(player, "click");
 }
-
 function backToModeSlot(player, s) {
   try {
     player.selectedSlotIndex = MODE_SLOT[s.mode];
@@ -487,24 +593,26 @@ function backToModeSlot(player, s) {
   }
 }
 
-function refreshValues(s) {
-  s.rot = getRot(s.npc, s.bone.key);
-  s.pos = getPos(s.npc, s.bone.key);
-}
-
+// ---------- the readout in the corner ----------
 function gizmoReadout(s) {
-  const mode = s.mode === "select" ? "§eSELECT" : s.mode === "rot" ? "§bROTATE" : "§6MOVE";
-  const head = `§f§l${partLabel(s.npc, s.bone.key, s.bone.label).toUpperCase()}§r ${mode}${s.mode === "select" ? "" : ` §7${AXES[s.axis]}`}`;
-  let vals;
-  if (s.mode === "select") vals = "§7look at a body part";
-  else {
-    const v = s.mode === "rot" ? s.rot.map((n) => `${Math.round(n)}`) : s.pos.map((n) => n.toFixed(1));
-    vals = `§cX§f${v[0]} §aY§f${v[1]} §9Z§f${v[2]}`;
+  const st = stateFor(s.player);
+  const t = s.target;
+  const mode = { select: "§eSELECT", pos: "§6MOVE", rot: "§bROTATE", scale: "§dSCALE" }[s.mode];
+  const flags = `${s.mode === "select" ? "" : ` ${AXES[s.axis]}`} §8· §7${s.space === "local" ? "Local" : "Global"}${st.snap ? " §8· §eSnap" : ""}`;
+  const head = t && tValid(t) ? `§f§l${tName(t).toUpperCase()}§r${t.kind === "npc" ? " §7(whole)" : ""} ${mode}${flags}` : `§7Nothing selected ${mode}`;
+  let vals = "§7look at a body part, an NPC's feet or an effect";
+  if (t && tValid(t) && s.mode !== "select") {
+    const v = readT(t);
+    if (s.mode === "scale") vals = `§fSize §b${Math.round((t.kind === "fx" ? v.scale : v.scale) * 100)}%`;
+    else if (s.mode === "rot") vals = t.kind === "fx" ? `§fTurn §b${Math.round(v.yaw)}° §fTilt §b${Math.round(v.pitch)}°` : `§cX§f${Math.round(v.rot[0])} §aY§f${Math.round(v.rot[1])} §9Z§f${Math.round(v.rot[2])}`;
+    else if (t.kind === "bone") vals = `§cX§f${v.pos[0].toFixed(1)} §aY§f${v.pos[1].toFixed(1)} §9Z§f${v.pos[2].toFixed(1)}`;
+    else vals = `§cX§f${v.loc.x.toFixed(2)} §aY§f${v.loc.y.toFixed(2)} §9Z§f${v.loc.z.toFixed(2)}`;
   }
-  const keys = s.walk ? "§7slot 9 done · slot 7 cancel · slot 1 to walk and look" : "§7sneak done · jump cancel";
+  const keys = s.mode === "select" ? "§72 Move · 3 Rotate · 4 Scale · 8 Options · 9 Done" : "§7look around · 5 Axis · 6 Snap · 7 Undo · 9 Done";
   return `${head}\n${vals}\n${keys}`;
 }
 
+// ---------- hotbar ----------
 /** Tapping a hotbar slot. */
 export function gizmoHotbar(player, slot) {
   const s = gizmos.get(player.id);
@@ -512,12 +620,13 @@ export function gizmoHotbar(player, slot) {
   if (slot === MODE_SLOT[s.mode]) return true;
   switch (slot) {
     case 0: setMode(player, s, "select"); break;
-    case 1: setMode(player, s, "rot"); break;
-    case 2: setMode(player, s, "pos"); break;
-    case 3: gizmoToolUse(player, "npcstudio:tool_axis"); backToModeSlot(player, s); break;
-    case 4: gizmoToolUse(player, "npcstudio:tool_undo"); backToModeSlot(player, s); break;
-    case 5: gizmoToolUse(player, "npcstudio:tool_reset"); backToModeSlot(player, s); break;
-    case 6: endGizmo(player, false); break;
+    case 1: setMode(player, s, "pos"); break;
+    case 2: setMode(player, s, "rot"); break;
+    case 3: setMode(player, s, "scale"); break;
+    case 4: gizmoToolUse(player, "npcstudio:tool_axis"); backToModeSlot(player, s); break;
+    case 5: gizmoToolUse(player, "npcstudio:tool_snap"); backToModeSlot(player, s); break;
+    case 6: gizmoToolUse(player, "npcstudio:tool_undo"); backToModeSlot(player, s); break;
+    case 7: backToModeSlot(player, s); openGizmoOptions(player, s); break;
     case 8: endGizmo(player, true); break;
     default: backToModeSlot(player, s);
   }
@@ -528,24 +637,28 @@ export function gizmoHotbar(player, slot) {
 export function gizmoToolUse(player, itemId) {
   const s = gizmos.get(player.id);
   if (!s) return;
+  const st = stateFor(player);
   switch (itemId) {
+    case "npcstudio:tool_select": setMode(player, s, "select"); break;
+    case "npcstudio:tool_move": setMode(player, s, "pos"); break;
+    case "npcstudio:tool_rotate": setMode(player, s, "rot"); break;
+    case "npcstudio:tool_scale": setMode(player, s, "scale"); break;
     case "npcstudio:tool_axis":
+      endGrab(s);
       s.axis = (s.axis + 1) % AXES.length;
       sfx(player, "click");
       break;
-    case "npcstudio:tool_undo":
-      if (undo(s.npc)) sfx(player, "pose");
-      else sfx(player, "error");
-      refreshValues(s);
-      s.pushed = false;
+    case "npcstudio:tool_snap":
+      endGrab(s);
+      st.snap = !st.snap;
+      actionbar(player, st.snap ? `§eSnap on§7: ${SNAP_MOVE_LABEL[st.snapMove]} · ${SNAP_ROT[st.snapRot]}° · ${Math.round(SNAP_SCALE[st.snapScale] * 100)}%` : "§7Snap off: moves freely.");
+      sfx(player, "click");
       break;
-    case "npcstudio:tool_reset":
-      pushUndo(s.npc);
-      setRot(s.npc, s.bone.key, [0, 0, 0]);
-      setPos(s.npc, s.bone.key, [0, 0, 0]);
-      refreshValues(s);
-      s.pushed = false;
-      sfx(player, "pose");
+    case "npcstudio:tool_undo":
+      undoStep(player, s);
+      break;
+    case "npcstudio:tool_options":
+      openGizmoOptions(player, s);
       break;
     case "npcstudio:tool_done":
       endGizmo(player, true);
@@ -556,46 +669,125 @@ export function gizmoToolUse(player, itemId) {
   }
 }
 
-function tickGizmo(player, s) {
-  if (!player.isValid || !s.npc.isValid) return endGizmo(player, false);
+function undoStep(player, s) {
+  endGrab(s);
+  const sn = s.undo.pop();
+  if (!sn) return sfx(player, "error");
+  restore(sn);
+  sfx(player, "pose");
+}
+
+// ---------- the transform ----------
+const camRight = (yaw) => {
+  const y = (yaw * Math.PI) / 180;
+  return { x: -Math.cos(y), y: 0, z: -Math.sin(y) };
+};
+/** The axis a transform runs along: world X / Y / Z (Global) or the NPC's / effect's own (Local). */
+function axisVec(s, a) {
+  if (a === 2) return { x: 0, y: 1, z: 0 };
+  let yaw = 0;
+  if (s.space === "local") yaw = s.target.kind === "fx" ? Number(readFx(s.target.fx).yaw) : tEntity(s.target).getRotation().y;
+  const r = right(yaw), f = forward(yaw);
+  return a === 1 ? { x: -r.x, y: 0, z: -r.z } : { x: f.x, y: 0, z: f.z };
+}
+const snapTo = (v, step) => Math.round(v / step) * step;
+
+function startGrab(s) {
+  const t = s.target;
+  const sn = snap(t);
+  s.undo.push(sn);
+  if (s.undo.length > 40) s.undo.shift();
+  if (!s.first.has(tEntity(t).id)) s.first.set(tEntity(t).id, sn);
+  if (t.kind !== "fx") pushUndo(t.npc); // the panel's Undo works too
+  s.grab = { base: readT(t), acc: [0, 0, 0] };
+}
+
+function applyDelta(player, s, dPitch, dYaw) {
   const st = stateFor(player);
+  const t = s.target;
+  if (!s.grab) startGrab(s);
+  const g = s.grab, k = Number(st.sens) || 1;
+  if (s.mode === "scale") {
+    g.acc[0] += (dYaw - dPitch) * 0.01 * k;
+    let v = g.base.scale * Math.exp(g.acc[0]);
+    if (st.snap) v = snapTo(v, SNAP_SCALE[st.snapScale]);
+    if (t.kind === "fx") {
+      writeFx(t.fx, { scale: v });
+      s.dirty.add(t.fx.id);
+    } else setScale(t.npc, clamp(v, 0.1, 5));
+    return;
+  }
+  if (s.mode === "rot") {
+    if (t.kind === "fx") {
+      if (s.axis === 3) return actionbar(player, "§7Effects turn (Y) and tilt (X), they don't roll.");
+      if (s.axis === 0 || s.axis === 2) g.acc[1] += (s.axis === 0 ? dYaw : dYaw + dPitch) * k;
+      if (s.axis === 0 || s.axis === 1) g.acc[0] += (s.axis === 0 ? dPitch : dYaw + dPitch) * k;
+      const step = st.snap ? SNAP_ROT[st.snapRot] : 0;
+      const q = (v) => (step ? snapTo(v, step) : v);
+      writeFx(t.fx, { yaw: g.base.yaw + q(g.acc[1]), pitch: clamp(g.base.pitch + q(g.acc[0]), -90, 90) });
+      s.dirty.add(t.fx.id);
+      return;
+    }
+    if (s.axis === 0) {
+      g.acc[0] += dPitch * k;
+      g.acc[1] += dYaw * k;
+    } else g.acc[s.axis - 1] += (dPitch + dYaw) * k;
+    const step = st.snap ? SNAP_ROT[st.snapRot] : 0;
+    const rot = g.base.rot.map((b, i) => clamp(b + (step ? snapTo(g.acc[i], step) : g.acc[i]), -180, 180));
+    setRot(t.npc, t.kind === "npc" ? "root" : t.key, /** @type {[number, number, number]} */ (rot));
+    return;
+  }
+  // move
+  if (t.kind === "bone") {
+    const m = 0.12 * k;
+    if (s.axis === 0) {
+      g.acc[0] -= dYaw * m;
+      g.acc[1] -= dPitch * m;
+    } else g.acc[s.axis - 1] += (dPitch + dYaw) * m;
+    const step = st.snap ? SNAP_MOVE[st.snapMove] * 16 : 0; // pixels
+    const pos = g.base.pos.map((b, i) => clamp(b + (step ? snapTo(g.acc[i], step) : g.acc[i]), -POS_LIMIT, POS_LIMIT));
+    setPos(t.npc, t.key, /** @type {[number, number, number]} */ (pos.map(snapPos)));
+    return;
+  }
+  // whole NPC / effect: the thing stays under your crosshair (moves as far as your view turns at its distance)
+  const e = tEntity(t), eye = player.getHeadLocation();
+  const dist = Math.max(1, Math.hypot(e.location.x - eye.x, e.location.y - eye.y, e.location.z - eye.z));
+  const m = ((dist * Math.PI) / 180) * k;
+  const R = camRight(player.getRotation().y);
+  let d;
+  if (s.axis === 0) d = { x: R.x * dYaw * m, y: -dPitch * m, z: R.z * dYaw * m };
+  else {
+    const ax = axisVec(s, s.axis);
+    const sx = ax.x * R.x + ax.z * R.z, sy = ax.y;
+    const n = Math.hypot(sx, sy);
+    const amt = n > 0.25 ? ((dYaw * sx - dPitch * sy) / n) * m : -dPitch * m;
+    d = { x: ax.x * amt, y: ax.y * amt, z: ax.z * amt };
+  }
+  g.acc[0] += d.x;
+  g.acc[1] += d.y;
+  g.acc[2] += d.z;
+  const step = st.snap ? SNAP_MOVE[st.snapMove] : 0;
+  const q = (v) => (step ? snapTo(v, step) : v);
+  moveEntity(s, e, { x: g.base.loc.x + q(g.acc[0]), y: g.base.loc.y + q(g.acc[1]), z: g.base.loc.z + q(g.acc[2]) });
+}
+
+function tickGizmo(player, s) {
+  if (!player.isValid) return endGizmo(player, false);
+  if (s.target && !tValid(s.target)) s.target = undefined;
   const rot = player.getRotation();
   const dPitch = rot.x - s.last.x;
   const dYaw = wrapDeg(rot.y - s.last.y);
   s.last = { x: rot.x, y: rot.y };
-  const k = st.sens;
 
   if (s.grace > 0) s.grace--;
   else if (s.mode === "select") {
-    const i = partUnderCrosshair(player, s.npc);
-    if (i !== undefined && BONES[i] !== s.bone) {
-      s.bone = BONES[i];
-      st.bone = i;
-      refreshValues(s);
+    const t = pickUnderCrosshair(player, s);
+    if (t && t.id !== s.target?.id) {
+      s.target = t;
+      if (t.kind === "bone") stateFor(player).bone = t.i;
       sfx(player, "click");
     }
-  } else if (dPitch !== 0 || dYaw !== 0) {
-    if (!s.pushed) {
-      pushUndo(s.npc);
-      s.pushed = true;
-    }
-    if (s.mode === "rot") {
-      if (s.axis === 0) {
-        s.rot[0] += dPitch * k;
-        s.rot[1] += dYaw * k;
-      } else s.rot[s.axis - 1] += (dPitch + dYaw) * k;
-      s.rot = s.rot.map((v) => clamp(v, -180, 180));
-      setRot(s.npc, s.bone.key, st.snap ? s.rot.map((v) => round(v, 5)) : s.rot);
-    } else {
-      const m = 0.12 * k;
-      if (s.axis === 0) {
-        s.pos[0] -= dYaw * m;
-        s.pos[1] -= dPitch * m;
-      } else s.pos[s.axis - 1] += (dPitch + dYaw) * m;
-      s.pos = s.pos.map((v) => clamp(v, -POS_LIMIT, POS_LIMIT));
-      setPos(s.npc, s.bone.key, (st.snap ? s.pos.map((v) => round(v, 1)) : s.pos).map(snapPos));
-    }
-  }
+  } else if (s.target && (dPitch !== 0 || dYaw !== 0)) applyDelta(player, s, dPitch, dYaw);
 
   // Sneak = done, Jump = cancel (rising edges) — only in the frozen mode; walking needs both keys
   if (s.grace === 0 && !s.walk) {
@@ -606,15 +798,151 @@ function tickGizmo(player, s) {
     s.sneak = sneaking;
     s.jump = jumping;
   }
-
   syncGizmo(s);
   syncFeet(s);
   if (system.currentTick % 2 === 0) corner(player, gizmoReadout(s));
 }
 
+// ---------- Options (slot 8) ----------
+function openGizmoOptions(player, s) {
+  endGrab(s);
+  const st = stateFor(player);
+  const t = s.target && tValid(s.target) ? s.target : undefined;
+  const resume = () => {
+    const r = player.getRotation();
+    s.last = { x: r.x, y: r.y };
+    s.grace = 3;
+    backToModeSlot(player, s);
+  };
+  const again = () => openGizmoOptions(player, s);
+  const m = menu("Gizmo Options", t ? `§7Selected: §f${tName(t)}${t.kind === "npc" ? " §7(whole NPC)" : ""}` : "§7Nothing selected.").reopen(again);
+  m.btn("Back To The Gizmo", ICON("gizmo"), resume);
+  m.section("view", "Axes & Snap", ICON("tool_axis"));
+  m.choices("Axes", ["Local", "Global"], s.space === "local" ? 0 : 1, (i) => {
+    s.space = st.space = i === 0 ? "local" : "global";
+  });
+  m.toggle("Snap", st.snap, () => ((st.snap = !st.snap), again()));
+  m.cycle("Move step", SNAP_MOVE_LABEL[st.snapMove], (d) => (st.snapMove = (st.snapMove + d + SNAP_MOVE.length) % SNAP_MOVE.length));
+  m.cycle("Turn step", `${SNAP_ROT[st.snapRot]}°`, (d) => (st.snapRot = (st.snapRot + d + SNAP_ROT.length) % SNAP_ROT.length));
+  m.cycle("Size step", `${Math.round(SNAP_SCALE[st.snapScale] * 100)}%`, (d) => (st.snapScale = (st.snapScale + d + SNAP_SCALE.length) % SNAP_SCALE.length));
+  const near = SENS.reduce((b, v, i) => (Math.abs(v - st.sens) < Math.abs(SENS[b] - st.sens) ? i : b), 1);
+  m.choices("Speed", SENS_LABEL, near, (i) => (st.sens = SENS[i]));
+  if (t) {
+    m.section("sel", "Selection", ICON("move"));
+    if (t.kind === "bone") m.btn("Select The Whole NPC", ICON("crowd"), () => ((s.target = tNpc(t.npc)), resume()));
+    m.btn("Type Exact Numbers", ICON("sliders"), () => typeExact(player, s, t, resume));
+    if (t.kind !== "bone") m.btn("Duplicate And Move It", ICON("clone"), () => duplicate(player, s, t, resume));
+    if (t.kind !== "bone") m.btn("Drop To The Ground", ICON("spawn"), () => (dropToGround(s, t), resume()));
+    m.trio("Reset", [
+      { text: "Move", fn: () => (resetPart(s, t, "pos"), resume()) },
+      { text: "Turn", fn: () => (resetPart(s, t, "rot"), resume()) },
+      { text: "Size", fn: () => (resetPart(s, t, "scale"), resume()) }
+    ]);
+  }
+  m.section("exit", "Finish", ICON("done"));
+  m.toggle("Walk While Posing", s.walk, () => {
+    s.walk = !s.walk;
+    setPoseWalk(player, s.walk);
+    setWalk(player, s.walk);
+    again();
+  });
+  m.btn("§cCancel All Changes", ICON("clear_x"), () => endGizmo(player, false));
+  m.btn("Done", ICON("done"), () => endGizmo(player, true));
+  m.show(player);
+}
+
+function remember(s, t) {
+  const sn = snap(t);
+  s.undo.push(sn);
+  if (!s.first.has(tEntity(t).id)) s.first.set(tEntity(t).id, sn);
+  if (t.kind !== "fx") pushUndo(t.npc);
+}
+function resetPart(s, t, what) {
+  remember(s, t);
+  if (t.kind === "bone") {
+    if (what === "rot") setRot(t.npc, t.key, [0, 0, 0]);
+    else if (what === "pos") setPos(t.npc, t.key, [0, 0, 0]);
+    else setScale(t.npc, 0.9375);
+  } else if (t.kind === "npc") {
+    if (what === "rot") setRot(t.npc, "root", [0, 0, 0]);
+    else if (what === "scale") setScale(t.npc, 0.9375);
+    else setPos(t.npc, "root", [0, 0, 0]);
+  } else {
+    if (what === "rot") writeFx(t.fx, { yaw: 0, pitch: 0 });
+    else if (what === "scale") writeFx(t.fx, { scale: 1 });
+    rebuildChain(t.fx);
+  }
+}
+function dropToGround(s, t) {
+  const e = tEntity(t);
+  try {
+    const hit = e.dimension.getBlockFromRay(e.location, { x: 0, y: -1, z: 0 }, { maxDistance: 64, includeLiquidBlocks: false });
+    if (!hit) return;
+    remember(s, t);
+    const b = hit.block;
+    s.target = t;
+    s.grab = undefined;
+    moveEntity(s, e, { x: e.location.x, y: Number(b.y ?? b.location?.y) + 1, z: e.location.z });
+  } catch {
+    /* ignore */
+  }
+}
+function duplicate(player, s, t, resume) {
+  if (t.kind === "fx") {
+    const c = duplicateFx(t.fx);
+    if (c) {
+      s.target = tFx(c);
+      s.cand = undefined;
+      setMode(player, s, "pos");
+    }
+    return resume();
+  }
+  const before = new Set(t.npc.dimension.getEntities({ families: [NPC_FAMILY], location: t.npc.location, maxDistance: 6 }).map((n) => n.id));
+  cloneNpc(player, t.npc);
+  system.runTimeout(() => {
+    const copy = t.npc.dimension.getEntities({ families: [NPC_FAMILY], location: t.npc.location, maxDistance: 6 }).find((n) => !before.has(n.id));
+    if (copy) {
+      s.target = tNpc(copy);
+      s.cand = undefined;
+      setMode(player, s, "pos");
+    }
+    resume();
+  }, 2);
+}
+function typeExact(player, s, t, resume) {
+  const v = readT(t);
+  const f = modal(`Exact numbers · ${tName(t)}`);
+  if (t.kind === "fx") {
+    f.slider("yaw", "Turn (°)", -180, 180, 1, Math.round(v.yaw)).slider("pitch", "Tilt (°)", -90, 90, 1, Math.round(v.pitch)).slider("scale", "Size (%)", 10, 1000, 5, Math.round(v.scale * 100));
+  } else if (t.kind === "npc") {
+    ["X", "Y", "Z"].forEach((a, i) => f.slider(`r${i}`, `Rotation ${a} (°)`, -180, 180, 1, Math.round(v.rot[i])));
+    f.slider("scale", "Size (%)", 10, 500, 5, Math.round(v.scale * 100));
+  } else {
+    ["X", "Y", "Z"].forEach((a, i) => f.slider(`r${i}`, `Rotation ${a} (°)`, -180, 180, 1, Math.round(v.rot[i])));
+    ["X", "Y", "Z"].forEach((a, i) => f.slider(`p${i}`, `Move ${a} (px)`, -POS_LIMIT, POS_LIMIT, 0.25, v.pos[i]));
+  }
+  f.show(player, (r) => {
+    if (!tValid(t)) return resume();
+    remember(s, t);
+    if (t.kind === "fx") {
+      writeFx(t.fx, { yaw: r.yaw, pitch: r.pitch, scale: r.scale / 100 });
+      rebuildChain(t.fx);
+    } else if (t.kind === "npc") {
+      setRot(t.npc, "root", [r.r0, r.r1, r.r2]);
+      setScale(t.npc, r.scale / 100);
+    } else {
+      setRot(t.npc, t.key, [r.r0, r.r1, r.r2]);
+      setPos(t.npc, t.key, /** @type {[number, number, number]} */ ([r.p0, r.p1, r.p2].map(snapPos)));
+    }
+    resume();
+  }, resume);
+}
+
+// ---------- finishing ----------
 export function endGizmo(player, apply) {
   const s = gizmos.get(player.id);
   if (!s) return;
+  endGrab(s);
   gizmos.delete(player.id);
   system.clearRun(s.run);
   for (const e of [s.gizmo, s.feet]) {
@@ -624,34 +952,20 @@ export function endGizmo(player, apply) {
       /* ignore */
     }
   }
-  if (!apply && s.npc.isValid) {
-    applyPose(s.npc, s.start.pose);
-    setScale(s.npc, s.start.scale);
-  }
+  if (!apply) for (const sn of s.first.values()) restore(sn);
   if (player.isValid) {
     clearCorner(player);
     restoreHotbar(player);
     setWalk(player, true);
     player.setDynamicProperty("npcstudio:gizmo", undefined);
-    actionbar(player, apply ? "§aPose saved." : "§cPose Mode cancelled — changes undone.");
+    actionbar(player, apply ? "§aDone." : "§cCancelled — changes undone.");
     sfx(player, apply ? "ok" : "click");
   }
-  if (!player.isValid || !s.npc.isValid) return;
-  const after = () => (s.back ? s.back() : openPoseEditor(player, s.npc));
+  if (!player.isValid) return;
+  const npc = s.target?.kind !== "fx" && s.target ? s.target.npc : undefined;
   system.runTimeout(() => {
-    if (!apply) return after();
-    // V3: one quick check before the panel comes back
-    menu("Keep this pose?", "§7Closing this keeps it too.")
-      .btn("Yes, keep it", ICON("done"), after)
-      .btn("§cNo, undo it", ICON("undo"), () => {
-        if (s.npc.isValid) {
-          applyPose(s.npc, s.start.pose);
-          setScale(s.npc, s.start.scale);
-        }
-        actionbar(player, "§7Pose undone.");
-        after();
-      })
-      .show(player);
+    if (s.back) return s.back();
+    if (npc?.isValid) openPoseEditor(player, npc);
   }, 6);
 }
 

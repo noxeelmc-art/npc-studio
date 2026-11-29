@@ -8,6 +8,7 @@ One entity (npcstudio:gizmo), four looks picked by the gmode property:
   1 rotate  three solid rings on the selected body part
   2 select  corner brackets
   3 feet    red X / green Y / blue Z arrows at the NPC's feet (like the Java editor)
+  4 scale   three lines with cube tips (Blender's scale handles), for the whole NPC or an effect
 gaxis: 0 free (all three in colour), 1 X, 2 Y, 3 Z (that one in colour, the others grey).
 It is drawn twice: first with a material that ignores depth (shows through the NPC and blocks, like
 the Java editor's gizmo), then normally. If a game version ignores that material, the normal pass
@@ -58,6 +59,19 @@ def arrow(axis, start, length, thick, colour):
     return out
 
 
+def cube_tip(axis, start, length, thick, colour):
+    """Shaft plus a cube at the end along +axis (scale handle)."""
+    i = "xyz".index(axis)
+    o = [-thick / 2] * 3
+    sz = [thick] * 3
+    o[i] = start
+    sz[i] = length
+    t = thick * 3.4
+    co = [-t / 2] * 3
+    co[i] = start + length
+    return [cube(o, sz, colour), cube(co, [t] * 3, colour)]
+
+
 def ring(axis, radius, thick, colour, n=120):
     """A solid ring around `axis` from many small overlapping cubes (no cube rotation needed)."""
     out = []
@@ -88,6 +102,8 @@ def main():
         bones.append(bone(f"move_{ax}_dim", "root", arrow(ax, 1.0, 12, 0.55, "dim")))
         bones.append(bone(f"rot_{ax}", "root", ring(ax, 9.5, 0.55, ax)))
         bones.append(bone(f"rot_{ax}_dim", "root", ring(ax, 9.5, 0.55, "dim")))
+        bones.append(bone(f"scale_{ax}", "root", cube_tip(ax, 1.0, 11, 0.55, ax)))
+        bones.append(bone(f"scale_{ax}_dim", "root", cube_tip(ax, 1.0, 11, 0.55, "dim")))
     select["parent"] = "root"
     bones.append(select)
     # thin long lines from one point at the feet, like the Java editor
@@ -102,10 +118,11 @@ def main():
     m = "query.property('npcstudio:gmode')"
     a = "query.property('npcstudio:gaxis')"
     lit = {"x": f"({a} == 0 || {a} == 1)", "y": f"({a} == 0 || {a} == 2)", "z": f"({a} == 0 || {a} == 3)"}
-    vis = [{"*": False}, {"root": True}, {"center": f"{m} == 0 || {m} == 1"}, {"select": f"{m} == 2"}, {"feet": f"{m} == 3"}]
+    vis = [{"*": False}, {"root": True}, {"center": f"{m} == 0 || {m} == 1 || {m} == 4"}, {"select": f"{m} == 2"}, {"feet": f"{m} == 3"}]
     for ax in "xyz":
         vis += [{f"move_{ax}": f"{m} == 0 && {lit[ax]}"}, {f"move_{ax}_dim": f"{m} == 0 && !{lit[ax]}"},
-                {f"rot_{ax}": f"{m} == 1 && {lit[ax]}"}, {f"rot_{ax}_dim": f"{m} == 1 && !{lit[ax]}"}]
+                {f"rot_{ax}": f"{m} == 1 && {lit[ax]}"}, {f"rot_{ax}_dim": f"{m} == 1 && !{lit[ax]}"},
+                {f"scale_{ax}": f"{m} == 4 && {lit[ax]}"}, {f"scale_{ax}_dim": f"{m} == 4 && !{lit[ax]}"}]
     def controller(material):
         return {"geometry": "Geometry.default", "materials": [{"*": material}], "textures": ["Texture.default"],
                 "ignore_lighting": True, "part_visibility": vis}
@@ -126,7 +143,7 @@ def main():
     json.dump(ent, open(ep, "w"), indent=2)
 
     bp = json.load(open(BP))
-    bp["minecraft:entity"]["description"]["properties"]["npcstudio:gmode"]["range"] = [0, 3]
+    bp["minecraft:entity"]["description"]["properties"]["npcstudio:gmode"]["range"] = [0, 4]
     json.dump(bp, open(BP, "w"), indent=2)
     print(f"gizmo: {sum(len(b.get('cubes', [])) for b in bones)} cubes, {len(vis)} visibility rules")
 
