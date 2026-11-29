@@ -139,8 +139,9 @@ Many files in `BP/` and `RP/` are made by tools. If you change a tool, run them 
 | 2 | `tools/make_gizmo.py` | the Pose Mode gizmo |
 | 3 | `tools/make_custom.py` | custom skin / cape / model slots, capes, view boxes |
 | 4 | `tools/make_mobs.py` | posable mobs (`--src <bedrock-samples>/resource_pack` re-reads Minecraft's models) |
-| 5 | `tools/make_ui.py` | the Studio panel (`RP/ui/server_form.json`) and its textures |
-| 6 | `tools/build.py` | the `.mcaddon` |
+| 5 | `tools/make_fx.py` | FX Lab: frozen vanilla projectiles and effects, NPC hurt / frozen tint, red screen (`--src <bedrock-samples>/resource_pack` re-reads Minecraft's sprites) |
+| 6 | `tools/make_ui.py` | the Studio panel (`RP/ui/server_form.json`) and its textures |
+| 7 | `tools/build.py` | the `.mcaddon` |
 
 Also: `make_icons.py` / `make_assets.py` (icons and textures), `make_depth_pack.py` (the optional Depth Map pack), `skin-pack-builder.html` + `make_site.py` (the Pack Builder website).
 

@@ -1,0 +1,98 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "npcstudio:fx",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "is_experimental": false,
+   "properties": {
+    "npcstudio:fx_kind": {
+     "type": "int",
+     "range": [
+      0,
+      63
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "npcstudio:fx_var": {
+     "type": "int",
+     "range": [
+      0,
+      31
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "npcstudio:fx_yaw": {
+     "type": "float",
+     "range": [
+      -180.0,
+      180.0
+     ],
+     "default": 0.0,
+     "client_sync": true
+    },
+    "npcstudio:fx_pitch": {
+     "type": "float",
+     "range": [
+      -90.0,
+      90.0
+     ],
+     "default": 0.0,
+     "client_sync": true
+    },
+    "npcstudio:fx_scale": {
+     "type": "float",
+     "range": [
+      0.1,
+      10.0
+     ],
+     "default": 1.0,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "npcstudio_fx",
+     "inanimate"
+    ]
+   },
+   "minecraft:collision_box": {
+    "width": 0.4,
+    "height": 0.4
+   },
+   "minecraft:physics": {
+    "has_gravity": false,
+    "has_collision": false
+   },
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:damage_sensor": {
+    "triggers": {
+     "cause": "all",
+     "deals_damage": "no"
+    }
+   },
+   "minecraft:health": {
+    "value": 1,
+    "max": 1
+   },
+   "minecraft:fire_immune": true,
+   "minecraft:knockback_resistance": {
+    "value": 1.0
+   },
+   "minecraft:body_rotation_blocked": {},
+   "minecraft:persistent": {},
+   "minecraft:nameable": {
+    "always_show": false,
+    "allow_name_tag_renaming": false
+   }
+  }
+ }
+}

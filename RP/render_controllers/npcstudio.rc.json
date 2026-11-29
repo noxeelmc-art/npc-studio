@@ -55,7 +55,13 @@
       ],
       "textures": [
         "Array.skins[query.property('npcstudio:skin_index')]"
-      ]
+      ],
+      "overlay_color": {
+        "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
+        "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
+        "b": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 1.0",
+        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.5 : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
+      }
     },
     "controller.render.npcstudio.bright": {
       "arrays": {
@@ -112,7 +118,13 @@
       "textures": [
         "Array.skins[query.property('npcstudio:skin_index')]"
       ],
-      "ignore_lighting": true
+      "ignore_lighting": true,
+      "overlay_color": {
+        "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
+        "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
+        "b": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 1.0",
+        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.5 : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
+      }
     },
     "controller.render.npcstudio.outline": {
       "arrays": {
@@ -207,7 +219,13 @@
       ],
       "textures": [
         "Array.capes[math.mod(math.floor(query.property('npcstudio:flags') / 4), 16) + math.mod(math.floor(query.property('npcstudio:flags') / 65536), 4) * 16 - 1]"
-      ]
+      ],
+      "overlay_color": {
+        "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
+        "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
+        "b": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 1.0",
+        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.5 : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
+      }
     },
     "controller.render.npcstudio.outline_sil": {
       "arrays": {
@@ -296,7 +314,13 @@
       ],
       "textures": [
         "Array.tex[query.property('npcstudio:skin_index') - 32]"
-      ]
+      ],
+      "overlay_color": {
+        "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
+        "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
+        "b": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 1.0",
+        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.5 : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
+      }
     },
     "controller.render.npcstudio.custom_model_bright": {
       "arrays": {
@@ -338,7 +362,13 @@
       "textures": [
         "Array.tex[query.property('npcstudio:skin_index') - 32]"
       ],
-      "ignore_lighting": true
+      "ignore_lighting": true,
+      "overlay_color": {
+        "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
+        "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
+        "b": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 1.0",
+        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.5 : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
+      }
     },
     "controller.render.npcstudio.mob": {
       "arrays": {
@@ -423,7 +453,13 @@
       ],
       "textures": [
         "Array.tex[query.property('npcstudio:skin_index') - 42]"
-      ]
+      ],
+      "overlay_color": {
+        "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
+        "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
+        "b": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 1.0",
+        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.5 : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
+      }
     },
     "controller.render.npcstudio.mob_bright": {
       "arrays": {
@@ -509,7 +545,13 @@
       "textures": [
         "Array.tex[query.property('npcstudio:skin_index') - 42]"
       ],
-      "ignore_lighting": true
+      "ignore_lighting": true,
+      "overlay_color": {
+        "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
+        "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
+        "b": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 1.0",
+        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.5 : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
+      }
     }
   }
 }

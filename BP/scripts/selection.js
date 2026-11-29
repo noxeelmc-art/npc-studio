@@ -13,6 +13,8 @@
  *   bit 14 (16384)   outline hugs the head (the skin has no hat layer)
  *   bit 15 (32768)   outline hugs body and limbs (the skin has no jacket / sleeve layer)
  *   bits 11-13       Item State picture (bow pulling 0-3, crossbow 0-5), read by RP/attachables
+ *   bits 16-17       cloak number high bits
+ *   bit 18           FX Lab hurt flash (the vanilla red, held still), bit 19 FX Lab frozen (ice tint)
  * Outlines are hidden for everyone while anybody is filming (camera view, peek, Photo Mode),
  * so a selection never ends up in a shot.
  */
@@ -94,6 +96,19 @@ export function isProp(npc) {
 export function setProp(npc, on) {
   const f = getFlags(npc);
   setFlags(npc, on ? f | 64 : f & ~64);
+}
+/** FX Lab: the vanilla red hurt flash held still (bit 18), and a frozen ice tint (bit 19). */
+const HURT_BIT = 1 << 18;
+const FROST_BIT = 1 << 19;
+export const isHurt = (npc) => (getFlags(npc) & HURT_BIT) !== 0;
+export const isFrozen = (npc) => (getFlags(npc) & FROST_BIT) !== 0;
+export function setHurt(npc, on) {
+  const f = getFlags(npc);
+  setFlags(npc, on ? f | HURT_BIT : f & ~HURT_BIT);
+}
+export function setFrozen(npc, on) {
+  const f = getFlags(npc);
+  setFlags(npc, on ? f | FROST_BIT : f & ~FROST_BIT);
 }
 /** Item State picture for bows / crossbows held by this NPC (RP/attachables read it). */
 export function getItemFrame(npc) {

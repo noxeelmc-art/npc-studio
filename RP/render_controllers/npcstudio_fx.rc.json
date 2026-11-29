@@ -1,0 +1,416 @@
+{
+ "format_version": "1.10.0",
+ "render_controllers": {
+  "controller.render.npcstudio.fx.arrow": {
+   "geometry": "Geometry.arrow",
+   "materials": [
+    {
+     "*": "Material.arrow"
+    }
+   ],
+   "textures": [
+    "Texture.arrows"
+   ]
+  },
+  "controller.render.npcstudio.fx.trident_glint": {
+   "geometry": "Geometry.trident",
+   "materials": [
+    {
+     "*": "Material.glint"
+    }
+   ],
+   "textures": [
+    "Texture.trident",
+    "Texture.enchanted"
+   ]
+  },
+  "controller.render.npcstudio.fx.trident": {
+   "geometry": "Geometry.trident",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.trident"
+   ]
+  },
+  "controller.render.npcstudio.fx.ghast_fireball": {
+   "geometry": "Geometry.fireball",
+   "materials": [
+    {
+     "*": "Material.fireball"
+    }
+   ],
+   "textures": [
+    "Texture.fireball"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.blaze_fireball": {
+   "geometry": "Geometry.fireball",
+   "materials": [
+    {
+     "*": "Material.fireball"
+    }
+   ],
+   "textures": [
+    "Texture.fireball"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.dragon_fireball": {
+   "geometry": "Geometry.fireball",
+   "materials": [
+    {
+     "*": "Material.fireball"
+    }
+   ],
+   "textures": [
+    "Texture.dragon_fireball"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.snowball": {
+   "geometry": "Geometry.item_sprite",
+   "materials": [
+    {
+     "*": "Material.snowball"
+    }
+   ],
+   "textures": [
+    "Texture.snowball"
+   ]
+  },
+  "controller.render.npcstudio.fx.egg": {
+   "geometry": "Geometry.item_sprite",
+   "materials": [
+    {
+     "*": "Material.egg"
+    }
+   ],
+   "textures": [
+    "Array.t[math.clamp(query.property('npcstudio:fx_var'), 0, 2)]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.t": [
+      "Texture.egg",
+      "Texture.egg_brown",
+      "Texture.egg_blue"
+     ]
+    }
+   }
+  },
+  "controller.render.npcstudio.fx.ender_pearl": {
+   "geometry": "Geometry.item_sprite",
+   "materials": [
+    {
+     "*": "Material.ender_pearl"
+    }
+   ],
+   "textures": [
+    "Texture.ender_pearl"
+   ]
+  },
+  "controller.render.npcstudio.fx.wind_charge": {
+   "geometry": "Geometry.wind_charge",
+   "materials": [
+    {
+     "*": "Material.breeze_wind"
+    }
+   ],
+   "textures": [
+    "Texture.wind_charge"
+   ],
+   "ignore_lighting": true,
+   "light_color_multiplier": 1.6
+  },
+  "controller.render.npcstudio.fx.splash_potion": {
+   "geometry": "Geometry.item_sprite",
+   "materials": [
+    {
+     "*": "Material.splash"
+    }
+   ],
+   "textures": [
+    "Array.t[math.clamp(query.property('npcstudio:fx_var'), 0, 15)]",
+    "Texture.enchanted"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.t": [
+      "Texture.potion_default",
+      "Texture.potion_heal",
+      "Texture.potion_harm",
+      "Texture.potion_poison",
+      "Texture.potion_regeneration",
+      "Texture.potion_moveSpeed",
+      "Texture.potion_moveSlowdown",
+      "Texture.potion_damageBoost",
+      "Texture.potion_weakness",
+      "Texture.potion_fireResistance",
+      "Texture.potion_invisibility",
+      "Texture.potion_nightVision",
+      "Texture.potion_jump",
+      "Texture.potion_slowFall",
+      "Texture.potion_levitation",
+      "Texture.potion_wither"
+     ]
+    }
+   }
+  },
+  "controller.render.npcstudio.fx.xp_bottle": {
+   "geometry": "Geometry.item_sprite",
+   "materials": [
+    {
+     "*": "Material.xp"
+    }
+   ],
+   "textures": [
+    "Texture.xp_bottle",
+    "Texture.enchanted"
+   ]
+  },
+  "controller.render.npcstudio.fx.firework": {
+   "geometry": "Geometry.fireworks_rocket",
+   "materials": [
+    {
+     "*": "Material.fireworks_rocket"
+    }
+   ],
+   "textures": [
+    "Texture.fireworks"
+   ]
+  },
+  "controller.render.npcstudio.fx.crit": {
+   "geometry": "Geometry.fx_crit",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.magic": {
+   "geometry": "Geometry.fx_magic",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.explosion": {
+   "geometry": "Geometry.fx_explosion",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ]
+  },
+  "controller.render.npcstudio.fx.smoke": {
+   "geometry": "Geometry.fx_smoke",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ]
+  },
+  "controller.render.npcstudio.fx.hearts": {
+   "geometry": "Geometry.fx_hearts",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.angry": {
+   "geometry": "Geometry.fx_angry",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.totem": {
+   "geometry": "Geometry.fx_totem",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.snow": {
+   "geometry": "Geometry.fx_snow",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ]
+  },
+  "controller.render.npcstudio.fx.splash": {
+   "geometry": "Geometry.fx_splash",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ]
+  },
+  "controller.render.npcstudio.fx.dust": {
+   "geometry": "Geometry.fx_dust",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ]
+  },
+  "controller.render.npcstudio.fx.fire": {
+   "geometry": "Geometry.fx_fire",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.soul_fire": {
+   "geometry": "Geometry.fx_soulfire",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.lightning": {
+   "geometry": "Array.g[math.clamp(query.property('npcstudio:fx_var'), 0, 3)]",
+   "materials": [
+    {
+     "*": "Material.blend"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "arrays": {
+    "geometries": {
+     "Array.g": [
+      "Geometry.fx_bolt0",
+      "Geometry.fx_bolt1",
+      "Geometry.fx_bolt2",
+      "Geometry.fx_bolt3"
+     ]
+    }
+   },
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.ice": {
+   "geometry": "Geometry.fx_ice",
+   "materials": [
+    {
+     "*": "Material.blend"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ]
+  },
+  "controller.render.npcstudio.fx.crit1": {
+   "geometry": "Geometry.fx_crit1",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.smoke1": {
+   "geometry": "Geometry.fx_smoke1",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ]
+  },
+  "controller.render.npcstudio.fx.portal1": {
+   "geometry": "Geometry.fx_portal1",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.sonic1": {
+   "geometry": "Geometry.fx_sonic1",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true,
+   "uv_anim": {
+    "offset": [
+     "math.clamp(query.property('npcstudio:fx_var'), 0, 7) * 0.125",
+     0
+    ],
+    "scale": [
+     1,
+     1
+    ]
+   }
+  }
+ }
+}

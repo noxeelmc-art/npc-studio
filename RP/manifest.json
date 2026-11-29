@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "NPC Studio V3 [RP]",
-    "description": "§bThe look of NPC Studio V3:§r NPC models, skins, capes, posable mobs, cameras and the Studio panel.\n§7Works with the NPC Studio V3 behavior pack.\n§fBy NoxeelMC §7· youtube.com/@NoxeelMC",
+    "description": "\u00a7bThe look of NPC Studio V3:\u00a7r NPC models, skins, capes, posable mobs, cameras and the Studio panel.\n\u00a77Works with the NPC Studio V3 behavior pack.\n\u00a7fBy NoxeelMC \u00a77\u00b7 youtube.com/@NoxeelMC",
     "uuid": "b82d7e2a-8ee9-4d8a-a24e-eabd0e1de294",
     "version": [
       4,
-      28,
+      29,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "11d768f4-bb2e-45d3-a51c-2d7025d4f85b",
       "version": [
         4,
-        28,
+        29,
         0
       ]
     }

@@ -10,7 +10,8 @@
         "green": "textures/entity/npcstudio/backdrop_green",
         "black": "textures/entity/npcstudio/backdrop_black",
         "white": "textures/entity/npcstudio/backdrop_white",
-        "blue": "textures/entity/npcstudio/backdrop_blue"
+        "blue": "textures/entity/npcstudio/backdrop_blue",
+        "red": "textures/entity/npcstudio/backdrop_red"
       },
       "geometry": {
         "default": "geometry.npcstudio.backdrop"

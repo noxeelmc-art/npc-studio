@@ -38,7 +38,7 @@ export const CHAPTERS = [
         "§bModel settings§f: Classic / Slim / Mob Props, Skin, Mob, 3D model, Cloak, Nametag, §bSneak§f, §bLiving§f (breathing), Animation.",
         "§bInventory§f: the six slots, Item State, Wardrobe, Trim Studio.",
         "§bTransform§f: Position, Rotation X / Y / Z, Scale, §bCome To Me§f (the NPC jumps to you), §bLook Where I Look§f (its head copies your view), and Look: §bAt me§f turns the NPC to you once, §bHead§f keeps its head following players, §bFlip§f turns it around.",
-        "§bEffects§f: NPC Bright and §bOn Fire§f (flames, no damage).",
+        "§bEffects§f: NPC Bright, §bOn Fire§f (Minecraft's own burning, no damage), §bHurt Flash§f (the red hit colour, held still) and §bFrozen§f.",
         "§7World tab: Gamerules and Lighting (World Bright = you see everything fully lit). Camera tab: Guide Off / Thirds / Cross. Cameras also sit in the strip on the right."
       ]),
       P("sliders", "Live Editor (no reload)", [
@@ -119,6 +119,12 @@ export const CHAPTERS = [
         "",
         "§bLayer Shot§f takes 3 photos from the same camera: full shot, NPCs on green, background only. They line up perfectly.",
         "§7Use a flat area: blocks between camera and NPC still show."
+      ]),
+      P("prop", "FX Lab", [
+        "Panel > §bFX Lab§f: frozen projectiles and effects that look exactly like vanilla. They stay still, so your photo catches them whole.",
+        "§fProjectiles§7: arrow, trident, fireballs, snowball, egg, ender pearl, wind charge, splash potion, Bottle o' Enchanting, firework. §fArrow Rain§7 places a volley.",
+        "§fEffects§7: critical hits, magic crits, explosion, smoke, hearts, angry cloud, totem pop, snow, water splash, dust, fire, soul fire, lightning, ice block, sonic boom.",
+        "§7Look at an NPC first and hits land on its chest, hearts over its head, fire and ice at its feet. Tap an effect with the Baton to edit: size, aim, trail, position, copy, delete."
       ]),
       P("prop", "Block, Item & Particle Props", [
         "§fBlock & Item Props§7: a floating block or item you move, turn (Display > Turn The Prop) and scale.",

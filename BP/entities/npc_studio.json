@@ -282,7 +282,7 @@
           "type": "int",
           "range": [
             0,
-            262143
+            1048575
           ],
           "default": 0,
           "client_sync": true
@@ -320,7 +320,6 @@
       "minecraft:knockback_resistance": {
         "value": 1.0
       },
-      "minecraft:fire_immune": true,
       "minecraft:persistent": {},
       "minecraft:nameable": {
         "always_show": false,

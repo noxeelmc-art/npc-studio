@@ -8,7 +8,8 @@
             "Texture.green",
             "Texture.black",
             "Texture.white",
-            "Texture.blue"
+            "Texture.blue",
+            "Texture.red"
           ]
         }
       },

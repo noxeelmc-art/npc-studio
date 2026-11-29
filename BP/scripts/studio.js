@@ -18,7 +18,7 @@ import { allCameras, getSelectedCamera, lookThrough, camState, isCamLocked } fro
 import { getSelection, setOutlinesHidden, areOutlinesHidden } from "./selection.js";
 
 const BACKDROP_ID = "npcstudio:backdrop";
-export const BACKDROP_COLORS = ["Green Screen", "Black", "White", "Blue Screen"];
+export const BACKDROP_COLORS = ["Green Screen", "Black", "White", "Blue Screen", "Red Screen"];
 
 // =====================================================================================
 // Thirds guide (HUD overlay, RP/ui/hud_screen.json shows titles that start with "npcg:")

@@ -30,7 +30,8 @@ import {
 import { placeCameraAtView, openCameraPanel, flyCam, allCameras, getSelectedCamera, openLiveCamera, exitView, isViewing } from "./camera.js";
 import {
   select, selectMany, clearSelection, getSelection, isBright, setBright, getCape, setCape, capeLabel, capeIcon, isProp, areOutlinesHidden, setOutlinesHidden,
-  getOutlineLook, setOutlineLook, THICKNESS, OUTLINE_STYLES, refreshOutline
+  getOutlineLook, setOutlineLook, THICKNESS, OUTLINE_STYLES, refreshOutline,
+  isHurt, setHurt, isFrozen, setFrozen
 } from "./selection.js";
 import { poseRows, resetPart, transformRows, trimPage, timeRows, fogRows, setPoseBone } from "./live.js";
 import {
@@ -39,6 +40,7 @@ import {
   depthOn, setDepth, depthStart, depthLength, setDepthStart, setDepthLength, DEPTH_STARTS, DEPTH_LENGTHS, chunks,
   HAZE_LEVELS, hazeLevel, setHazeLevel
 } from "./studio.js";
+import { openFxMenu } from "./fx.js";
 import { openPropMenu, openParticleMenu, openCrowdMenu, openScenesMenu, openToolsMenu, openStudioRules } from "./props.js";
 
 export const TABS = ["Display", "Pose", "Presets", "World", "Camera", "Layers"];
@@ -277,6 +279,8 @@ function displayTab(player, m, npc, self) {
   m.section("fx", "Effects", ICON("bright"));
   m.toggle("NPC Bright", isBright(npc), () => (setBright(npc, !isBright(npc)), self()));
   m.toggle("On Fire", isOnFire(npc), () => (setOnFire(npc, !isOnFire(npc)), self()));
+  m.toggle("Hurt Flash", isHurt(npc), () => (setHurt(npc, !isHurt(npc)), self()));
+  m.toggle("Frozen", isFrozen(npc), () => (setFrozen(npc, !isFrozen(npc)), self()));
 
   const look = getOutlineLook();
   m.section("ol", "Outline", ICON("outline"));
@@ -381,6 +385,7 @@ function presetsTab(player, m, npc, self) {
   m.btn("Bulk Tools", ICON("bulkequip"), () => openBulkMenu(player, self));
   m.section("props", "Props", ICON("prop"));
   m.btn("Block Props", ICON("prop"), () => openPropMenu(player, self));
+  m.btn("FX Lab", "textures/items/arrow", () => openFxMenu(player, self));
   m.btn("Particles", ICON("particle"), () => openParticleMenu(player, self));
   m.btn("Mob Props", "textures/items/npcstudio_mob_tool", () => openMobToolMenu(player, self));
   m.section("tools", "Tools", ICON("tools"));

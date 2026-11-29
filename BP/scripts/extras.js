@@ -5,7 +5,7 @@
  * Copyright (c) 2026 NoxeelMC.
  */
 import { world, system, NPC_FAMILY, toDeg } from "./core.js";
-import { getRot, getPos, setRot, setPos, getScale, getAnim, setAnim, pushUndo } from "./rig.js";
+import { getRot, getPos, setRot, setPos, getAnim, setAnim, pushUndo } from "./rig.js";
 import { ALL_POSES } from "./poses.js";
 
 // ---------- Sneak: the crouch pose on the bones it uses, the rest of the pose stays ----------
@@ -57,16 +57,34 @@ export function flip(npc) {
   npc.setRotation({ x: 0, y: npc.getRotation().y + 180 });
 }
 
-// ---------- On Fire: flames around the NPC (it takes no damage) ----------
+// ---------- On Fire: Minecraft's own burning (the vanilla flames on the body, no damage) ----------
+// The NPC really burns, so it shows exactly the fire a burning mob shows. Its damage sensor
+// cancels every hit, so it never takes damage; the flames are topped up before they run out.
 const FIRE_KEY = "npcstudio:on_fire";
 const burning = new Map(); // npc.id -> npc
 export function isOnFire(npc) {
   return !!npc.getDynamicProperty(FIRE_KEY);
 }
+function ignite(npc) {
+  try {
+    npc.setOnFire(20, false);
+  } catch {
+    /* in water, or an NPC from an older version (fire immune) */
+  }
+}
 export function setOnFire(npc, on) {
   npc.setDynamicProperty(FIRE_KEY, on ? true : undefined);
-  if (on) burning.set(npc.id, npc);
-  else burning.delete(npc.id);
+  if (on) {
+    burning.set(npc.id, npc);
+    ignite(npc);
+  } else {
+    burning.delete(npc.id);
+    try {
+      npc.extinguishFire(false);
+    } catch {
+      /* not burning */
+    }
+  }
 }
 system.runInterval(() => {
   for (const [id, npc] of burning) {
@@ -74,21 +92,9 @@ system.runInterval(() => {
       burning.delete(id);
       continue;
     }
-    const s = getScale(npc);
-    const l = npc.location;
-    for (let i = 0; i < 3; i++) {
-      try {
-        npc.dimension.spawnParticle("minecraft:basic_flame_particle", {
-          x: l.x + (Math.random() - 0.5) * 0.7 * s,
-          y: l.y + Math.random() * 1.9 * s,
-          z: l.z + (Math.random() - 0.5) * 0.7 * s
-        });
-      } catch {
-        /* chunk not loaded */
-      }
-    }
+    ignite(npc);
   }
-}, 3);
+}, 100);
 // after a reload / rejoin: find the NPCs that are still set on fire
 system.runTimeout(() => {
   for (const d of ["overworld", "nether", "the_end"]) {

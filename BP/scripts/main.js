@@ -17,6 +17,7 @@ import { openMainMenu, openManageMenu, getLookedAtNPC, startLookLoop } from "./n
 import { openCameraToolMenu, openCameraPanel, camState, viewThrough, exitView, isViewing } from "./camera.js";
 import { openMobToolMenu, openMobManageMenu, tryRide, tryDismount } from "./mobs.js";
 import { quickEquip } from "./wardrobe.js";
+import { isFx, openFxEditor } from "./fx.js";
 import { isInGizmo, endGizmo, gizmoHotbar, gizmoToolUse, restoreAfterRejoin, cleanupGizmos } from "./poseEditor.js";
 import { inCinema, exitCinema, restoreCinemaAfterRejoin, cinemaHotbar, cinemaTap } from "./cinema.js";
 import { isStudioTempItem, purgeTempItems } from "./hotbar.js";
@@ -168,6 +169,9 @@ safeOn(() => world.beforeEvents.playerInteractWithEntity, (ev) => {
   if (target.typeId === CAMERA_ID) {
     ev.cancel = true;
     system.run(() => openCameraPanel(player, target));
+  } else if (isFx(target)) {
+    ev.cancel = true;
+    system.run(() => openFxEditor(player, target));
   } else if (target.hasTag?.(MOB_TAG)) {
     ev.cancel = true;
     system.run(() => openMobManageMenu(player, target));
@@ -212,6 +216,10 @@ safeOn(() => world.afterEvents.entityHitEntity, (ev) => {
       viewThrough(attacker, camState(target), true);
       actionbar(attacker, `§7Looking through ${target.nameTag}. Hit it again to exit.`);
     }
+    return;
+  }
+  if (isFx(target) && (!held || held.typeId === WAND_ID)) {
+    openFxEditor(attacker, target);
     return;
   }
   if (target?.hasTag?.(MOB_TAG) && held?.typeId === MOB_TOOL_ID) {

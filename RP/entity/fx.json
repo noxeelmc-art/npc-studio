@@ -1,0 +1,311 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "npcstudio:fx",
+   "materials": {
+    "arrow": "arrow",
+    "fireball": "fireball",
+    "snowball": "snowball",
+    "egg": "egg",
+    "ender_pearl": "ender_pearl",
+    "breeze_wind": "breeze_wind",
+    "fireworks_rocket": "fireworks_rocket",
+    "splash": "splash_potion_enchanted",
+    "xp": "xp_bottle",
+    "alpha": "entity_alphatest",
+    "glint": "entity_alphatest_glint",
+    "blend": "entity_alphablend"
+   },
+   "textures": {
+    "atlas": "textures/entity/npcstudio/fx_atlas",
+    "enchanted": "textures/misc/enchanted_item_glint",
+    "arrows": "textures/entity/arrows",
+    "trident": "textures/entity/trident",
+    "fireball": "textures/items/fireball",
+    "dragon_fireball": "textures/items/dragon_fireball",
+    "snowball": "textures/items/snowball",
+    "egg": "textures/items/egg",
+    "egg_brown": "textures/items/brown_egg",
+    "egg_blue": "textures/items/blue_egg",
+    "ender_pearl": "textures/items/ender_pearl",
+    "wind_charge": "textures/entity/wind_charge",
+    "potion_default": "textures/items/potion_bottle_splash",
+    "potion_heal": "textures/items/potion_bottle_splash_heal",
+    "potion_harm": "textures/items/potion_bottle_splash_harm",
+    "potion_poison": "textures/items/potion_bottle_splash_poison",
+    "potion_regeneration": "textures/items/potion_bottle_splash_regeneration",
+    "potion_moveSpeed": "textures/items/potion_bottle_splash_moveSpeed",
+    "potion_moveSlowdown": "textures/items/potion_bottle_splash_moveSlowdown",
+    "potion_damageBoost": "textures/items/potion_bottle_splash_damageBoost",
+    "potion_weakness": "textures/items/potion_bottle_splash_weakness",
+    "potion_fireResistance": "textures/items/potion_bottle_splash_fireResistance",
+    "potion_invisibility": "textures/items/potion_bottle_splash_invisibility",
+    "potion_nightVision": "textures/items/potion_bottle_splash_nightVision",
+    "potion_jump": "textures/items/potion_bottle_splash_jump",
+    "potion_slowFall": "textures/items/potion_bottle_splash_slowFall",
+    "potion_levitation": "textures/items/potion_bottle_splash_levitation",
+    "potion_wither": "textures/items/potion_bottle_splash_wither",
+    "xp_bottle": "textures/items/experience_bottle",
+    "fireworks": "textures/entity/fireworks"
+   },
+   "geometry": {
+    "arrow": "geometry.arrow",
+    "trident": "geometry.trident",
+    "fireball": "geometry.fireball",
+    "item_sprite": "geometry.item_sprite",
+    "wind_charge": "geometry.wind_charge",
+    "fireworks_rocket": "geometry.fireworks_rocket",
+    "fx_crit": "geometry.npcstudio.fx.crit",
+    "fx_magic": "geometry.npcstudio.fx.magic",
+    "fx_explosion": "geometry.npcstudio.fx.explosion",
+    "fx_smoke": "geometry.npcstudio.fx.smoke",
+    "fx_hearts": "geometry.npcstudio.fx.hearts",
+    "fx_angry": "geometry.npcstudio.fx.angry",
+    "fx_totem": "geometry.npcstudio.fx.totem",
+    "fx_snow": "geometry.npcstudio.fx.snow",
+    "fx_splash": "geometry.npcstudio.fx.splash",
+    "fx_dust": "geometry.npcstudio.fx.dust",
+    "fx_fire": "geometry.npcstudio.fx.fire",
+    "fx_soulfire": "geometry.npcstudio.fx.soulfire",
+    "fx_bolt0": "geometry.npcstudio.fx.bolt0",
+    "fx_bolt1": "geometry.npcstudio.fx.bolt1",
+    "fx_bolt2": "geometry.npcstudio.fx.bolt2",
+    "fx_bolt3": "geometry.npcstudio.fx.bolt3",
+    "fx_ice": "geometry.npcstudio.fx.ice",
+    "fx_crit1": "geometry.npcstudio.fx.crit1",
+    "fx_smoke1": "geometry.npcstudio.fx.smoke1",
+    "fx_portal1": "geometry.npcstudio.fx.portal1",
+    "fx_sonic1": "geometry.npcstudio.fx.sonic1"
+   },
+   "render_controllers": [
+    {
+     "controller.render.npcstudio.fx.arrow": "v.k == 1"
+    },
+    {
+     "controller.render.npcstudio.fx.trident_glint": "v.k == 2 && query.property('npcstudio:fx_var') == 1"
+    },
+    {
+     "controller.render.npcstudio.fx.trident": "v.k == 2 && query.property('npcstudio:fx_var') != 1"
+    },
+    {
+     "controller.render.npcstudio.fx.ghast_fireball": "v.k == 3"
+    },
+    {
+     "controller.render.npcstudio.fx.blaze_fireball": "v.k == 4"
+    },
+    {
+     "controller.render.npcstudio.fx.dragon_fireball": "v.k == 5"
+    },
+    {
+     "controller.render.npcstudio.fx.snowball": "v.k == 6"
+    },
+    {
+     "controller.render.npcstudio.fx.egg": "v.k == 7"
+    },
+    {
+     "controller.render.npcstudio.fx.ender_pearl": "v.k == 8"
+    },
+    {
+     "controller.render.npcstudio.fx.wind_charge": "v.k == 9"
+    },
+    {
+     "controller.render.npcstudio.fx.splash_potion": "v.k == 10"
+    },
+    {
+     "controller.render.npcstudio.fx.xp_bottle": "v.k == 11"
+    },
+    {
+     "controller.render.npcstudio.fx.firework": "v.k == 12"
+    },
+    {
+     "controller.render.npcstudio.fx.crit": "v.k == 20"
+    },
+    {
+     "controller.render.npcstudio.fx.magic": "v.k == 21"
+    },
+    {
+     "controller.render.npcstudio.fx.explosion": "v.k == 22"
+    },
+    {
+     "controller.render.npcstudio.fx.smoke": "v.k == 23"
+    },
+    {
+     "controller.render.npcstudio.fx.hearts": "v.k == 24"
+    },
+    {
+     "controller.render.npcstudio.fx.angry": "v.k == 25"
+    },
+    {
+     "controller.render.npcstudio.fx.totem": "v.k == 26"
+    },
+    {
+     "controller.render.npcstudio.fx.snow": "v.k == 27"
+    },
+    {
+     "controller.render.npcstudio.fx.splash": "v.k == 28"
+    },
+    {
+     "controller.render.npcstudio.fx.dust": "v.k == 29"
+    },
+    {
+     "controller.render.npcstudio.fx.fire": "v.k == 30"
+    },
+    {
+     "controller.render.npcstudio.fx.soul_fire": "v.k == 31"
+    },
+    {
+     "controller.render.npcstudio.fx.lightning": "v.k == 32"
+    },
+    {
+     "controller.render.npcstudio.fx.ice": "v.k == 33"
+    },
+    {
+     "controller.render.npcstudio.fx.crit1": "v.k == 40"
+    },
+    {
+     "controller.render.npcstudio.fx.smoke1": "v.k == 41"
+    },
+    {
+     "controller.render.npcstudio.fx.portal1": "v.k == 42"
+    },
+    {
+     "controller.render.npcstudio.fx.sonic1": "v.k == 43"
+    }
+   ],
+   "animations": {
+    "billboard": "animation.actor.billboard",
+    "arrow": "animation.npcstudio.fx.arrow",
+    "trident": "animation.npcstudio.fx.trident",
+    "ghast_fireball": "animation.npcstudio.fx.ghast_fireball",
+    "blaze_fireball": "animation.npcstudio.fx.blaze_fireball",
+    "dragon_fireball": "animation.npcstudio.fx.dragon_fireball",
+    "snowball": "animation.npcstudio.fx.snowball",
+    "egg": "animation.npcstudio.fx.egg",
+    "ender_pearl": "animation.npcstudio.fx.ender_pearl",
+    "wind_charge": "animation.npcstudio.fx.wind_charge",
+    "splash_potion": "animation.npcstudio.fx.splash_potion",
+    "xp_bottle": "animation.npcstudio.fx.xp_bottle",
+    "firework": "animation.npcstudio.fx.firework",
+    "crit": "animation.npcstudio.fx.crit",
+    "magic": "animation.npcstudio.fx.magic",
+    "explosion": "animation.npcstudio.fx.explosion",
+    "smoke": "animation.npcstudio.fx.smoke",
+    "hearts": "animation.npcstudio.fx.hearts",
+    "angry": "animation.npcstudio.fx.angry",
+    "totem": "animation.npcstudio.fx.totem",
+    "snow": "animation.npcstudio.fx.snow",
+    "splash": "animation.npcstudio.fx.splash",
+    "dust": "animation.npcstudio.fx.dust",
+    "fire": "animation.npcstudio.fx.fire",
+    "soul_fire": "animation.npcstudio.fx.soul_fire",
+    "lightning": "animation.npcstudio.fx.lightning",
+    "ice": "animation.npcstudio.fx.ice",
+    "crit1": "animation.npcstudio.fx.crit1",
+    "smoke1": "animation.npcstudio.fx.smoke1",
+    "portal1": "animation.npcstudio.fx.portal1",
+    "sonic1": "animation.npcstudio.fx.sonic1"
+   },
+   "scripts": {
+    "pre_animation": [
+     "v.k = query.property('npcstudio:fx_kind');"
+    ],
+    "animate": [
+     {
+      "billboard": "v.k == 3 || v.k == 4 || v.k == 5 || v.k == 6 || v.k == 7 || v.k == 8 || v.k == 10 || v.k == 11"
+     },
+     {
+      "arrow": "v.k == 1"
+     },
+     {
+      "trident": "v.k == 2"
+     },
+     {
+      "ghast_fireball": "v.k == 3"
+     },
+     {
+      "blaze_fireball": "v.k == 4"
+     },
+     {
+      "dragon_fireball": "v.k == 5"
+     },
+     {
+      "snowball": "v.k == 6"
+     },
+     {
+      "egg": "v.k == 7"
+     },
+     {
+      "ender_pearl": "v.k == 8"
+     },
+     {
+      "wind_charge": "v.k == 9"
+     },
+     {
+      "splash_potion": "v.k == 10"
+     },
+     {
+      "xp_bottle": "v.k == 11"
+     },
+     {
+      "firework": "v.k == 12"
+     },
+     {
+      "crit": "v.k == 20"
+     },
+     {
+      "magic": "v.k == 21"
+     },
+     {
+      "explosion": "v.k == 22"
+     },
+     {
+      "smoke": "v.k == 23"
+     },
+     {
+      "hearts": "v.k == 24"
+     },
+     {
+      "angry": "v.k == 25"
+     },
+     {
+      "totem": "v.k == 26"
+     },
+     {
+      "snow": "v.k == 27"
+     },
+     {
+      "splash": "v.k == 28"
+     },
+     {
+      "dust": "v.k == 29"
+     },
+     {
+      "fire": "v.k == 30"
+     },
+     {
+      "soul_fire": "v.k == 31"
+     },
+     {
+      "lightning": "v.k == 32"
+     },
+     {
+      "ice": "v.k == 33"
+     },
+     {
+      "crit1": "v.k == 40"
+     },
+     {
+      "smoke1": "v.k == 41"
+     },
+     {
+      "portal1": "v.k == 42"
+     },
+     {
+      "sonic1": "v.k == 43"
+     }
+    ]
+   }
+  }
+ }
+}
