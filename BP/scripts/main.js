@@ -28,6 +28,7 @@ import { dropPlayer } from "./selection.js";
 // import "./viewport.js"; // free look handlers: back on together with NPCS_FREELOOK
 import { restoreFog } from "./fog.js";
 import { ALL_POSES, QUICK_CYCLE } from "./poses.js";
+import { migrateV4, markV4 } from "./skins.js";
 
 // V3.1: only two items. Everything else lives in the editor (Baton) and its bottom bar.
 const STARTER_ITEMS = [WAND_ID, MONITOR_ID];
@@ -43,6 +44,19 @@ system.runTimeout(cleanupGizmos, 20);
 system.runTimeout(() => world.getAllPlayers().forEach((p) => restoreAfterRejoin(p)), 25);
 // the editor hides the HUD while its menus are open: make sure nobody is left without one after a reload
 system.runTimeout(() => world.getAllPlayers().forEach((p) => !inCinema(p) && editorHudReset(p)), 30);
+
+// V4: NPCs from older worlds get their slim arms back once (the property moved into npcstudio:flags)
+system.runTimeout(() => {
+  for (const d of ["overworld", "nether", "the_end"]) {
+    try {
+      world.getDimension(d).getEntities({ type: NPC_ID }).forEach(migrateV4);
+    } catch {
+      /* ignore */
+    }
+  }
+}, 35);
+safeOn(() => world.afterEvents.entityLoad, (e) => e.entity?.typeId === NPC_ID && migrateV4(e.entity), "entityLoad");
+safeOn(() => world.afterEvents.entitySpawn, (e) => e.entity?.typeId === NPC_ID && markV4(e.entity), "entitySpawn");
 
 // ---------- slash commands: /exitcam  /npc  /cameras ----------
 safeOn(() => system.beforeEvents.startup, (ev) => {

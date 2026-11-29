@@ -87,6 +87,34 @@
             "(math.mod(math.floor(query.property('npcstudio:root_pos') / 256), 256) - 128) * 0.25",
             "(math.floor(query.property('npcstudio:root_pos') / 65536) - 128) * 0.25"
           ]
+        },
+        "rightForearm": {
+          "rotation": [
+            "-(math.mod(query.property('npcstudio:bends'), 64) - 8) * 3",
+            0,
+            0
+          ]
+        },
+        "leftForearm": {
+          "rotation": [
+            "-(math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) - 8) * 3",
+            0,
+            0
+          ]
+        },
+        "rightShin": {
+          "rotation": [
+            "(math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) - 8) * 3",
+            0,
+            0
+          ]
+        },
+        "leftShin": {
+          "rotation": [
+            "(math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) - 8) * 3",
+            0,
+            0
+          ]
         }
       }
     }

@@ -48,7 +48,12 @@ export const MOBS = [
    "left_arm": "Left arm",
    "right_leg": "Right leg",
    "left_leg": "Left leg"
-  }
+  },
+  "variants": [
+   "Skeleton",
+   "Stray",
+   "Bogged"
+  ]
  },
  {
   "key": "wither_skeleton",
@@ -250,7 +255,11 @@ export const MOBS = [
    "left_arm": "Front left leg",
    "right_leg": "Back right leg",
    "left_leg": "Back left leg"
-  }
+  },
+  "variants": [
+   "Red",
+   "Brown"
+  ]
  },
  {
   "key": "pig",
@@ -274,7 +283,18 @@ export const MOBS = [
    "left_arm": "Front left leg",
    "right_leg": "Back right leg",
    "left_leg": "Back left leg"
-  }
+  },
+  "variants": [
+   "Pale",
+   "Ashen",
+   "Black",
+   "Chestnut",
+   "Rusty",
+   "Snowy",
+   "Spotted",
+   "Striped",
+   "Woods"
+  ]
  },
  {
   "key": "fox",
@@ -286,7 +306,11 @@ export const MOBS = [
    "left_arm": "Front left leg",
    "right_leg": "Back right leg",
    "left_leg": "Back left leg"
-  }
+  },
+  "variants": [
+   "Red",
+   "Snow"
+  ]
  },
  {
   "key": "horse",
@@ -298,7 +322,18 @@ export const MOBS = [
    "left_arm": "Front left leg",
    "right_leg": "Back right leg",
    "left_leg": "Back left leg"
-  }
+  },
+  "variants": [
+   "Brown",
+   "White",
+   "Creamy",
+   "Chestnut",
+   "Dark Brown",
+   "Gray",
+   "Black",
+   "Skeleton",
+   "Zombie"
+  ]
  },
  {
   "key": "camel",
@@ -322,7 +357,11 @@ export const MOBS = [
    "left_arm": "Left front legs",
    "right_leg": "Right back legs",
    "left_leg": "Left back legs"
-  }
+  },
+  "variants": [
+   "Spider",
+   "Cave Spider"
+  ]
  },
  {
   "key": "axolotl",
@@ -334,7 +373,14 @@ export const MOBS = [
    "left_arm": "Front left leg",
    "right_leg": "Back right leg",
    "left_leg": "Back left leg"
-  }
+  },
+  "variants": [
+   "Lucy",
+   "Wild",
+   "Gold",
+   "Cyan",
+   "Blue"
+  ]
  },
  {
   "key": "frog",
@@ -346,6 +392,11 @@ export const MOBS = [
    "left_arm": "Left arm",
    "right_leg": "Right leg",
    "left_leg": "Left leg"
-  }
+  },
+  "variants": [
+   "Temperate",
+   "Warm",
+   "Cold"
+  ]
  }
 ];

@@ -41,11 +41,14 @@ WINGS = {"right_arm": "Right wing", "left_arm": "Left wing"}
 #   rest:   rotation added to a bone so the mob stands the way it does in game
 #   glow:   the texture's alpha means "glows" (enderman / spider eyes), not "see-through"
 #   icon:   the bone whose front is the button picture (default: the head part)
+#   variants: Minecraft's other textures for the same model [(name, texture)], the first is the mob's own
+#             (Java's mob variants; picked with npcstudio:look bits 12-15)
 MOBS = [
     ("zombie", "Zombie", "geometry.zombie.v1.8", "textures/entity/zombie/zombie", H, {}),
     ("husk", "Husk", "geometry.zombie.husk.v1.8", "textures/entity/zombie/husk", H, {}),
     ("drowned", "Drowned", "geometry.zombie.drowned.v1.16", "textures/entity/zombie/drowned", H, {}),
-    ("skeleton", "Skeleton", "geometry.skeleton.v1.8", "textures/entity/skeleton/skeleton", H, {}),
+    ("skeleton", "Skeleton", "geometry.skeleton.v1.8", "textures/entity/skeleton/skeleton", H,
+     {"variants": [("Skeleton", "textures/entity/skeleton/skeleton"), ("Stray", "textures/entity/skeleton/stray"), ("Bogged", "textures/entity/skeleton/bogged")]}),
     ("wither_skeleton", "Wither Skeleton", "geometry.skeleton.wither.v1.8", "textures/entity/skeleton/wither_skeleton", H, {}),
     ("enderman", "Enderman", "geometry.enderman.v1.8", "textures/entity/enderman/enderman", H, {"glow": True}),
     ("creeper", "Creeper", "geometry.creeper.v1.8", "textures/entity/creeper/creeper",
@@ -82,18 +85,26 @@ MOBS = [
     ("cow", "Cow", "geometry.cow.v2", "textures/entity/cow/cow_v2",
      {"head": "head", "body": "body", "right_arm": "leg2", "left_arm": "leg3", "right_leg": "leg0", "left_leg": "leg1"}, {"labels": LEGS4, "kind": "animal"}),
     ("mooshroom", "Mooshroom", "geometry.mooshroom.v2", "textures/entity/cow/mooshroom_v2",
-     {"head": "head", "body": "body", "right_arm": "leg2", "left_arm": "leg3", "right_leg": "leg0", "left_leg": "leg1"}, {"labels": LEGS4, "kind": "animal"}),
+     {"head": "head", "body": "body", "right_arm": "leg2", "left_arm": "leg3", "right_leg": "leg0", "left_leg": "leg1"},
+     {"labels": LEGS4, "kind": "animal", "variants": [("Red", "textures/entity/cow/mooshroom_v2"), ("Brown", "textures/entity/cow/brown_mooshroom_v2")]}),
     ("pig", "Pig", "geometry.pig.v3", "textures/entity/pig/pig_v3",
      {"head": "head", "body": "body", "right_arm": "leg2", "left_arm": "leg3", "right_leg": "leg0", "left_leg": "leg1"}, {"labels": LEGS4, "kind": "animal"}),
     ("wolf", "Wolf", "geometry.wolf", "textures/entity/wolf/wolf",
-     {"head": "head", "body": "body", "right_arm": "leg2", "left_arm": "leg3", "right_leg": "leg0", "left_leg": "leg1"}, {"labels": LEGS4, "kind": "animal"}),
+     {"head": "head", "body": "body", "right_arm": "leg2", "left_arm": "leg3", "right_leg": "leg0", "left_leg": "leg1"},
+     {"labels": LEGS4, "kind": "animal", "variants": [(n, f"textures/entity/wolf/{t}") for n, t in (
+         ("Pale", "wolf"), ("Ashen", "wolf_ashen"), ("Black", "wolf_black"), ("Chestnut", "wolf_chestnut"), ("Rusty", "wolf_rusty"),
+         ("Snowy", "wolf_snowy"), ("Spotted", "wolf_spotted"), ("Striped", "wolf_striped"), ("Woods", "wolf_woods"))]}),
     ("fox", "Fox", "geometry.fox", "textures/entity/fox/fox",
      {"head": "head", "body": "body", "right_arm": "leg2", "left_arm": "leg3", "right_leg": "leg0", "left_leg": "leg1"},
-     {"labels": LEGS4, "kind": "animal", "hide": ["head_sleeping"]}),
+     {"labels": LEGS4, "kind": "animal", "hide": ["head_sleeping"],
+      "variants": [("Red", "textures/entity/fox/fox"), ("Snow", "textures/entity/fox/arctic_fox")]}),
     ("horse", "Horse", "geometry.horse.v3", "textures/entity/horse2/horse_brown",
      {"head": "Neck", "body": "Body", "right_arm": "LegFR", "left_arm": "LegFL", "right_leg": "LegBR", "left_leg": "LegBL"},
      {"labels": {"head": "Head & neck", **LEGS4}, "kind": "animal", "icon": "Head",
-      "hide": ["MuleEarL", "MuleEarR", "ReinsL", "ReinsR", "Bridle", "BagL", "BagR", "Saddle"]}),
+      "hide": ["MuleEarL", "MuleEarR", "ReinsL", "ReinsR", "Bridle", "BagL", "BagR", "Saddle"],
+      "variants": [(n, f"textures/entity/horse2/horse_{t}") for n, t in (
+          ("Brown", "brown"), ("White", "white"), ("Creamy", "creamy"), ("Chestnut", "chestnut"), ("Dark Brown", "darkbrown"),
+          ("Gray", "gray"), ("Black", "black"), ("Skeleton", "skeleton"), ("Zombie", "zombie"))]}),
     ("camel", "Camel", "geometry.camel", "textures/entity/camel/camel",
      {"head": "head", "body": "body", "right_arm": "right_front_leg", "left_arm": "left_front_leg", "right_leg": "right_hind_leg", "left_leg": "left_hind_leg"},
      {"labels": LEGS4, "kind": "animal", "hide": ["saddle", "bridle", "reins"]}),
@@ -103,14 +114,18 @@ MOBS = [
       "kind": "animal", "glow": True,
       "rest": {"leg0": [0, 45, -45], "leg1": [0, -45, 45], "leg2": [0, 22.5, -33.3], "leg3": [0, -22.5, 33.3],
                "leg4": [0, -22.5, -33.3], "leg5": [0, 22.5, 33.3], "leg6": [0, -45, -45], "leg7": [0, 45, 45]},
-      "extra": {"leg4": "right_arm", "leg5": "left_arm", "leg2": "right_leg", "leg3": "left_leg"}}),
+      "extra": {"leg4": "right_arm", "leg5": "left_arm", "leg2": "right_leg", "leg3": "left_leg"},
+      "variants": [("Spider", "textures/entity/spider/spider"), ("Cave Spider", "textures/entity/spider/cave_spider")]}),
     ("axolotl", "Axolotl", "geometry.axolotl", "textures/entity/axolotl/axolotl_lucy",
      {"head": "head", "body": "body", "right_arm": "right_arm", "left_arm": "left_arm", "right_leg": "right_leg", "left_leg": "left_leg"},
-     {"labels": LEGS4, "kind": "animal"}),
+     {"labels": LEGS4, "kind": "animal", "variants": [(n, f"textures/entity/axolotl/axolotl_{t}") for n, t in (
+         ("Lucy", "lucy"), ("Wild", "wild"), ("Gold", "gold"), ("Cyan", "cyan"), ("Blue", "blue"))]}),
     ("frog", "Frog", "geometry.frog", "textures/entity/frog/temperate_frog",
      {"head": "head", "body": "body", "right_arm": "right_arm", "left_arm": "left_arm", "right_leg": "right_leg", "left_leg": "left_leg"},
-     {"kind": "animal", "hide": ["tongue", "croaking_body"]}),
+     {"kind": "animal", "hide": ["tongue", "croaking_body"],
+      "variants": [("Temperate", "textures/entity/frog/temperate_frog"), ("Warm", "textures/entity/frog/warm_frog"), ("Cold", "textures/entity/frog/cold_frog")]}),
 ]
+VARIANT_STRIDE = 16  # texture slots per mob in the render controller (look bits 12-15)
 DEFAULT_LABELS = {"head": "Head", "body": "Body", "right_arm": "Right arm", "left_arm": "Left arm", "right_leg": "Right leg", "left_leg": "Left leg"}
 
 
@@ -343,7 +358,10 @@ def main():
             extras[key] = extra
         face_icon(key, vanilla, parts, opt).save(os.path.join(HEADS, f"skin{FIRST_MOB + i}.png"))
         labels = {p: opt.get("labels", {}).get(p, DEFAULT_LABELS[p]) for p in PARTS if p in parts}
-        js.append({"key": key, "name": name, "parts": labels})
+        entry = {"key": key, "name": name, "parts": labels}
+        if opt.get("variants"):
+            entry["variants"] = [v[0] for v in opt["variants"]]
+        js.append(entry)
     with open(os.path.join(RP, "models", "entity", "npcstudio_mobs.geo.json"), "w") as f:
         json.dump({"format_version": "1.16.0", "minecraft:geometry": geos}, f, indent=1)
 
@@ -363,9 +381,11 @@ def main():
         del d["geometry"][k]
     for k in [k for k in d["textures"] if k.startswith("mob_")]:
         del d["textures"][k]
-    for key, _, _, tex, *_ in MOBS:
+    for key, _, _, tex, _, opt in MOBS:
         d["geometry"][f"mob_{key}"] = f"geometry.npcstudio.mob.{key}"
         d["textures"][f"mob_{key}"] = tex
+        for n, (_, vt) in enumerate(opt.get("variants", [])[1:], 1):
+            d["textures"][f"mob_{key}_v{n}"] = vt
     d["animations"] = {k: v for k, v in d["animations"].items() if not k.startswith("mobx_")}
     d["scripts"]["animate"] = [a for a in d["scripts"]["animate"] if not (isinstance(a, dict) and next(iter(a)).startswith("mobx_"))]
     for i, (key, *_) in enumerate(MOBS):
@@ -385,13 +405,19 @@ def main():
     glow = "(" + " || ".join(f"{skin} == {k}" for k in glows) + ")" if glows else "0"
     rp = os.path.join(RP, "render_controllers", "npcstudio.rc.json")
     rc = json.load(open(rp))
+    # VARIANT_STRIDE texture slots per mob: its variants, then its own texture again for the unused slots
+    tex = []
+    for key, *_, opt in MOBS:
+        own = [f"Texture.mob_{key}"] + [f"Texture.mob_{key}_v{n}" for n in range(1, len(opt.get("variants", [])))]
+        tex += own + [f"Texture.mob_{key}"] * (VARIANT_STRIDE - len(own))
+    variant = "math.mod(math.floor(query.property('npcstudio:look') / 4096), 16)"
     for name, lit in (("mob", False), ("mob_bright", True)):
         rc["render_controllers"][f"controller.render.npcstudio.{name}"] = {
-            "arrays": {"textures": {"Array.tex": [f"Texture.mob_{m[0]}" for m in MOBS]},
+            "arrays": {"textures": {"Array.tex": tex},
                        "geometries": {"Array.geo": [f"Geometry.mob_{m[0]}" for m in MOBS]}},
             "geometry": f"Array.geo[{skin} - {FIRST_MOB}]",
             "materials": [{"*": f"Array.mat[{glow}]"}],
-            "textures": [f"Array.tex[{skin} - {FIRST_MOB}]"],
+            "textures": [f"Array.tex[({skin} - {FIRST_MOB}) * {VARIANT_STRIDE} + {variant}]"],
             **({"ignore_lighting": True} if lit else {})}
         rc["render_controllers"][f"controller.render.npcstudio.{name}"]["arrays"]["materials"] = {"Array.mat": ["Material.default", "Material.mob_glow"]}
     json.dump(rc, open(rp, "w"), indent=2)

@@ -259,16 +259,6 @@
           "default": 0,
           "client_sync": true
         },
-        "npcstudio:slim": {
-          "type": "bool",
-          "default": false,
-          "client_sync": true
-        },
-        "npcstudio:locked": {
-          "type": "bool",
-          "default": false,
-          "client_sync": true
-        },
         "npcstudio:skin_index": {
           "type": "int",
           "range": [
@@ -282,7 +272,25 @@
           "type": "int",
           "range": [
             0,
-            1048575
+            16777215
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "npcstudio:bends": {
+          "type": "int",
+          "range": [
+            0,
+            16777215
+          ],
+          "default": 2130440,
+          "client_sync": true
+        },
+        "npcstudio:look": {
+          "type": "int",
+          "range": [
+            0,
+            16777215
           ],
           "default": 0,
           "client_sync": true

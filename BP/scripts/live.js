@@ -6,8 +6,8 @@
  */
 import { EasingType } from "@minecraft/server";
 import { system, world, menu, keep, sfx, clamp, orbitPoint, CAM_PRESET, ICON, npcLabel } from "./core.js";
-import { partLabel } from "./skins.js";
-import { getRot, setRot, getPos, setPos, getScale, setScale, pushUndo, BONES, POS_LIMIT } from "./rig.js";
+import { partLabel, isPlayerShaped } from "./skins.js";
+import { getRot, setRot, getPos, setPos, getScale, setScale, pushUndo, BONES, POS_LIMIT, jointOf, getBend, setBend, BEND_MIN, BEND_MAX } from "./rig.js";
 import { TRIM_DATA, MATERIAL_LABELS, isTrimmable } from "./trimdata.js";
 import { getEquip, equipTrim } from "./wardrobe.js";
 import { FOG_PRESETS, FOG_DISTANCES, getFog, setFog, presetName } from "./fog.js";
@@ -68,6 +68,14 @@ export function poseRows(m, player, npc) {
       setPos(npc, bone.key, [p[0], p[1], p[2]]);
     })
   );
+  // Java's bendable player: arms bend at the elbow, legs at the knee
+  const k = jointOf(bone.key);
+  if (k >= 0 && isPlayerShaped(npc))
+    m.slider(bone.key.endsWith("arm") ? "Elbow" : "Knee", getBend(npc, k), { min: BEND_MIN, max: BEND_MAX, step: [3, 9, 15][s.step], unit: "°" }, (v) => {
+      if (!npc.isValid) return;
+      undoOnce(npc);
+      setBend(npc, k, v);
+    });
 }
 
 /** Reset the part picked in the Pose rows. */
@@ -76,6 +84,8 @@ export function resetPart(player, npc) {
   undoOnce(npc);
   setRot(npc, bone.key, [0, 0, 0]);
   setPos(npc, bone.key, [0, 0, 0]);
+  const k = jointOf(bone.key);
+  if (k >= 0) setBend(npc, k, 0);
 }
 
 /** Size + turn rows (Display tab). */

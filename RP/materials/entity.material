@@ -14,6 +14,14 @@
       "+states": [
         "DisableDepthWrite"
       ]
+    },
+    "npcstudio_crack:entity_alphatest": {
+      "+states": [
+        "Blending",
+        "DisableDepthWrite"
+      ],
+      "blendSrc": "DestColor",
+      "blendDst": "SourceColor"
     }
   }
 }

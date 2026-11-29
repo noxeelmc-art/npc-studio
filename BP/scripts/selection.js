@@ -15,6 +15,8 @@
  *   bits 11-13       Item State picture (bow pulling 0-3, crossbow 0-5), read by RP/attachables
  *   bits 16-17       cloak number high bits
  *   bit 18           FX Lab hurt flash (the vanilla red, held still), bit 19 FX Lab frozen (ice tint)
+ *   bit 20           slim (Alex) arms
+ * The glow outline (look.js) reuses the silhouette: a glowing NPC keeps its armor / layer bits.
  * Outlines are hidden for everyone while anybody is filming (camera view, peek, Photo Mode),
  * so a selection never ends up in a shot.
  */
@@ -110,6 +112,13 @@ export function setFrozen(npc, on) {
   const f = getFlags(npc);
   setFlags(npc, on ? f | FROST_BIT : f & ~FROST_BIT);
 }
+/** Slim (Alex) arms (bit 20). */
+const SLIM_BIT = 1 << 20;
+export const isSlim = (npc) => (getFlags(npc) & SLIM_BIT) !== 0;
+export function setSlim(npc, on) {
+  const f = getFlags(npc);
+  setFlags(npc, on ? f | SLIM_BIT : f & ~SLIM_BIT);
+}
 /** Item State picture for bows / crossbows held by this NPC (RP/attachables read it). */
 export function getItemFrame(npc) {
   return (getFlags(npc) >> 11) & 7;
@@ -175,12 +184,20 @@ function selectedByAnyone(npc) {
   for (const m of selections.values()) if (m.has(npc.id)) return true;
   return false;
 }
+function glowing(npc) {
+  try {
+    return ((Number(npc.getProperty("npcstudio:look") ?? 0) >> 7) & 1) === 1;
+  } catch {
+    return false;
+  }
+}
 function refresh(npcs) {
   const show = !outlinesHidden && filming.size === 0;
   for (const npc of npcs) {
     if (!npc?.isValid) continue;
     const f = getFlags(npc) & ~(1 | (3 << 7) | 512 | 1024 | 16384 | 32768);
-    setFlags(npc, show && selectedByAnyone(npc) ? f | 1 | lookBits(npc) : f);
+    // a glowing NPC that isn't selected: the silhouette in its glow colour, still fitted to its armor
+    setFlags(npc, show && selectedByAnyone(npc) ? f | 1 | lookBits(npc) : glowing(npc) ? f | (lookBits(npc) & ~512) : f);
   }
 }
 function refreshAll() {

@@ -19,7 +19,8 @@ import { openHandbook } from "./handbook.js";
 import { openCameraToolMenu, flyCam } from "./camera.js";
 import { openStudio, openStudioFor } from "./panel.js";
 import { presetToCode, codeToPreset, packPresets, callPresetPacks, packStructures } from "./share.js";
-import { getCape, setCape, isBright, setBright } from "./selection.js";
+import { getCape, setCape, isBright, setBright, isSlim, setSlim } from "./selection.js";
+import { readLook, applyLook } from "./look.js";
 
 // ---------- spawning ----------
 function initNpc(npc, skin, rot, name) {
@@ -86,7 +87,8 @@ export function cloneNpc(player, npc) {
   const c = npc.dimension.spawnEntity(NPC_ID, { x: target.x + (npc.location.x - b.x), y: npc.location.y, z: target.z + (npc.location.z - b.z) });
   c.setRotation(npc.getRotation());
   c.setProperty("npcstudio:skin_index", npc.getProperty("npcstudio:skin_index"));
-  c.setProperty("npcstudio:slim", npc.getProperty("npcstudio:slim"));
+  setSlim(c, isSlim(npc));
+  applyLook(c, readLook(npc));
   applyPose(c, readPose(npc));
   setScale(c, getScale(npc));
   setAnim(c, getAnim(npc));
@@ -107,7 +109,8 @@ export function savePreset(player, npc, name) {
   const data = {
     v: 3,
     skinIndex: npc.getProperty("npcstudio:skin_index"),
-    slim: npc.getProperty("npcstudio:slim"),
+    slim: isSlim(npc),
+    look: readLook(npc),
     pose: readPose(npc),
     scale: getScale(npc),
     anim: getAnim(npc),
@@ -136,7 +139,8 @@ export function applyPreset(npc, name) {
 /** Apply preset data (saved here, from a share code or from a preset pack). */
 export function applyPresetData(npc, d) {
   npc.setProperty("npcstudio:skin_index", d.skinIndex ?? 0);
-  if (d.slim !== undefined) npc.setProperty("npcstudio:slim", !!d.slim);
+  if (d.slim !== undefined) setSlim(npc, !!d.slim);
+  applyLook(npc, d.look ?? 0);
   applyPose(npc, d.pose ?? {});
   if (d.scale) setScale(npc, d.scale);
   setAnim(npc, d.anim ?? 0);
@@ -470,6 +474,54 @@ export function openPresetsMenu(player, back) {
     );
   }
   m.back(back).show(player);
+}
+
+// ---------- Java's "Sync to primary": the selected NPCs take on this NPC's skin, pose, gear... ----------
+const SYNC = [
+  ["skin", "Skin, model and arms", true],
+  ["pose", "Pose (elbows and knees too)", true],
+  ["anim", "Looping animation", false],
+  ["turn", "Facing", false],
+  ["size", "Size", false],
+  ["gear", "Gear and trims", false],
+  ["look", "Cloak, glow, hidden parts, variant", false]
+];
+export function syncFrom(src, targets, what) {
+  const eq = what.gear ? readAllEquip(src) : undefined;
+  let n = 0;
+  for (const t of targets) {
+    if (!t.isValid || t.id === src.id || isLocked(t)) continue;
+    pushUndo(t);
+    if (what.skin) {
+      t.setProperty("npcstudio:skin_index", src.getProperty("npcstudio:skin_index"));
+      setSlim(t, isSlim(src));
+    }
+    if (what.pose) applyPose(t, readPose(src));
+    if (what.anim) setAnim(t, getAnim(src));
+    if (what.turn) {
+      t.setRotation({ x: 0, y: src.getRotation().y });
+      setRot(t, "root", /** @type {[number, number, number]} */ (getRot(src, "root")));
+    }
+    if (what.size) setScale(t, getScale(src));
+    if (eq) for (const { key } of SLOTS) applyEquipInfo(t, key, eq[key]);
+    if (what.look) {
+      applyLook(t, readLook(src));
+      setCape(t, getCape(src));
+      setBright(t, isBright(src));
+    }
+    n++;
+  }
+  return n;
+}
+export function openSyncMenu(player, src, targets, back) {
+  const f = modal(`Sync to ${npcLabel(src)}`);
+  for (const [k, label, def] of SYNC) f.toggle(k, label, def);
+  f.submit("Sync").show(player, (v) => {
+    if (!src.isValid) return back?.();
+    const n = syncFrom(src, targets, v);
+    msg(player, `§a${n} NPC${n === 1 ? "" : "s"} now match ${npcLabel(src)}.`);
+    back?.();
+  }, back);
 }
 
 export function openBulkMenu(player, back) {

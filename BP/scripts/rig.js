@@ -69,6 +69,41 @@ export function getPos(npc, bone) {
 export function setPos(npc, bone, [x, y, z]) {
   safeSet(npc, `${bone}_pos`, pack3(x, y, z, POS_STEP));
 }
+// ---------- elbows and knees (Java's bendable player) ----------
+// npcstudio:bends holds 4 joints x 6 bits; angle = (v - 8) * 3 degrees, so 0 = straight and a joint
+// folds up to 165 degrees (forearms forward, shins back), with a little give the other way.
+export const JOINTS = [
+  { key: "right_elbow", label: "Right Elbow", limb: "right_arm" },
+  { key: "left_elbow", label: "Left Elbow", limb: "left_arm" },
+  { key: "right_knee", label: "Right Knee", limb: "right_leg" },
+  { key: "left_knee", label: "Left Knee", limb: "left_leg" }
+];
+export const BEND_STEP = 3;
+export const BEND_MIN = -24;
+export const BEND_MAX = 165;
+export const BENDS_STRAIGHT = 8 + 8 * 64 + 8 * 4096 + 8 * 262144;
+export const jointOf = (limb) => JOINTS.findIndex((j) => j.limb === limb);
+export function getBends(npc) {
+  const v = Math.max(0, Math.floor(Number(safeGet(npc, "bends", BENDS_STRAIGHT))));
+  return JOINTS.map((_, k) => ((Math.floor(v / 64 ** k) % 64) - 8) * BEND_STEP);
+}
+export function setBends(npc, list) {
+  let v = 0;
+  JOINTS.forEach((_, k) => {
+    const deg = clamp(Number(list?.[k] ?? 0) || 0, BEND_MIN, BEND_MAX);
+    v += (Math.round(deg / BEND_STEP) + 8) * 64 ** k;
+  });
+  if (Number(safeGet(npc, "bends", BENDS_STRAIGHT)) !== v) safeSet(npc, "bends", v);
+}
+export function getBend(npc, k) {
+  return getBends(npc)[k] ?? 0;
+}
+export function setBend(npc, k, deg) {
+  const b = getBends(npc);
+  b[k] = deg;
+  setBends(npc, b);
+}
+
 export function getScale(npc) {
   return safeGet(npc, "scale", 0.9375);
 }
@@ -86,6 +121,8 @@ export function setAnim(npc, i) {
 export function readPose(npc) {
   const out = {};
   for (const { key } of BONES) out[key] = { r: getRot(npc, key), p: getPos(npc, key) };
+  const bend = getBends(npc);
+  if (bend.some((v) => v !== 0)) out.bend = bend; // elbows / knees, left out when all straight
   return out;
 }
 
@@ -104,11 +141,13 @@ export function applyPose(npc, pose) {
       setPos(npc, key, v?.p ?? [0, 0, 0]);
     }
   }
+  setBends(npc, Array.isArray(pose?.bend) ? pose.bend : [0, 0, 0, 0]);
 }
 
 export function mirrorPose(pose) {
   const m = (v) => ({ r: [v.r[0], -v.r[1], -v.r[2]], p: [-v.p[0], v.p[1], v.p[2]] });
   const g = (k) => pose[k] ?? { r: [0, 0, 0], p: [0, 0, 0] };
+  const b = pose.bend ?? [0, 0, 0, 0];
   return {
     head: m(g("head")),
     body: m(g("body")),
@@ -116,7 +155,8 @@ export function mirrorPose(pose) {
     right_arm: m(g("left_arm")),
     left_arm: m(g("right_arm")),
     right_leg: m(g("left_leg")),
-    left_leg: m(g("right_leg"))
+    left_leg: m(g("right_leg")),
+    bend: [b[1] ?? 0, b[0] ?? 0, b[3] ?? 0, b[2] ?? 0]
   };
 }
 
@@ -127,16 +167,19 @@ export function lerpPose(a, b, t) {
     const B = b[key] ?? { r: [0, 0, 0], p: [0, 0, 0] };
     out[key] = { r: A.r.map((v, i) => v + (B.r[i] - v) * t), p: A.p.map((v, i) => v + (B.p[i] - v) * t) };
   }
+  const ab = a.bend ?? [0, 0, 0, 0], bb = b.bend ?? [0, 0, 0, 0];
+  out.bend = ab.map((v, i) => v + ((bb[i] ?? 0) - v) * t);
   return out;
 }
 
-/** Compact preset format: {bone:[rx,ry,rz, px,py,pz]} with anything omitted = 0. */
+/** Compact preset format: {bone:[rx,ry,rz, px,py,pz], bend:[rElbow,lElbow,rKnee,lKnee]} with anything omitted = 0. */
 export function expandPreset(preset) {
   const out = {};
   for (const { key } of BONES) {
     const v = preset[key] ?? [];
     out[key] = { r: [v[0] ?? 0, v[1] ?? 0, v[2] ?? 0], p: [v[3] ?? 0, v[4] ?? 0, v[5] ?? 0] };
   }
+  if (preset.bend) out.bend = [0, 1, 2, 3].map((i) => preset.bend[i] ?? 0);
   return out;
 }
 

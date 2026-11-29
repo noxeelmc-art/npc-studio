@@ -135,11 +135,19 @@ export function niceId(id) {
   return String(id ?? "").replace("minecraft:", "").replace(/_/g, " ");
 }
 
+// Locked NPCs ignore taps and the wand (V4: a dynamic property, the entity property slot went to the elbows)
 export function isLocked(npc) {
   try {
-    return !!npc.getProperty("npcstudio:locked");
+    return !!npc.getDynamicProperty("npcstudio:locked");
   } catch {
     return false;
+  }
+}
+export function setLocked(npc, on) {
+  try {
+    npc.setDynamicProperty("npcstudio:locked", on ? true : undefined);
+  } catch {
+    /* removed */
   }
 }
 

@@ -100,12 +100,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -128,12 +156,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -156,12 +212,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -184,12 +268,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -301,12 +413,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -329,12 +469,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -357,12 +525,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -385,12 +581,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -502,12 +726,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -530,12 +782,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -558,12 +838,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -586,12 +894,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -703,12 +1039,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -731,12 +1095,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -759,12 +1151,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -787,12 +1207,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -904,12 +1352,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.15,
@@ -932,12 +1408,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.15,
@@ -960,12 +1464,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.15,
@@ -988,12 +1520,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.15,
@@ -1105,12 +1665,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -1133,12 +1721,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -1161,12 +1777,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -1189,12 +1833,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -1306,12 +1978,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -1334,12 +2034,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -1362,12 +2090,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -1390,12 +2146,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -1507,12 +2291,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -1535,12 +2347,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -1563,12 +2403,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -1591,12 +2459,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.4,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.4,
@@ -1708,12 +2604,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -1736,12 +2660,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -1764,12 +2716,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -1792,12 +2772,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.15,
@@ -1909,12 +2917,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 1.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 1.15,
@@ -1937,12 +2973,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 1.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 1.15,
@@ -1965,12 +3029,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.15,
@@ -1993,12 +3085,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.15,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.15,
@@ -2110,12 +3230,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -2138,12 +3286,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -2166,12 +3342,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -2194,12 +3398,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -2311,12 +3543,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -2339,12 +3599,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -2367,12 +3655,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -2395,12 +3711,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -2512,12 +3856,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -2540,12 +3912,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -2568,12 +3968,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -2596,12 +4024,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -2713,12 +4169,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -2741,12 +4225,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -2769,12 +4281,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -2797,12 +4337,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -2914,12 +4482,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.3,
@@ -2942,12 +4538,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.3,
@@ -2970,12 +4594,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.3,
@@ -2998,12 +4650,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.3,
@@ -3115,12 +4795,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -3143,12 +4851,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -3171,12 +4907,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -3199,12 +4963,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -3316,12 +5108,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -3344,12 +5164,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -3372,12 +5220,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -3400,12 +5276,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -3517,12 +5421,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -3545,12 +5477,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -3573,12 +5533,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -3601,12 +5589,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -3718,12 +5734,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -3746,12 +5790,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -3774,12 +5846,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -3802,12 +5902,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.3,
@@ -3919,12 +6047,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 1.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 1.3,
@@ -3947,12 +6103,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 1.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 1.3,
@@ -3975,12 +6159,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.3,
@@ -4003,12 +6215,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.3,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.3,
@@ -4120,12 +6360,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -4148,12 +6416,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -4176,12 +6472,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -4204,12 +6528,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -4321,12 +6673,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -4349,12 +6729,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -4377,12 +6785,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -4405,12 +6841,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -4522,12 +6986,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -4550,12 +7042,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -4578,12 +7098,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -4606,12 +7154,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -4723,12 +7299,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -4751,12 +7355,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -4779,12 +7411,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -4807,12 +7467,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -4924,12 +7612,40 @@
       {
        "origin": [
         -8,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.55,
@@ -4952,12 +7668,40 @@
       {
        "origin": [
         4,
+        18,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      18,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         12,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.55,
@@ -4980,12 +7724,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.55,
@@ -5008,12 +7780,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.55,
@@ -5125,12 +7925,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -5153,12 +7981,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -5181,12 +8037,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -5209,12 +8093,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -5326,12 +8238,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -5354,12 +8294,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -5382,12 +8350,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -5410,12 +8406,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -5527,12 +8551,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -5555,12 +8607,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -5583,12 +8663,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -5611,12 +8719,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.8,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.8,
@@ -5728,12 +8864,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -5756,12 +8920,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -5784,12 +8976,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -5812,12 +9032,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 0.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 0.55,
@@ -5929,12 +9177,40 @@
       {
        "origin": [
         -7,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 1.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightForearm",
+     "parent": "rightArm",
+     "pivot": [
+      -5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 1.55,
@@ -5957,12 +9233,40 @@
       {
        "origin": [
         4,
+        17.5,
+        -2
+       ],
+       "size": [
+        3,
+        6,
+        4
+       ],
+       "inflate": 1.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftForearm",
+     "parent": "leftArm",
+     "pivot": [
+      5,
+      17.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
         11.5,
         -2
        ],
        "size": [
         3,
-        12,
+        6,
         4
        ],
        "inflate": 1.55,
@@ -5985,12 +9289,40 @@
       {
        "origin": [
         -3.9,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "rightShin",
+     "parent": "rightLeg",
+     "pivot": [
+      -1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.55,
@@ -6013,12 +9345,40 @@
       {
        "origin": [
         -0.1,
+        6,
+        -2
+       ],
+       "size": [
+        4,
+        6,
+        4
+       ],
+       "inflate": 1.55,
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leftShin",
+     "parent": "leftLeg",
+     "pivot": [
+      1.9,
+      6,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.1,
         0,
         -2
        ],
        "size": [
         4,
-        12,
+        6,
         4
        ],
        "inflate": 1.55,

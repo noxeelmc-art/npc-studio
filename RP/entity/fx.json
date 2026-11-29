@@ -15,7 +15,10 @@
     "xp": "xp_bottle",
     "alpha": "entity_alphatest",
     "glint": "entity_alphatest_glint",
-    "blend": "entity_alphablend"
+    "blend": "entity_alphablend",
+    "crack": "npcstudio_crack",
+    "shulker": "shulker",
+    "ender_crystal": "ender_crystal"
    },
    "textures": {
     "atlas": "textures/entity/npcstudio/fx_atlas",
@@ -47,7 +50,35 @@
     "potion_levitation": "textures/items/potion_bottle_splash_levitation",
     "potion_wither": "textures/items/potion_bottle_splash_wither",
     "xp_bottle": "textures/items/experience_bottle",
-    "fireworks": "textures/entity/fireworks"
+    "fireworks": "textures/entity/fireworks",
+    "crack0": "textures/environment/destroy_stage_0",
+    "crack1": "textures/environment/destroy_stage_1",
+    "crack2": "textures/environment/destroy_stage_2",
+    "crack3": "textures/environment/destroy_stage_3",
+    "crack4": "textures/environment/destroy_stage_4",
+    "crack5": "textures/environment/destroy_stage_5",
+    "crack6": "textures/environment/destroy_stage_6",
+    "crack7": "textures/environment/destroy_stage_7",
+    "crack8": "textures/environment/destroy_stage_8",
+    "crack9": "textures/environment/destroy_stage_9",
+    "shulker_undyed": "textures/entity/shulker/shulker_undyed",
+    "shulker_white": "textures/entity/shulker/shulker_white",
+    "shulker_orange": "textures/entity/shulker/shulker_orange",
+    "shulker_magenta": "textures/entity/shulker/shulker_magenta",
+    "shulker_light_blue": "textures/entity/shulker/shulker_light_blue",
+    "shulker_yellow": "textures/entity/shulker/shulker_yellow",
+    "shulker_lime": "textures/entity/shulker/shulker_lime",
+    "shulker_pink": "textures/entity/shulker/shulker_pink",
+    "shulker_gray": "textures/entity/shulker/shulker_gray",
+    "shulker_silver": "textures/entity/shulker/shulker_silver",
+    "shulker_cyan": "textures/entity/shulker/shulker_cyan",
+    "shulker_purple": "textures/entity/shulker/shulker_purple",
+    "shulker_blue": "textures/entity/shulker/shulker_blue",
+    "shulker_brown": "textures/entity/shulker/shulker_brown",
+    "shulker_green": "textures/entity/shulker/shulker_green",
+    "shulker_red": "textures/entity/shulker/shulker_red",
+    "shulker_black": "textures/entity/shulker/shulker_black",
+    "endercrystal": "textures/entity/endercrystal/endercrystal"
    },
    "geometry": {
     "arrow": "geometry.arrow",
@@ -76,7 +107,10 @@
     "fx_crit1": "geometry.npcstudio.fx.crit1",
     "fx_smoke1": "geometry.npcstudio.fx.smoke1",
     "fx_portal1": "geometry.npcstudio.fx.portal1",
-    "fx_sonic1": "geometry.npcstudio.fx.sonic1"
+    "fx_sonic1": "geometry.npcstudio.fx.sonic1",
+    "cracks": "geometry.npcstudio.fx.cracks",
+    "shulker": "geometry.shulker.v1.8",
+    "ender_crystal": "geometry.ender_crystal"
    },
    "render_controllers": [
     {
@@ -171,6 +205,15 @@
     },
     {
      "controller.render.npcstudio.fx.sonic1": "v.k == 43"
+    },
+    {
+     "controller.render.npcstudio.fx.cracks": "v.k == 50"
+    },
+    {
+     "controller.render.npcstudio.fx.shulker_box": "v.k == 51"
+    },
+    {
+     "controller.render.npcstudio.fx.end_crystal": "v.k == 52"
     }
    ],
    "animations": {
@@ -204,7 +247,11 @@
     "crit1": "animation.npcstudio.fx.crit1",
     "smoke1": "animation.npcstudio.fx.smoke1",
     "portal1": "animation.npcstudio.fx.portal1",
-    "sonic1": "animation.npcstudio.fx.sonic1"
+    "sonic1": "animation.npcstudio.fx.sonic1",
+    "cracks": "animation.npcstudio.fx.cracks",
+    "shulker_box": "animation.npcstudio.fx.shulker_box",
+    "end_crystal": "animation.npcstudio.fx.end_crystal",
+    "crystal_move": "animation.ender_crystal.move"
    },
    "scripts": {
     "pre_animation": [
@@ -303,6 +350,18 @@
      },
      {
       "sonic1": "v.k == 43"
+     },
+     {
+      "cracks": "v.k == 50"
+     },
+     {
+      "shulker_box": "v.k == 51"
+     },
+     {
+      "end_crystal": "v.k == 52"
+     },
+     {
+      "crystal_move": "v.k == 52"
      }
     ]
    }

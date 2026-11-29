@@ -13,7 +13,7 @@ import { itemStateRow } from "./itemstate.js";
 import {
   isSneaking, setSneak, isLiving, setLiving, lookAtPlayer, flip, isOnFire, setOnFire, worldBright, setWorldBright, GAMERULES, ruleOn, setRule
 } from "./extras.js";
-import { menu, modal, msg, confirm, ICON, npcLabel, npcsNear, isLocked, setEditorHooks, NPC_FAMILY } from "./core.js";
+import { menu, modal, msg, confirm, ICON, npcLabel, npcsNear, isLocked, setLocked, setEditorHooks, NPC_FAMILY } from "./core.js";
 import { getAnim, readPose, applyPose, mirrorPose, pushUndo, undo, redo, historySize } from "./rig.js";
 import { LOOP_ANIMS } from "./poses.js";
 import { pickSkin, setSkin, skinLabel, npcHead, headIcon, pickModel, setModel, isCustomModel, isPlayerShaped, mobOf, pickMob, setMob } from "./skins.js";
@@ -25,13 +25,13 @@ import { openRideMenu, isMounted } from "./mount.js";
 import { openMobToolMenu } from "./mobs.js";
 import { openHandbook } from "./handbook.js";
 import {
-  cloneNpc, savePreset, openSpawnMenu, openPresetsMenu, openBulkMenu, openMoveMenu, pickNpc, getLookedAtNPC, setLookAtPlayers, isLooking, bringToMe, lookAtMyView
+  cloneNpc, savePreset, openSyncMenu, openSpawnMenu, openPresetsMenu, openBulkMenu, openMoveMenu, pickNpc, getLookedAtNPC, setLookAtPlayers, isLooking, bringToMe, lookAtMyView
 } from "./npc.js";
 import { placeCameraAtView, openCameraPanel, flyCam, allCameras, getSelectedCamera, openLiveCamera, exitView, isViewing } from "./camera.js";
 import {
   select, selectMany, clearSelection, getSelection, isBright, setBright, getCape, setCape, capeLabel, capeIcon, isProp, areOutlinesHidden, setOutlinesHidden,
   getOutlineLook, setOutlineLook, THICKNESS, OUTLINE_STYLES, refreshOutline,
-  isHurt, setHurt, isFrozen, setFrozen
+  isHurt, setHurt, isFrozen, setFrozen, isSlim, setSlim
 } from "./selection.js";
 import { poseRows, resetPart, transformRows, trimPage, timeRows, fogRows, setPoseBone } from "./live.js";
 import {
@@ -41,6 +41,10 @@ import {
   HAZE_LEVELS, hazeLevel, setHazeLevel
 } from "./studio.js";
 import { openFxMenu } from "./fx.js";
+import {
+  PARTS, isPartHidden, setPartHidden, isBodyInvisible, setBodyInvisible, isGlowing, setGlowing, getGlowColor, setGlowColor, glowLabel,
+  HURT_LEVELS, getHurtLevel, setHurtLevel, getVariant, setVariant
+} from "./look.js";
 import { openPropMenu, openParticleMenu, openCrowdMenu, openScenesMenu, openToolsMenu, openStudioRules } from "./props.js";
 
 export const TABS = ["Display", "Pose", "Presets", "World", "Camera", "Layers"];
@@ -123,7 +127,7 @@ export function openStudio(player, tab) {
   const m = menu("NPC Studio", bodyV).reopen(self);
   if (npc && isLocked(npc) && (tab === 0 || tab === 1)) {
     m.btn("Unlock This NPC", ICON("lock"), () => {
-      npc.setProperty("npcstudio:locked", false);
+      setLocked(npc, false);
       self();
     });
     return m.show(player);
@@ -224,18 +228,18 @@ function displayTab(player, m, npc, self) {
     return;
   }
   // Same order as the Java editor's Display tab: Model settings, Inventory, Transform
-  const slim = !!npc.getProperty("npcstudio:slim");
+  const slim = isSlim(npc);
   const anim = getAnim(npc);
   const cape = getCape(npc);
-  const setSlim = (v) => () => npc.setProperty("npcstudio:slim", v);
+  const slimTo = (v) => () => setSlim(npc, v);
   m.section("model", "Model settings", ICON("skin"));
   const skinIdx = Number(npc.getProperty("npcstudio:skin_index") ?? 0);
   const model = !isPlayerShaped(npc); // custom 3D model or a mob: no cape, no slim arms
   const mob = mobOf(npc);
   if (!model)
     m.trio("Model", [
-      { text: "Classic", on: !slim, fn: setSlim(false), stay: true },
-      { text: "Slim", on: slim, fn: setSlim(true), stay: true },
+      { text: "Classic", on: !slim, fn: slimTo(false), stay: true },
+      { text: "Slim", on: slim, fn: slimTo(true), stay: true },
       { text: "Mob Props", fn: () => openMobToolMenu(player, self) }
     ]);
   m.field("Skin", model ? "-" : skinLabel(skinIdx), npcHead(npc), () =>
@@ -247,6 +251,11 @@ function displayTab(player, m, npc, self) {
     pickMob(player, "Turn Into A Mob", (n) => (setMob(npc, n), self()), self),
     mob ? () => setMob(npc, -1) : undefined
   );
+  // Java's mob variants: Minecraft's other textures for the same mob (wolf types, horse colours...)
+  if (mob?.variants) {
+    const n = mob.variants.length, v = Math.min(getVariant(npc), n - 1);
+    m.cycle("Variant", mob.variants[v], (d) => setVariant(npc, (v + d + n) % n));
+  }
   // custom 3D models from the player's own pack (Pack Builder website > Models)
   m.field("3D model", isCustomModel(npc) ? skinLabel(skinIdx) : "None", isCustomModel(npc) ? headIcon(skinIdx) : ICON("prop"), () =>
     pickModel(player, (n) => (setModel(npc, n), self()), self),
@@ -280,7 +289,17 @@ function displayTab(player, m, npc, self) {
   m.toggle("NPC Bright", isBright(npc), () => (setBright(npc, !isBright(npc)), self()));
   m.toggle("On Fire", isOnFire(npc), () => (setOnFire(npc, !isOnFire(npc)), self()));
   m.toggle("Hurt Flash", isHurt(npc), () => (setHurt(npc, !isHurt(npc)), self()));
+  if (isHurt(npc)) m.cycle("Flash strength", HURT_LEVELS[getHurtLevel(npc)], (d) => setHurtLevel(npc, (getHurtLevel(npc) + d + 4) % 4));
   m.toggle("Frozen", isFrozen(npc), () => (setFrozen(npc, !isFrozen(npc)), self()));
+  if (!model) {
+    // Java's Glowing: the outline in a team colour, for everyone, also while filming
+    m.toggle("Glowing", isGlowing(npc), () => (setGlowing(npc, !isGlowing(npc)), self()));
+    if (isGlowing(npc)) m.cycle("Glow colour", glowLabel(getGlowColor(npc)), (d) => setGlowColor(npc, getGlowColor(npc) + d));
+    // Java's hidden parts / "invisible, keep gear": armor, items and the cloak stay
+    m.section("parts", "Body parts", ICON("eye"));
+    m.toggle("Invisible (keep gear)", isBodyInvisible(npc), () => (setBodyInvisible(npc, !isBodyInvisible(npc)), self()));
+    PARTS.forEach((p, i) => m.toggle(`Show ${p.label}`, !isPartHidden(npc, i), () => (setPartHidden(npc, i, !isPartHidden(npc, i)), self())));
+  }
 
   const look = getOutlineLook();
   m.section("ol", "Outline", ICON("outline"));
@@ -293,8 +312,11 @@ function displayTab(player, m, npc, self) {
   m.btn(isMounted(npc) ? "§bRiding" : "Ride A Mob", ICON("ride"), () => openRideMenu(player, npc, self));
   m.btn("Cine Shot", ICON("film"), () => openShotsMenu(player, self, npc));
   m.btn("Clone", ICON("clone"), () => (cloneNpc(player, npc), self()));
+  // Java's "Sync to primary": every other selected NPC takes on this one's skin, pose, gear...
+  const others = getSelection(player).filter((n) => n.id !== npc.id);
+  if (others.length) m.btn(`Sync ${others.length} Selected To This NPC`, ICON("crowd"), () => openSyncMenu(player, npc, others, self));
   m.btn("Lock", ICON("lock"), () => {
-    npc.setProperty("npcstudio:locked", true);
+    setLocked(npc, true);
     msg(player, "§aLocked.");
     self();
   });

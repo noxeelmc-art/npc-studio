@@ -124,14 +124,22 @@ export const CHAPTERS = [
         "Panel > §bFX Lab§f: frozen projectiles and effects that look exactly like vanilla. They stay still, so your photo catches them whole.",
         "§fProjectiles§7: arrow, trident, fireballs, snowball, egg, ender pearl, wind charge, splash potion, Bottle o' Enchanting, firework. §fArrow Rain§7 places a volley.",
         "§fEffects§7: critical hits, magic crits, explosion, smoke, hearts, angry cloud, totem pop, snow, water splash, dust, fire, soul fire, lightning, ice block, sonic boom.",
-        "§7Look at an NPC first and hits land on its chest, hearts over its head, fire and ice at its feet. Tap an effect with the Baton to edit: size, aim, trail, position, copy, delete."
+        "§7Look at an NPC first and hits land on its chest, hearts over its head, fire and ice at its feet. Tap an effect with the Baton to edit: size, aim, trail, position, copy, delete.",
+        "§fProps§7: Block Cracks (10 stages, sits on the block you look at), Shulker Box (17 colours, open or shut), End Crystal."
+      ]),
+      P("eye", "Glow, Hidden Parts, Variants", [
+        "Display > §bEffects§f: §fGlowing§7 draws the outline in one of Minecraft's 16 colours, for everyone, also while filming. §fFlash strength§7 sets how red the Hurt Flash is.",
+        "Display > §bBody parts§f: hide the head, body, arms or legs. §fInvisible (keep gear)§7 hides the whole body: armor, held items and the cloak stay.",
+        "Display > §bMob§f > §fVariant§7: wolf types, horse colours, axolotls, frogs, foxes, mooshrooms, cave spider, stray and bogged."
       ]),
       P("prop", "Block, Item & Particle Props", [
         "§fBlock & Item Props§7: a floating block or item you move, turn (Display > Turn The Prop) and scale.",
         "§fParticle Props§7: a spot that keeps playing fire, smoke, hearts, sparks..."
       ]),
       P("crowd", "Crowds & Scenes", [
-        "§fMake A Crowd§7 copies the selected NPC into a grid, line, circle or random scatter, with random turns and poses.",
+        "§fMake A Crowd§7 copies the selected NPC into a grid, line, circle (up to 5 rings) or random scatter, with random turns, sizes and poses.",
+        "§7It stands every copy on the ground, skips spots inside blocks, can face you, and can mix the 12 skins or a mob's variants.",
+        "§fSync Selected To This NPC§7 (Display > More): every other selected NPC takes this one's skin, pose, gear or look.",
         "§fScene Presets§7 save everything around you (NPCs, mobs, props, cameras) and place it anywhere."
       ]),
       P("tools", "New Tools", [
@@ -186,13 +194,15 @@ export const CHAPTERS = [
         "§62 Move§f / §b3 Rotate§f / §d4 Scale§f — look around and it follows your view.",
         "§f5 Axis§f — Free, or lock to §cX§f, §aY§f or §9Z§f.  §f6 Snap§f — jump in steps.",
         "§f7 Undo  8 Options  9 Done",
-        "§7Options: Local / Global axes, snap steps, speed, exact numbers, duplicate, reset, drop to ground, cancel.",
+        "§7Options: Local / Global axes, snap steps, speed, §fSymmetry§7 (edit one side, the other follows), exact numbers, duplicate, reset, drop to ground, cancel.",
+        "§fElbows and knees§7: look at a forearm or a shin and §b3 Rotate§7 bends it. Options > Select The Elbow / Knee works too.",
+        "§fGroups§7: select several NPCs, grab one by its feet: they all move, turn and size together.",
         "",
         "§7Frozen mode (Walk off): §aSneak§7 = done, §cJump§7 = cancel.",
         "§7The live numbers show in the top-right corner. Your hotbar items come back when you finish."
       ]),
       P("pose_preset", "Pose Library", [
-        "45+ ready poses in 5 groups: Basic, Action, Sit & Lie, Emotes, Fun.",
+        "55+ ready poses in 6 groups: Basic, Action, Sit & Lie, Bendy (elbows and knees), Emotes, Fun.",
         "",
         "§7Pick one, then fine-tune it in Pose Mode."
       ]),

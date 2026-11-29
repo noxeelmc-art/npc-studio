@@ -1,0 +1,275 @@
+"""
+NPC Studio — make_rig.py : the bendable player rig and the Java editor's Look switches.
+Run it after make_fx.py (README, step 6). Safe to run again: every step checks what is already there.
+
+What it does
+  1. NPC properties (an entity can hold 32 and the NPC already used all of them):
+       - npcstudio:locked moves to a dynamic property (scripts only, the client never needed it)
+       - npcstudio:slim moves into npcstudio:flags bit 20
+       - new npcstudio:bends (elbows and knees, 4 x 6 bits, angle = (v - 8) * 3 degrees)
+       - new npcstudio:look  (hidden parts, glow outline + colour, mob variant, hurt flash strength)
+       - npcstudio:flags grows to 24 bits
+  2. Elbows and knees: each arm and leg of the player, outline and silhouette models is cut in two at
+     its middle. The lower half is a new child bone (rightForearm, leftForearm, rightShin, leftShin)
+     that turns at the joint. The skin keeps its exact pixels: the upper half reads the top of the
+     limb's texture strip, the lower half the bottom, and the hand / foot keeps its own bottom face.
+     Held items move to the forearm, so a sword follows a bent elbow.
+  3. The freepose animation turns the new bones from npcstudio:bends.
+  4. Render controllers: slim read from flags, hidden parts (part_visibility), the glow outline in
+     Minecraft's 16 team colours (the silhouette drawn in the glow colour when the NPC is not
+     selected), and the hurt flash strength.
+
+npcstudio:look bits
+  0-5    hidden: head, body, right arm, left arm, right leg, left leg (all six = invisible body, gear stays)
+  6      reserved
+  7      glow outline
+  8-11   glow colour, stored as 15 - colour (Minecraft's 16 text colours; 0 stored = white)
+  12-15  mob variant (texture), read by make_mobs.py
+  16-17  hurt flash strength (0 vanilla 0.5, 1 soft 0.25, 2 strong 0.7, 3 full 0.9)
+Copyright (c) 2026 NoxeelMC.
+"""
+import json, os
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+P = lambda *a: os.path.join(ROOT, *a)
+
+FL = "query.property('npcstudio:flags')"
+LK = "query.property('npcstudio:look')"
+BD = "query.property('npcstudio:bends')"
+SLIM_OLD = "query.property('npcstudio:slim')"
+SLIM_NEW = f"(math.mod(math.floor({FL} / 1048576), 2) == 1)"
+bit = lambda prop, n: f"math.mod(math.floor({prop} / {2 ** n}), 2)"
+
+BEND_DEFAULT = 8 + 8 * 64 + 8 * 4096 + 8 * 262144  # every joint straight
+# limb -> (lower bone, bends slot, sign: forearms bend forward (-x), shins backward (+x))
+LIMBS = {
+    "rightArm": ("rightForearm", 0, -1),
+    "leftArm": ("leftForearm", 1, -1),
+    "rightLeg": ("rightShin", 2, 1),
+    "leftLeg": ("leftShin", 3, 1),
+}
+# outer layers ride with their limb half
+LAYERS = {"rightSleeve": ("rightArm", "rightForesleeve"), "leftSleeve": ("leftArm", "leftForesleeve"),
+          "rightPants": ("rightLeg", "rightShinPants"), "leftPants": ("leftLeg", "leftShinPants")}
+ITEMS = {"rightItem": "rightArm", "leftItem": "leftArm"}
+PART_BONES = [  # look bits 0-5
+    ["head", "hat"],
+    ["body", "jacket"],
+    ["rightArm", "rightSleeve", "rightForearm", "rightForesleeve"],
+    ["leftArm", "leftSleeve", "leftForearm", "leftForesleeve"],
+    ["rightLeg", "rightPants", "rightShin", "rightShinPants"],
+    ["leftLeg", "leftPants", "leftShin", "leftShinPants"],
+]
+# Minecraft's 16 text / team colours (§0 - §f)
+GLOW = ["000000", "0000AA", "00AA00", "00AAAA", "AA0000", "AA00AA", "FFAA00", "AAAAAA",
+        "555555", "5555FF", "55FF55", "55FFFF", "FF5555", "FF55FF", "FFFF55", "FFFFFF"]
+GLOW_NAMES = ["Black", "Dark Blue", "Dark Green", "Dark Aqua", "Dark Red", "Dark Purple", "Gold", "Gray",
+              "Dark Gray", "Blue", "Green", "Aqua", "Red", "Light Purple", "Yellow", "White"]
+
+
+def load(path):
+    return json.load(open(path, encoding="utf-8"))
+
+
+def save(path, obj):
+    indent = 2
+    if os.path.exists(path):  # keep the file's own layout, so a re-run only shows real changes
+        lines = open(path, encoding="utf-8").read().split("\n", 2)
+        if len(lines) > 1 and lines[1].startswith(" "):
+            indent = len(lines[1]) - len(lines[1].lstrip(" "))
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=indent)
+
+
+# ---------- 1. properties ----------
+def patch_properties():
+    path = P("BP", "entities", "npc_studio.json")
+    e = load(path)
+    props = e["minecraft:entity"]["description"]["properties"]
+    props.pop("npcstudio:slim", None)
+    props.pop("npcstudio:locked", None)
+    props["npcstudio:flags"]["range"] = [0, 16777215]
+    props.setdefault("npcstudio:bends", {"type": "int", "range": [0, 16777215], "default": BEND_DEFAULT, "client_sync": True})
+    props.setdefault("npcstudio:look", {"type": "int", "range": [0, 16777215], "default": 0, "client_sync": True})
+    assert len(props) <= 32, f"too many entity properties: {len(props)}"
+    save(path, e)
+    return len(props)
+
+
+# ---------- 2. elbows and knees ----------
+def cut(cube, uv_box):
+    """Split one 12-high limb cube at its middle. Returns (upper, lower, cap) cubes."""
+    (x, y, z), (w, h, d) = cube["origin"], cube["size"]
+    half = h // 2 if h % 2 == 0 else h / 2
+    upper = {**cube, "origin": [x, y + half, z], "size": [w, half, d]}
+    lower = {**cube, "origin": [x, y, z], "size": [w, half, d]}
+    cap = None
+    if uv_box:
+        u, v = cube["uv"]
+        upper["uv"] = [u, v]  # top + the top half of every side strip
+        lower["uv"] = [u, v + half]  # the bottom half of every side strip
+        # the lower box would read its bottom face from the wrong pixels; a paper-thin cap just
+        # below it shows the limb's real bottom face (hand / foot)
+        cap = {"origin": [x, y - 0.01, z], "size": [w, 0, d], "uv": {"down": {"uv": [u + d + w, v], "uv_size": [w, d]}}}
+        if "inflate" in cube:
+            cap["inflate"] = cube["inflate"]
+    return upper, lower, cap
+
+
+def split_geometry(g, skin):
+    """skin=True: the textured player model (box UV, caps, layers, items). Else outline / silhouette."""
+    bones = g["bones"]
+    names = {b["name"] for b in bones}
+    if "rightForearm" in names:
+        return False
+    by = {b["name"]: b for b in bones}
+    out = []
+    joint = {}
+    for b in bones:
+        out.append(b)
+        if b["name"] in LIMBS and b.get("cubes"):
+            lower_name = LIMBS[b["name"]][0]
+            c = b["cubes"][0]
+            uv_box = skin and isinstance(c.get("uv"), list)
+            upper, lower, cap = cut(c, uv_box)
+            b["cubes"] = [upper]
+            jy = upper["origin"][1]
+            px = b["pivot"][0]
+            joint[b["name"]] = jy
+            nb = {"name": lower_name, "parent": b["name"], "pivot": [px, jy, 0], "cubes": [lower] + ([cap] if cap else [])}
+            out.append(nb)
+        elif b["name"] in LIMBS and not b.get("cubes"):  # the prop model: an empty skeleton
+            lower_name = LIMBS[b["name"]][0]
+            jy = b["pivot"][1] - 6 + (0 if "Leg" in b["name"] else 2)  # arm pivot 22 -> joint 18; leg 12 -> 6
+            joint[b["name"]] = jy
+            out.append({"name": lower_name, "parent": b["name"], "pivot": [b["pivot"][0], jy, 0]})
+    # outer layers: the lower half moves to a child of the lower limb
+    final = []
+    for b in out:
+        final.append(b)
+        if b["name"] in LAYERS and b.get("cubes"):
+            limb, lname = LAYERS[b["name"]]
+            c = b["cubes"][0]
+            upper, lower, cap = cut(c, isinstance(c.get("uv"), list))
+            b["cubes"] = [upper]
+            final.append({"name": lname, "parent": LIMBS[limb][0], "pivot": [b["pivot"][0], upper["origin"][1], 0],
+                          "cubes": [lower] + ([cap] if cap else [])})
+    for b in final:
+        if b["name"] in ITEMS and b.get("parent") == ITEMS[b["name"]] and ITEMS[b["name"]] in joint:
+            b["parent"] = LIMBS[ITEMS[b["name"]]][0]
+    g["bones"] = final
+    return True
+
+
+def patch_models():
+    done = 0
+    for fn, skin in (("npcstudio_player.geo.json", True), ("npcstudio_outline.geo.json", False),
+                     ("npcstudio_silhouette.geo.json", False), ("npcstudio_prop.geo.json", False)):
+        path = P("RP", "models", "entity", fn)
+        d = load(path)
+        for g in d["minecraft:geometry"]:
+            done += split_geometry(g, skin)
+        save(path, d)
+    return done
+
+
+# ---------- 3. freepose ----------
+def patch_freepose():
+    path = P("RP", "animations", "npcstudio.freepose.json")
+    d = load(path)
+    bones = d["animations"]["animation.npcstudio.freepose"]["bones"]
+    for limb, (lower, k, sign) in LIMBS.items():
+        v = f"math.mod(math.floor({BD} / {64 ** k}), 64)" if k else f"math.mod({BD}, 64)"
+        bones[lower] = {"rotation": [f"{'-' if sign < 0 else ''}({v} - 8) * 3", 0, 0]}
+    save(path, d)
+
+
+# ---------- 4. render controllers ----------
+def part_visibility(extra_hide=None):
+    vis = [{"*": True}]
+    for i, group in enumerate(PART_BONES):
+        for bone in group:
+            vis.append({bone: f"{bit(LK, i)} == 0"})
+    return vis
+
+
+def overlay():
+    hurt, frost = bit(FL, 18), bit(FL, 19)
+    strength = f"math.mod(math.floor({LK} / 65536), 4)"
+    a_hurt = f"({strength} == 0 ? 0.5 : ({strength} == 1 ? 0.25 : ({strength} == 2 ? 0.7 : 0.9)))"
+    return {"r": f"{hurt} ? 1.0 : 0.6", "g": f"{hurt} ? 0.0 : 0.86", "b": f"{hurt} ? 0.0 : 1.0",
+            "a": f"{hurt} ? {a_hurt} : ({frost} ? 0.45 : 0.0)"}
+
+
+def deep_replace(o, old, new):
+    if isinstance(o, str):
+        return o.replace(old, new)
+    if isinstance(o, list):
+        return [deep_replace(x, old, new) for x in o]
+    if isinstance(o, dict):
+        return {k: deep_replace(v, old, new) for k, v in o.items()}
+    return o
+
+
+def patch_render_controllers():
+    path = P("RP", "render_controllers", "npcstudio.rc.json")
+    rc = deep_replace(load(path), SLIM_OLD, SLIM_NEW)
+    rcs = rc["render_controllers"]
+    for k in ("default", "bright", "outline", "outline_sil"):
+        rcs[f"controller.render.npcstudio.{k}"]["part_visibility"] = part_visibility()
+    for k in ("default", "bright", "cape", "custom_model", "custom_model_bright", "mob", "mob_bright"):
+        c = rcs.get(f"controller.render.npcstudio.{k}")
+        if c is not None:
+            c["overlay_color"] = overlay()
+    sil = rcs["controller.render.npcstudio.outline_sil"]
+    sil.setdefault("arrays", {})["textures"] = {"Array.glow": [f"Texture.glow{i}" for i in range(16)] + ["Texture.outline_sil"]}
+    # selected: the cyan selection colour; only glowing: the glow colour
+    # the colour is stored as 15 - colour, so a new NPC (look = 0) glows white like Java's default
+    sil["textures"] = [f"Array.glow[{bit(FL, 0)} == 1 ? 16 : 15 - math.mod(math.floor({LK} / 256), 16)]"]
+    save(path, rc)
+
+    # the client entity: glow textures + the outline condition
+    path = P("RP", "entity", "npc_studio.json")
+    ce = load(path)
+    de = ce["minecraft:client_entity"]["description"]
+    for i in range(16):
+        de["textures"][f"glow{i}"] = f"textures/entity/npcstudio/glow{i}"
+    old = de["render_controllers"]
+    cond_sil = (f"(query.property('npcstudio:skin_index') < 32) && {bit(FL, 6)} == 0 && "
+                f"((math.mod({FL}, 2) == 1 && {bit(FL, 9)} == 0) || {bit(LK, 7)} == 1)")
+    de["render_controllers"] = [({"controller.render.npcstudio.outline_sil": cond_sil}
+                                 if "controller.render.npcstudio.outline_sil" in r else r) for r in old]
+    de["render_controllers"] = deep_replace(de["render_controllers"], SLIM_OLD, SLIM_NEW)
+    save(path, ce)
+    for i, hexc in enumerate(GLOW):
+        c = tuple(int(hexc[j:j + 2], 16) for j in (0, 2, 4))
+        Image.new("RGBA", (4, 4), c + (255,)).save(P("RP", "textures", "entity", "npcstudio", f"glow{i}.png"))
+
+
+def check_no_slim_left():
+    left = []
+    for top in ("RP", "BP"):
+        for dp, _, fs in os.walk(P(top)):
+            for f in fs:
+                if f.endswith(".json"):
+                    s = open(os.path.join(dp, f), encoding="utf-8").read()
+                    if "npcstudio:slim'" in s or "npcstudio:locked'" in s:
+                        left.append(os.path.join(dp, f))
+    return left
+
+
+def main():
+    n = patch_properties()
+    m = patch_models()
+    patch_freepose()
+    patch_render_controllers()
+    left = check_no_slim_left()
+    if left:
+        raise SystemExit("still reading the old slim / locked properties: " + ", ".join(left))
+    print(f"rig: {n} NPC properties, {m} models given elbows and knees, glow colours + hidden parts in the render controllers")
+
+
+if __name__ == "__main__":
+    main()

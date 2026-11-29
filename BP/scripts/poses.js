@@ -58,6 +58,22 @@ export const POSE_CATEGORIES = [
     }
   },
   {
+    // V4: Java's bendable player. bend = [right elbow, left elbow, right knee, left knee] in degrees
+    name: "Bendy",
+    poses: {
+      "Boxing Guard": { head: [0, -15], body: [0, 15], right_arm: [-45, -15, 0], left_arm: [-55, 20, 0], right_leg: [-15, 0, 4], left_leg: [10, 0, -4], bend: [115, 125, 20, 10] },
+      "Sprint": { head: [-10], body: [15], right_arm: [-65, 0, 5], left_arm: [50, 0, -5], right_leg: [45], left_leg: [-55], bend: [90, 75, 95, 25] },
+      "Crouch Ready": { head: [-25], body: [25], right_arm: [-40, 0, 15], left_arm: [-40, 0, -15], right_leg: [-55, 0, 6], left_leg: [-55, 0, -6], root: [0, 0, 0, 0, -3, 0], bend: [60, 60, 95, 95] },
+      "Lunge": { body: [10], right_arm: [-30, 0, 10], left_arm: [20, 0, -10], right_leg: [-70], left_leg: [35], root: [0, 0, 0, 0, -3, 0], bend: [30, 20, 70, 10] },
+      "Sit (Knees Bent)": { right_arm: [-30], left_arm: [-30], right_leg: [-90, 8, 0], left_leg: [-90, -8, 0], bend: [35, 35, 90, 90] },
+      "Kneel (One Knee)": { head: [-10], right_arm: [-70, -10, 0], left_arm: [-20], right_leg: [-90], left_leg: [0], root: [0, 0, 0, 0, -6, 0], bend: [20, 30, 90, 90] },
+      "Carrying A Box": { right_arm: [-35, 15, 0], left_arm: [-35, -15, 0], bend: [55, 55, 0, 0] },
+      "Phone Call": { head: [0, -15, 12], right_arm: [-25, -35, 15], left_arm: [0, 0, -6], bend: [150, 0, 0, 0] },
+      "Thinker": { head: [15], body: [20], right_arm: [-40, 20, 0], left_arm: [-20, -15, 0], bend: [130, 60, 0, 0] },
+      "Flex": { head: [0, -25], right_arm: [0, 90, 90], left_arm: [0, -90, -90], bend: [110, 110, 0, 0] }
+    }
+  },
+  {
     name: "Emotes",
     poses: {
       "Wave": { head: [0, -10], right_arm: [-160, 0, 25] },

@@ -34,9 +34,11 @@ const PIC = {
   dragon_fireball: "textures/items/dragon_fireball", snowball: "textures/items/snowball", egg: "textures/items/egg", ender_pearl: "textures/items/ender_pearl",
   wind_charge: "textures/items/wind_charge", splash_potion: "textures/items/potion_bottle_splash", xp_bottle: "textures/items/experience_bottle",
   firework: "textures/items/fireworks", totem: "textures/items/totem", snow: "textures/items/snowball", ice: "textures/blocks/ice",
-  splash: "textures/items/bucket_water", explosion: "textures/blocks/tnt_side", lightning: "textures/items/lightning_rod"
+  splash: "textures/items/bucket_water", explosion: "textures/blocks/tnt_side", lightning: "textures/items/lightning_rod",
+  cracks: "textures/items/iron_pickaxe", shulker_box: "textures/blocks/shulker_top_purple", end_crystal: "textures/items/end_crystal"
 };
 const pic = (k) => PIC[k.key] ?? ICON("particle");
+const wrap180 = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
 
 // ---------- small vector helpers ----------
 const add = (a, b) => ({ x: a.x + b.x, y: a.y + b.y, z: a.z + b.z });
@@ -74,7 +76,7 @@ export function readFx(e) {
 }
 export function writeFx(e, o) {
   if (o.kind !== undefined) setP(e, "fx_kind", o.kind);
-  if (o.var !== undefined) setP(e, "fx_var", clamp(Math.round(o.var), 0, 31));
+  if (o.var !== undefined) setP(e, "fx_var", clamp(Math.round(o.var), 0, 63));
   if (o.yaw !== undefined) setP(e, "fx_yaw", clamp(((((o.yaw + 180) % 360) + 360) % 360) - 180, -180, 180));
   if (o.pitch !== undefined) setP(e, "fx_pitch", clamp(o.pitch, -90, 90));
   if (o.scale !== undefined) setP(e, "fx_scale", clamp(o.scale, 0.1, 10));
@@ -164,7 +166,21 @@ function groundPoint(player) {
   return { x: p.x, y: Math.floor(p.y), z: p.z };
 }
 const npcSize = (npc) => getScale(npc) / 0.9375; // 1 = normal player size
-const GROUND = new Set(["splash", "dust", "fire", "soul_fire", "lightning", "ice", "totem", "snow"]);
+const GROUND = new Set(["splash", "dust", "fire", "soul_fire", "lightning", "ice", "totem", "snow", "shulker_box", "end_crystal"]);
+/** Block Cracks sit exactly on the block you look at (its bottom centre). */
+function blockSpot(player) {
+  try {
+    const hit = player.getBlockFromViewDirection({ maxDistance: 24 });
+    if (hit) {
+      const b = blockAt(hit.block);
+      if ([b.x, b.y, b.z].every(Number.isFinite)) return { x: b.x + 0.5, y: b.y, z: b.z + 0.5 };
+    }
+  } catch {
+    /* ignore */
+  }
+  const p = aimPoint(player);
+  return { x: Math.floor(p.x) + 0.5, y: Math.floor(p.y), z: Math.floor(p.z) + 0.5 };
+}
 const HEAD = new Set(["hearts", "angry"]);
 
 // =====================================================================================
@@ -178,6 +194,8 @@ export function spawnFx(player, key, opts = {}) {
   let loc, scale = 1;
   if (k.group === "proj" || k.id === SONIC) {
     loc = aimPoint(player, 3.5);
+  } else if (k.group === "prop") {
+    loc = key === "cracks" ? blockSpot(player) : groundPoint(player);
   } else if (npc) {
     const s = npcSize(npc), l = npc.location;
     scale = s;
@@ -188,7 +206,9 @@ export function spawnFx(player, key, opts = {}) {
   } else {
     loc = GROUND.has(key) ? groundPoint(player) : aimPoint(player, 3.5);
   }
-  const fx = spawnRaw(player.dimension, loc, { kind: k.id, scale, yaw: view.yaw, pitch: view.pitch, var: k.id === SONIC ? 5 : 0 });
+  // props face you, square to the world like blocks; cracks start half broken
+  const yaw = k.group === "prop" ? wrap180(Math.round(view.yaw / 90) * 90 + 180) : view.yaw;
+  const fx = spawnRaw(player.dimension, loc, { kind: k.id, scale, yaw, pitch: view.pitch, var: k.id === SONIC ? 5 : key === "cracks" ? 5 : 0 });
   setJson(fx, ANCHOR, loc);
   const trail = k.id === SONIC ? 8 : DEFAULT_TRAIL[k.id] ?? 0;
   if (trail) {
@@ -236,6 +256,9 @@ export function openFxMenu(player, back) {
   m.section("fx", "Effects", ICON("particle"));
   for (const k of FX_KINDS.filter((x) => x.group === "fx")) m.btn(k.name, pic(k), () => place(k.key));
   m.btn("Sonic Boom", "textures/items/echo_shard", () => place("sonic1", { noNpc: true }));
+  // Java's block props: Minecraft's own models, posed and frozen
+  m.section("props", "Props", ICON("prop"));
+  for (const k of FX_KINDS.filter((x) => x.group === "prop")) m.btn(k.name, pic(k), () => place(k.key, { noNpc: true }));
   m.section("npc", "On The NPC", ICON("bright"));
   if (npc) {
     m.toggle("Hurt Flash", isHurt(npc), () => (setHurt(npc, !isHurt(npc)), self()));
@@ -320,7 +343,7 @@ export function openFxEditor(player, fxIn, back) {
     m.slider(sonic ? "Rings" : "Trail", n, { min: 0, max: sonic ? 16 : 12, step: 1 }, (v) => (fx.setDynamicProperty(TRAIL, v), after()));
   }
 
-  if (k.aim || sonic || k.group === "fx") {
+  if (k.aim || sonic || k.group === "fx" || (k.group === "prop" && k.key !== "cracks")) {
     m.section("aim", k.aim || sonic ? "Aim" : "Turn", ICON("turn"));
     m.slider(k.aim || sonic ? "Yaw" : "Turn", Math.round(o.yaw), { min: -180, max: 180, step: 5, unit: "°" }, (v) => (writeFx(fx, { yaw: v }), after()));
     if (k.aim || sonic) {
@@ -352,7 +375,7 @@ export function openFxEditor(player, fxIn, back) {
     });
   }
   m.btn("Move To Where I Look", ICON("teleporter"), () => {
-    const p = GROUND.has(k.key) ? groundPoint(player) : aimPoint(player, 3.5);
+    const p = k.key === "cracks" ? blockSpot(player) : GROUND.has(k.key) ? groundPoint(player) : aimPoint(player, 3.5);
     setJson(fx, ANCHOR, p);
     setJson(fx, OFFSET, { x: 0, y: 0, z: 0 });
     moveTo(p);

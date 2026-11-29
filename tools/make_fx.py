@@ -220,6 +220,38 @@ POTIONS = [("Water", "default"), ("Healing", "heal"), ("Harming", "harm"), ("Poi
            ("Swiftness", "moveSpeed"), ("Slowness", "moveSlowdown"), ("Strength", "damageBoost"), ("Weakness", "weakness"),
            ("Fire Resistance", "fireResistance"), ("Invisibility", "invisibility"), ("Night Vision", "nightVision"),
            ("Leaping", "jump"), ("Slow Falling", "slowFall"), ("Levitation", "levitation"), ("Wither", "wither")]
+SHULKERS = [("Shulker", "undyed"), ("White", "white"), ("Orange", "orange"), ("Magenta", "magenta"), ("Light Blue", "light_blue"),
+            ("Yellow", "yellow"), ("Lime", "lime"), ("Pink", "pink"), ("Gray", "gray"), ("Light Gray", "silver"), ("Cyan", "cyan"),
+            ("Purple", "purple"), ("Blue", "blue"), ("Brown", "brown"), ("Green", "green"), ("Red", "red"), ("Black", "black")]
+
+
+def prop_spec(name):
+    """Props: geometry, textures, material and the pose of each bone (fx_var picks the variant)."""
+    S = f"{SCALE}"
+    if name == "cracks":  # the block-breaking overlay on a block (Java's hammer overlay)
+        face = {"uv": [0, 0], "uv_size": [16, 16]}
+        g = {"description": {"identifier": "geometry.npcstudio.fx.cracks", "texture_width": 16, "texture_height": 16,
+                             "visible_bounds_width": 3, "visible_bounds_height": 3, "visible_bounds_offset": [0, 0.5, 0]},
+             "bones": [{"name": "fx", "pivot": [0, 0, 0], "cubes": [{"origin": [-8, 0, -8], "size": [16, 16, 16], "inflate": 0.01,
+                                                                    "uv": {f: dict(face) for f in ("north", "south", "east", "west", "up", "down")}}]}]}
+        return {"own_geo": g, "geometry": ("cracks", "geometry.npcstudio.fx.cracks"),
+                "tex": [(f"crack{i}", f"textures/environment/destroy_stage_{i}") for i in range(10)], "tex_index": f"math.clamp({VAR}, 0, 9)",
+                "mat": ("crack", "npcstudio_crack"), "bones": {"fx": {"scale": 1}}}
+    if name == "shulker":  # a shulker box: the shulker's shell, the lid rises and turns when open
+        open_ = f"({VAR} >= {len(SHULKERS)})"
+        return {"geometry": ("shulker", "geometry.shulker.v1.8"),
+                "tex": [(f"shulker_{k}", f"textures/entity/shulker/shulker_{k}") for _, k in SHULKERS], "tex_index": f"math.mod({VAR}, {len(SHULKERS)})",
+                "mat": ("shulker", "shulker"),
+                "bones": {"base": {"rotation": [0, f"-{YAW}", 0], "scale": S}, "head": {"scale": 0},
+                          "lid": {"position": [0, f"{open_} ? 8 : 0", 0], "rotation": [0, f"{open_} ? -90 : 0", 0]}}}
+    if name == "crystal":  # Minecraft's own end crystal, spinning and bobbing like in game
+        return {"geometry": ("ender_crystal", "geometry.ender_crystal"),
+                "tex": [("endercrystal", "textures/entity/endercrystal/endercrystal")], "tex_index": "0",
+                "mat": ("ender_crystal", "ender_crystal"), "vanilla_anims": {"crystal_move": "animation.ender_crystal.move"},
+                "bones": {"outerglass": {"scale": S}, "base": {"scale": f"{VAR} == 1 ? 0 : {S}"}}}
+    raise ValueError(name)
+
+
 # id, key, name, group, kind of render, options
 KINDS = [
     (1, "arrow", "Arrow", "proj", {"vanilla": ("geometry.arrow", "arrows", "textures/entity/arrows", "arrow"), "aim": "body", "trail": 40, "scale": [0.7, 0.7, 0.9]}),
@@ -257,6 +289,10 @@ KINDS = [
     (41, "smoke1", "Smoke (trail)", "part", {"sprites": "smoke1"}),
     (42, "portal1", "Portal (trail)", "part", {"sprites": "portal1", "lit": False}),
     (43, "sonic1", "Sonic Boom ring", "part", {"sprites": "sonic1", "lit": False, "frames": 8}),
+    # props (Java's block model types): Minecraft's own models and textures
+    (50, "cracks", "Block Cracks", "prop", {"prop": "cracks", "vars": [f"Stage {i + 1}" for i in range(10)]}),
+    (51, "shulker_box", "Shulker Box", "prop", {"prop": "shulker", "vars": [f"{n}" for n, _ in SHULKERS] + [f"{n} (open)" for n, _ in SHULKERS]}),
+    (52, "end_crystal", "End Crystal", "prop", {"prop": "crystal", "lit": False, "vars": ["With base", "No base"]}),
 ]
 
 
@@ -292,7 +328,30 @@ def main():
         entry = {"id": kid, "key": key, "name": name, "group": group, "vars": o.get("vars", []), "trail": o.get("trail", 0),
                  "aim": bool(o.get("aim")), "frames": o.get("frames", 0)}
         data.append(entry)
-        if "vanilla" in o:
+        if "prop" in o:
+            p = prop_spec(o["prop"])
+            gk, gid = p["geometry"]
+            client["geometry"][gk] = gid
+            if p.get("own_geo"):
+                geos.append(p["own_geo"])
+            for tk, tp in p["tex"]:
+                client["textures"][tk] = tp
+            mk, mat = p["mat"]
+            client["materials"][mk] = mat
+            rc = {"geometry": f"Geometry.{gk}", "materials": [{"*": f"Material.{mk}"}], "textures": [f"Array.t[{p['tex_index']}]"],
+                  "arrays": {"textures": {"Array.t": [f"Texture.{tk}" for tk, _ in p["tex"]]}}}
+            if not lit or o["prop"] == "cracks":
+                rc["ignore_lighting"] = True
+            rcs[f"controller.render.npcstudio.fx.{key}"] = rc
+            client["render_controllers"].append({f"controller.render.npcstudio.fx.{key}": cond})
+            an = f"animation.npcstudio.fx.{key}"
+            anims[an] = {"loop": True, "bones": p["bones"]}
+            client["animations"][key] = an
+            client["scripts"]["animate"].append({key: cond})
+            for vk, vid in p.get("vanilla_anims", {}).items():
+                client["animations"][vk] = vid
+                client["scripts"]["animate"].append({vk: cond})
+        elif "vanilla" in o:
             g, tkey, tpath, mat = o["vanilla"]
             gk = g.split(".")[-1]
             client["geometry"][gk] = g
@@ -380,7 +439,7 @@ def main():
     prop = lambda t, rng, d: {"type": t, "range": rng, "default": d, "client_sync": True}
     bp = {"format_version": "1.21.0", "minecraft:entity": {
         "description": {"identifier": FX_ID, "is_spawnable": False, "is_summonable": True, "is_experimental": False,
-                        "properties": {"npcstudio:fx_kind": prop("int", [0, 63], 0), "npcstudio:fx_var": prop("int", [0, 31], 0),
+                        "properties": {"npcstudio:fx_kind": prop("int", [0, 63], 0), "npcstudio:fx_var": prop("int", [0, 63], 0),
                                        "npcstudio:fx_yaw": prop("float", [-180.0, 180.0], 0.0), "npcstudio:fx_pitch": prop("float", [-90.0, 90.0], 0.0),
                                        "npcstudio:fx_scale": prop("float", [0.1, 10.0], 1.0)}},
         "components": {
@@ -403,32 +462,26 @@ def main():
     open(out("BP", "scripts", "fxdata.js"), "w").write(js)
     patch_npc(out)
     patch_backdrop(out)
+    # Block Cracks: Minecraft's block-breaking blend (2 x crack texture x what is behind it)
+    mp = out("RP", "materials", "entity.material")
+    mats = json.load(open(mp))
+    mats["materials"]["npcstudio_crack:entity_alphatest"] = {"+states": ["Blending", "DisableDepthWrite"], "blendSrc": "DestColor", "blendDst": "SourceColor"}
+    json.dump(mats, open(mp, "w"), indent=2)
     print(f"FX Lab: {len(KINDS)} kinds, {len(geos)} geometries, atlas {AT_W}x{AT_H}")
 
 
 def patch_npc(out):
     """NPC side of FX Lab (safe to run again):
     - real vanilla burning: the NPC is no longer fire immune (its damage sensor still cancels all damage)
-    - npcstudio:flags grows to 20 bits; bit 18 = hurt flash, bit 19 = frozen
-    - the body render controllers get the hurt / frozen tint (overlay_color, the same red Minecraft
-      uses for a hurt mob: r 1, g 0, b 0, a 0.5)"""
+    - npcstudio:flags needs at least 20 bits; bit 18 = hurt flash, bit 19 = frozen
+    The hurt / frozen tint itself (overlay_color) is written by make_rig.py, which runs next."""
     bp_path = out("BP", "entities", "npc_studio.json")
     e = json.load(open(bp_path))
     ent = e["minecraft:entity"]
     ent["components"].pop("minecraft:fire_immune", None)
-    ent["description"]["properties"]["npcstudio:flags"]["range"] = [0, 1048575]
+    rng = ent["description"]["properties"]["npcstudio:flags"]["range"]
+    rng[1] = max(rng[1], 1048575)
     json.dump(e, open(bp_path, "w"), indent=2)
-    rc_path = out("RP", "render_controllers", "npcstudio.rc.json")
-    rc = json.load(open(rc_path))
-    fl = "query.property('npcstudio:flags')"
-    hurt, frost = f"math.mod(math.floor({fl} / 262144), 2)", f"math.mod(math.floor({fl} / 524288), 2)"
-    tint = {"r": f"{hurt} ? 1.0 : 0.6", "g": f"{hurt} ? 0.0 : 0.86", "b": f"{hurt} ? 0.0 : 1.0",
-            "a": f"{hurt} ? 0.5 : ({frost} ? 0.45 : 0.0)"}
-    for k in ("default", "bright", "cape", "custom_model", "custom_model_bright", "mob", "mob_bright"):
-        c = rc["render_controllers"].get(f"controller.render.npcstudio.{k}")
-        if c is not None:
-            c["overlay_color"] = tint
-    json.dump(rc, open(rc_path, "w"), indent=2)
 
 
 def patch_backdrop(out):

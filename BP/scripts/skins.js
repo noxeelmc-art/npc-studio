@@ -9,6 +9,8 @@
  */
 import { world, menu, modal, msg, ICON } from "./core.js";
 import { MOB_FIRST, MOBS } from "./mobdata.js";
+import { setSlim } from "./selection.js";
+import { setVariant } from "./look.js";
 
 export const PREMADE = ["Steve", "Alex", "Dream", "Technoblade", "Warden", "Soldier", "Knight", "Mage", "Assassin", "NoxeelMC", "Mercenary", "Scientist"];
 export const CUSTOM_COUNT = 20;
@@ -74,6 +76,7 @@ export function setMob(npc, n) {
   if (n >= 0) {
     if (now < MODEL_FIRST) npc.setDynamicProperty(BEFORE_MODEL, now);
     npc.setProperty("npcstudio:skin_index", MOB_FIRST + Math.min(n, MOBS.length - 1));
+    setVariant(npc, 0); // each mob starts with its own texture
     return;
   }
   setModel(npc, 0);
@@ -115,12 +118,38 @@ function showModelHelp(player, back) {
     .show(player);
 }
 
+// ---------- V4 update: slim arms moved from their own property into npcstudio:flags ----------
+// Minecraft forgets a removed property, so an NPC from an older world gets its skin's usual arms back once.
+const V4 = "npcstudio:v4";
+export function migrateV4(npc) {
+  try {
+    if (!npc?.isValid || npc.getDynamicProperty(V4)) return;
+    const i = Number(npc.getProperty("npcstudio:skin_index") ?? 0);
+    if (i < MODEL_FIRST) {
+      const slimPref = world.getDynamicProperty(`npcstudio:skinslim:${i}`);
+      setSlim(npc, slimPref !== undefined ? !!slimPref : SLIM_BY_DEFAULT.has(i));
+    }
+    npc.setDynamicProperty(V4, true);
+  } catch {
+    /* not loaded yet */
+  }
+}
+
+/** A newly made NPC already has the V4 layout: only remember that. */
+export function markV4(npc) {
+  try {
+    if (npc?.isValid) npc.setDynamicProperty(V4, true);
+  } catch {
+    /* removed */
+  }
+}
+
 export function setSkin(npc, i, autoSlim = true) {
   npc.setProperty("npcstudio:skin_index", i);
   if (i < MODEL_FIRST) npc.setDynamicProperty(BEFORE_MODEL, undefined);
   if (autoSlim) {
     const slimPref = world.getDynamicProperty(`npcstudio:skinslim:${i}`);
-    npc.setProperty("npcstudio:slim", slimPref !== undefined ? !!slimPref : SLIM_BY_DEFAULT.has(i));
+    setSlim(npc, slimPref !== undefined ? !!slimPref : SLIM_BY_DEFAULT.has(i));
   }
 }
 

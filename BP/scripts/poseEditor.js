@@ -10,8 +10,10 @@
  */
 import { InputPermissionCategory } from "@minecraft/server";
 import { world, system, menu, modal, msg, sfx, editorHudReset, actionbar, corner, clearCorner, ICON, clamp, wrapDeg, round, getJson, setJson, forward, right } from "./core.js";
-import { partLabel } from "./skins.js";
-import { BONES, getRot, setRot, getPos, setPos, getScale, setScale, readPose, applyPose, mirrorPose, expandPreset, pushUndo, undo, redo, historySize, snapPos, POS_LIMIT, getAnim, setAnim } from "./rig.js";
+import { partLabel, isPlayerShaped } from "./skins.js";
+import { getSelection } from "./selection.js";
+import { BONES, getRot, setRot, getPos, setPos, getScale, setScale, readPose, applyPose, mirrorPose, expandPreset, pushUndo, undo, redo, historySize, snapPos, POS_LIMIT, getAnim, setAnim,
+  JOINTS, getBend, setBend, BEND_MIN, BEND_MAX } from "./rig.js";
 import { POSE_CATEGORIES, LOOP_ANIMS } from "./poses.js";
 import { swapHotbar, restoreHotbar } from "./hotbar.js";
 import { NPC_FAMILY } from "./core.js";
@@ -23,7 +25,7 @@ const clipboard = new Map(); // player.id -> pose
 function stateFor(player) {
   let s = editorState.get(player.id);
   if (!s) {
-    s = { bone: 2, sens: 1, snap: false, space: "local", snapMove: 1, snapRot: 1, snapScale: 1 };
+    s = { bone: 2, sens: 1, snap: false, space: "local", snapMove: 1, snapRot: 1, snapScale: 1, sym: false };
     editorState.set(player.id, s);
   }
   return s;
@@ -350,6 +352,9 @@ const ROOT_I = BONES.findIndex((b) => b.key === "root");
 const tBone = (npc, i) => ({ kind: "bone", npc, i, key: BONES[i].key, id: `${npc.id}:${BONES[i].key}` });
 const tNpc = (npc) => ({ kind: "npc", npc, id: `${npc.id}:all` });
 const tFx = (fx) => ({ kind: "fx", fx, id: `fx:${fx.id}` });
+/** An elbow or knee (Java's bendable player): rotating it bends the joint. */
+const tJoint = (npc, k) => ({ kind: "joint", npc, k, key: JOINTS[k].key, limb: JOINTS[k].limb, id: `${npc.id}:${JOINTS[k].key}` });
+const limbI = (key) => BONES.findIndex((b) => b.key === key);
 const tEntity = (t) => (t.kind === "fx" ? t.fx : t.npc);
 const tValid = (t) => {
   try {
@@ -361,13 +366,51 @@ const tValid = (t) => {
 function tName(t) {
   if (t.kind === "fx") return fxKind(t.fx)?.name ?? "Effect";
   if (t.kind === "npc") return `${t.npc.nameTag || "NPC"}`;
+  if (t.kind === "joint") return JOINTS[t.k].label;
   return partLabel(t.npc, t.key, BONES[t.i].label);
+}
+// ---------- where a part really is (follows its rotation, so you can grab a raised arm or a bent knee) ----------
+const D2R = Math.PI / 180;
+/** Turn a point (model pixels: +x = NPC's left, -z = front) by a Bedrock bone rotation: X, then Y, then Z. */
+/** @param {number[]} p @param {number[]} r @returns {number[]} */
+function rotPt(p, r) {
+  const [x, y, z] = p;
+  const a = -r[0] * D2R, b = -r[1] * D2R, c = -r[2] * D2R;
+  const y1 = y * Math.cos(a) - z * Math.sin(a), z1 = y * Math.sin(a) + z * Math.cos(a);
+  const x2 = x * Math.cos(b) + z1 * Math.sin(b), z2 = -x * Math.sin(b) + z1 * Math.cos(b);
+  return [x2 * Math.cos(c) - y1 * Math.sin(c), x2 * Math.sin(c) + y1 * Math.cos(c), z2];
+}
+/** @type {(a: number[], b: number[]) => number[]} */
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+/** @type {(a: number[], b: number[]) => number[]} */
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+// per limb: from its pivot to its middle, to the joint, and from the joint to the lower half's middle
+const LIMB = {
+  right_arm: { mid: [-1, -2, 0], joint: [-1, -4, 0], low: [0, -3, 0], bend: -1 },
+  left_arm: { mid: [1, -2, 0], joint: [1, -4, 0], low: [0, -3, 0], bend: -1 },
+  right_leg: { mid: [0, -3, 0], joint: [0, -6, 0], low: [0, -3, 0], bend: 1 },
+  left_leg: { mid: [0, -3, 0], joint: [0, -6, 0], low: [0, -3, 0], bend: 1 }
+};
+/** A point on a part (model pixels), after its own and its parent's (body) rotation. */
+function partPoint(npc, key, local) {
+  const piv = add(PIVOTS[key], getPos(npc, key));
+  let p = add(piv, rotPt(local, getRot(npc, key)));
+  if (key === "head" || key.endsWith("arm")) {
+    const bp = add(PIVOTS.body, getPos(npc, "body"));
+    p = add(bp, rotPt(sub(p, add(PIVOTS.body, [0, 0, 0])), getRot(npc, "body")));
+  }
+  return p;
 }
 function tPoint(t) {
   if (t.kind === "fx") return t.fx.location;
   if (t.kind === "npc") return gizmoWorldPos(t.npc, "root", CENTERS.root);
-  const c = CENTERS[t.key], p = getPos(t.npc, t.key);
-  return gizmoWorldPos(t.npc, "root", [c[0] + p[0], c[1] + p[1], c[2]]);
+  let p;
+  if (t.kind === "joint") {
+    const L = LIMB[t.limb];
+    p = partPoint(t.npc, t.limb, add(L.joint, rotPt(L.low, [L.bend * getBend(t.npc, t.k), 0, 0])));
+  } else if (LIMB[t.key]) p = partPoint(t.npc, t.key, LIMB[t.key].mid);
+  else p = partPoint(t.npc, t.key, sub(CENTERS[t.key], PIVOTS[t.key]));
+  return gizmoWorldPos(t.npc, "root", p);
 }
 function candidates(player, s) {
   if (s.cand && system.currentTick - s.candTick < 10) return s.cand;
@@ -376,6 +419,7 @@ function candidates(player, s) {
   try {
     for (const n of dim.getEntities({ families: [NPC_FAMILY], location: at, maxDistance: 24 })) {
       BONES.forEach((b, i) => out.push(i === ROOT_I ? tNpc(n) : tBone(n, i)));
+      if (isPlayerShaped(n)) JOINTS.forEach((_, k) => out.push(tJoint(n, k)));
     }
     for (const e of dim.getEntities({ type: FX_ID, location: at, maxDistance: 24 })) if (e.getDynamicProperty(FX_PARENT) === undefined) out.push(tFx(e));
   } catch {
@@ -409,6 +453,7 @@ function pickUnderCrosshair(player, s) {
 function readT(t) {
   if (t.kind === "fx") return { loc: { ...t.fx.location }, ...readFx(t.fx) };
   if (t.kind === "npc") return { loc: { ...t.npc.location }, rot: getRot(t.npc, "root"), scale: getScale(t.npc) };
+  if (t.kind === "joint") return { bend: getBend(t.npc, t.k) };
   return { rot: getRot(t.npc, t.key), pos: getPos(t.npc, t.key) };
 }
 /** Undo snapshot: the whole NPC (pose, size, place) or the whole effect. */
@@ -417,6 +462,7 @@ function snap(t) {
   return { t, loc: { ...t.npc.location }, pose: readPose(t.npc), scale: getScale(t.npc) };
 }
 function restore(sn) {
+  for (const g of sn.group ?? []) restore(g); // the other selected NPCs of a group move
   if (!tValid(sn.t)) return;
   const e = tEntity(sn.t);
   try {
@@ -484,6 +530,10 @@ function gizmoPlace(s) {
   if (!t) return undefined;
   if (t.kind === "fx") return { pos: t.fx.location, yaw: s.space === "local" ? Number(readFx(t.fx).yaw) : 0, scale: clamp(Number(readFx(t.fx).scale) * 0.9, 0.3, 4) };
   if (t.kind === "npc") return { pos: gizmoWorldPos(t.npc, "root", [0, 0.2, 0]), yaw: s.space === "local" ? t.npc.getRotation().y : 0, scale: clamp(getScale(t.npc) * 1.8, 0.3, 5) };
+  if (t.kind === "joint") {
+    const L = LIMB[t.limb];
+    return { pos: gizmoWorldPos(t.npc, "root", partPoint(t.npc, t.limb, L.joint)), yaw: s.space === "local" ? t.npc.getRotation().y : 0, scale: clamp(getScale(t.npc) * 0.6, 0.1, 4) };
+  }
   return { pos: gizmoWorldPos(t.npc, t.key, getPos(t.npc, t.key)), yaw: s.space === "local" ? t.npc.getRotation().y : 0, scale: clamp(getScale(t.npc) * (t.key === "body" ? 1.1 : 0.8), 0.1, 4) };
 }
 const GMODE = { pos: 0, rot: 1, select: 2, scale: 4 };
@@ -574,10 +624,15 @@ function endGrab(s) {
 function setMode(player, s, mode) {
   endGrab(s);
   if (s.mode === mode) return;
-  if (mode === "scale" && s.target?.kind === "bone") {
+  if (mode === "scale" && (s.target?.kind === "bone" || s.target?.kind === "joint")) {
     // body parts have no size of their own: scale the whole NPC
     s.target = tNpc(s.target.npc);
     actionbar(player, "§7Scale works on the whole NPC or an effect.");
+  }
+  if (mode === "pos" && s.target?.kind === "joint") {
+    // a joint only bends: moving it moves its arm / leg
+    s.target = tBone(s.target.npc, limbI(s.target.limb));
+    actionbar(player, "§7Elbows and knees bend with Rotate; Move moves the whole arm / leg.");
   }
   s.mode = mode;
   const r = player.getRotation();
@@ -599,11 +654,14 @@ function gizmoReadout(s) {
   const t = s.target;
   const mode = { select: "§eSELECT", pos: "§6MOVE", rot: "§bROTATE", scale: "§dSCALE" }[s.mode];
   const flags = `${s.mode === "select" ? "" : ` ${AXES[s.axis]}`} §8· §7${s.space === "local" ? "Local" : "Global"}${st.snap ? " §8· §eSnap" : ""}`;
-  const head = t && tValid(t) ? `§f§l${tName(t).toUpperCase()}§r${t.kind === "npc" ? " §7(whole)" : ""} ${mode}${flags}` : `§7Nothing selected ${mode}`;
-  let vals = "§7look at a body part, an NPC's feet or an effect";
+  const more = t?.kind === "npc" ? groupOf(s.player, t).length : 0;
+  const sym = st.sym && (t?.kind === "joint" || PAIR[t?.key]) ? " §8· §dSymmetry" : "";
+  const head = t && tValid(t) ? `§f§l${tName(t).toUpperCase()}§r${t.kind === "npc" ? ` §7(whole${more ? ` +${more} selected` : ""})` : ""} ${mode}${flags}${sym}` : `§7Nothing selected ${mode}`;
+  let vals = "§7look at a body part, an elbow / knee, an NPC's feet or an effect";
   if (t && tValid(t) && s.mode !== "select") {
     const v = readT(t);
-    if (s.mode === "scale") vals = `§fSize §b${Math.round((t.kind === "fx" ? v.scale : v.scale) * 100)}%`;
+    if (t.kind === "joint") vals = `§fBend §b${Math.round(v.bend)}°`;
+    else if (s.mode === "scale") vals = `§fSize §b${Math.round((t.kind === "fx" ? v.scale : v.scale) * 100)}%`;
     else if (s.mode === "rot") vals = t.kind === "fx" ? `§fTurn §b${Math.round(v.yaw)}° §fTilt §b${Math.round(v.pitch)}°` : `§cX§f${Math.round(v.rot[0])} §aY§f${Math.round(v.rot[1])} §9Z§f${Math.round(v.rot[2])}`;
     else if (t.kind === "bone") vals = `§cX§f${v.pos[0].toFixed(1)} §aY§f${v.pos[1].toFixed(1)} §9Z§f${v.pos[2].toFixed(1)}`;
     else vals = `§cX§f${v.loc.x.toFixed(2)} §aY§f${v.loc.y.toFixed(2)} §9Z§f${v.loc.z.toFixed(2)}`;
@@ -692,14 +750,42 @@ function axisVec(s, a) {
 }
 const snapTo = (v, step) => Math.round(v / step) * step;
 
+// ---------- symmetry (Java's pose symmetry): edit one side, the other side mirrors it ----------
+const PAIR = { right_arm: "left_arm", left_arm: "right_arm", right_leg: "left_leg", left_leg: "right_leg" };
+function mirrorEdit(st, t) {
+  if (!st.sym || !t?.npc?.isValid) return;
+  if (t.kind === "joint") return setBend(t.npc, t.k ^ 1, getBend(t.npc, t.k));
+  const o = t.kind === "bone" ? PAIR[t.key] : undefined;
+  if (!o) return;
+  const r = getRot(t.npc, t.key), p = getPos(t.npc, t.key);
+  setRot(t.npc, o, [r[0], -r[1], -r[2]]);
+  setPos(t.npc, o, [-p[0], p[1], p[2]]);
+}
+
+// ---------- groups (Java's Apply To: all selected): a whole NPC brings the other selected NPCs along ----------
+function groupOf(player, t) {
+  if (t?.kind !== "npc") return [];
+  try {
+    const sel = getSelection(player);
+    if (!sel.some((n) => n.id === t.npc.id)) return [];
+    return sel.filter((n) => n.isValid && n.id !== t.npc.id);
+  } catch {
+    return [];
+  }
+}
+
 function startGrab(s) {
   const t = s.target;
   const sn = snap(t);
+  const group = groupOf(s.player, t);
+  sn.group = group.map((n) => snap(tNpc(n)));
   s.undo.push(sn);
   if (s.undo.length > 40) s.undo.shift();
   if (!s.first.has(tEntity(t).id)) s.first.set(tEntity(t).id, sn);
+  for (const g of sn.group) if (!s.first.has(g.t.npc.id)) s.first.set(g.t.npc.id, g);
   if (t.kind !== "fx") pushUndo(t.npc); // the panel's Undo works too
-  s.grab = { base: readT(t), acc: [0, 0, 0] };
+  for (const n of group) pushUndo(n);
+  s.grab = { base: readT(t), acc: [0, 0, 0], group: group.map((n) => ({ n, loc: { ...n.location }, rot: getRot(n, "root"), scale: getScale(n) })) };
 }
 
 function applyDelta(player, s, dPitch, dYaw) {
@@ -714,7 +800,18 @@ function applyDelta(player, s, dPitch, dYaw) {
     if (t.kind === "fx") {
       writeFx(t.fx, { scale: v });
       s.dirty.add(t.fx.id);
-    } else setScale(t.npc, clamp(v, 0.1, 5));
+    } else {
+      setScale(t.npc, clamp(v, 0.1, 5));
+      for (const m of g.group) if (m.n.isValid) setScale(m.n, clamp(m.scale * (v / (g.base.scale || 1)), 0.1, 5));
+    }
+    return;
+  }
+  if (t.kind === "joint") {
+    // any axis bends; looking up folds the joint
+    g.acc[0] += (s.axis === 0 ? -dPitch : -(dPitch + dYaw)) * k;
+    const step = st.snap ? SNAP_ROT[st.snapRot] : 0;
+    setBend(t.npc, t.k, clamp(g.base.bend + (step ? snapTo(g.acc[0], step) : g.acc[0]), BEND_MIN, BEND_MAX));
+    mirrorEdit(st, t);
     return;
   }
   if (s.mode === "rot") {
@@ -735,6 +832,9 @@ function applyDelta(player, s, dPitch, dYaw) {
     const step = st.snap ? SNAP_ROT[st.snapRot] : 0;
     const rot = g.base.rot.map((b, i) => clamp(b + (step ? snapTo(g.acc[i], step) : g.acc[i]), -180, 180));
     setRot(t.npc, t.kind === "npc" ? "root" : t.key, /** @type {[number, number, number]} */ (rot));
+    for (const m of g.group)
+      if (m.n.isValid) setRot(m.n, "root", /** @type {[number, number, number]} */ (m.rot.map((b, i) => clamp(b + rot[i] - g.base.rot[i], -180, 180))));
+    mirrorEdit(st, t);
     return;
   }
   // move
@@ -747,6 +847,7 @@ function applyDelta(player, s, dPitch, dYaw) {
     const step = st.snap ? SNAP_MOVE[st.snapMove] * 16 : 0; // pixels
     const pos = g.base.pos.map((b, i) => clamp(b + (step ? snapTo(g.acc[i], step) : g.acc[i]), -POS_LIMIT, POS_LIMIT));
     setPos(t.npc, t.key, /** @type {[number, number, number]} */ (pos.map(snapPos)));
+    mirrorEdit(st, t);
     return;
   }
   // whole NPC / effect: the thing stays under your crosshair (moves as far as your view turns at its distance)
@@ -769,6 +870,13 @@ function applyDelta(player, s, dPitch, dYaw) {
   const step = st.snap ? SNAP_MOVE[st.snapMove] : 0;
   const q = (v) => (step ? snapTo(v, step) : v);
   moveEntity(s, e, { x: g.base.loc.x + q(g.acc[0]), y: g.base.loc.y + q(g.acc[1]), z: g.base.loc.z + q(g.acc[2]) });
+  for (const m of g.group) {
+    try {
+      if (m.n.isValid) m.n.teleport({ x: m.loc.x + q(g.acc[0]), y: m.loc.y + q(g.acc[1]), z: m.loc.z + q(g.acc[2]) });
+    } catch {
+      /* ignore */
+    }
+  }
 }
 
 function tickGizmo(player, s) {
@@ -779,8 +887,9 @@ function tickGizmo(player, s) {
   const dYaw = wrapDeg(rot.y - s.last.y);
   s.last = { x: rot.x, y: rot.y };
 
+  if (s.hold && Math.abs(rot.x - s.hold.x) + Math.abs(wrapDeg(rot.y - s.hold.y)) > 10) s.hold = undefined;
   if (s.grace > 0) s.grace--;
-  else if (s.mode === "select") {
+  else if (s.mode === "select" && !s.hold) {
     const t = pickUnderCrosshair(player, s);
     if (t && t.id !== s.target?.id) {
       s.target = t;
@@ -804,6 +913,12 @@ function tickGizmo(player, s) {
 }
 
 // ---------- Options (slot 8) ----------
+/** Choose a target from a menu: the crosshair leaves it alone until you look somewhere else. */
+function choose(player, s, t) {
+  s.target = t;
+  const r = player.getRotation();
+  s.hold = { x: r.x, y: r.y };
+}
 function openGizmoOptions(player, s) {
   endGrab(s);
   const st = stateFor(player);
@@ -817,7 +932,24 @@ function openGizmoOptions(player, s) {
   const again = () => openGizmoOptions(player, s);
   const m = menu("Gizmo Options", t ? `§7Selected: §f${tName(t)}${t.kind === "npc" ? " §7(whole NPC)" : ""}` : "§7Nothing selected.").reopen(again);
   m.btn("Back To The Gizmo", ICON("gizmo"), resume);
-  m.section("view", "Axes & Snap", ICON("tool_axis"));
+  if (t) {
+    m.section("sel", "Selection", ICON("move"));
+    if (t.kind === "bone" || t.kind === "joint") m.btn("Select The Whole NPC", ICON("crowd"), () => (choose(player, s, tNpc(t.npc)), resume()));
+    if (t.kind === "joint") m.btn(`Select The ${BONES[limbI(t.limb)].label}`, ICON("pose_manual"), () => (choose(player, s, tBone(t.npc, limbI(t.limb))), resume()));
+    if (t.kind === "bone" && JOINTS.some((j) => j.limb === t.key) && isPlayerShaped(t.npc))
+      m.btn(`Select The ${t.key.endsWith("arm") ? "Elbow" : "Knee"}`, ICON("pose_manual"), () => (choose(player, s, tJoint(t.npc, JOINTS.findIndex((j) => j.limb === t.key))), resume()));
+    m.btn("Type Exact Numbers", ICON("sliders"), () => typeExact(player, s, t, resume));
+    const whole = t.kind === "npc" || t.kind === "fx";
+    if (whole) m.btn("Duplicate And Move It", ICON("clone"), () => duplicate(player, s, t, resume));
+    if (whole) m.btn("Drop To The Ground", ICON("spawn"), () => (dropToGround(s, t), resume()));
+    m.trio("Reset", [
+      { text: "Move", fn: () => (resetPart(s, t, "pos"), resume()) },
+      { text: "Turn", fn: () => (resetPart(s, t, "rot"), resume()) },
+      { text: "Size", fn: () => (resetPart(s, t, "scale"), resume()) }
+    ]);
+  }
+  m.section("view", "Axes, Snap & Symmetry", ICON("tool_axis"));
+  m.toggle("Symmetry (left = right)", st.sym, () => ((st.sym = !st.sym), mirrorEdit(st, t), again()));
   m.choices("Axes", ["Local", "Global"], s.space === "local" ? 0 : 1, (i) => {
     s.space = st.space = i === 0 ? "local" : "global";
   });
@@ -827,18 +959,6 @@ function openGizmoOptions(player, s) {
   m.cycle("Size step", `${Math.round(SNAP_SCALE[st.snapScale] * 100)}%`, (d) => (st.snapScale = (st.snapScale + d + SNAP_SCALE.length) % SNAP_SCALE.length));
   const near = SENS.reduce((b, v, i) => (Math.abs(v - st.sens) < Math.abs(SENS[b] - st.sens) ? i : b), 1);
   m.choices("Speed", SENS_LABEL, near, (i) => (st.sens = SENS[i]));
-  if (t) {
-    m.section("sel", "Selection", ICON("move"));
-    if (t.kind === "bone") m.btn("Select The Whole NPC", ICON("crowd"), () => ((s.target = tNpc(t.npc)), resume()));
-    m.btn("Type Exact Numbers", ICON("sliders"), () => typeExact(player, s, t, resume));
-    if (t.kind !== "bone") m.btn("Duplicate And Move It", ICON("clone"), () => duplicate(player, s, t, resume));
-    if (t.kind !== "bone") m.btn("Drop To The Ground", ICON("spawn"), () => (dropToGround(s, t), resume()));
-    m.trio("Reset", [
-      { text: "Move", fn: () => (resetPart(s, t, "pos"), resume()) },
-      { text: "Turn", fn: () => (resetPart(s, t, "rot"), resume()) },
-      { text: "Size", fn: () => (resetPart(s, t, "scale"), resume()) }
-    ]);
-  }
   m.section("exit", "Finish", ICON("done"));
   m.toggle("Walk While Posing", s.walk, () => {
     s.walk = !s.walk;
@@ -859,10 +979,14 @@ function remember(s, t) {
 }
 function resetPart(s, t, what) {
   remember(s, t);
-  if (t.kind === "bone") {
+  if (t.kind === "joint") {
+    setBend(t.npc, t.k, 0);
+    mirrorEdit(stateFor(s.player), t);
+  } else if (t.kind === "bone") {
     if (what === "rot") setRot(t.npc, t.key, [0, 0, 0]);
     else if (what === "pos") setPos(t.npc, t.key, [0, 0, 0]);
     else setScale(t.npc, 0.9375);
+    mirrorEdit(stateFor(s.player), t);
   } else if (t.kind === "npc") {
     if (what === "rot") setRot(t.npc, "root", [0, 0, 0]);
     else if (what === "scale") setScale(t.npc, 0.9375);
@@ -900,6 +1024,7 @@ function duplicate(player, s, t, resume) {
   const before = new Set(t.npc.dimension.getEntities({ families: [NPC_FAMILY], location: t.npc.location, maxDistance: 6 }).map((n) => n.id));
   cloneNpc(player, t.npc);
   system.runTimeout(() => {
+    cleanupGizmos(); // the copy is a structure of the NPC's spot: it may carry a copy of the gizmo too
     const copy = t.npc.dimension.getEntities({ families: [NPC_FAMILY], location: t.npc.location, maxDistance: 6 }).find((n) => !before.has(n.id));
     if (copy) {
       s.target = tNpc(copy);
@@ -917,6 +1042,8 @@ function typeExact(player, s, t, resume) {
   } else if (t.kind === "npc") {
     ["X", "Y", "Z"].forEach((a, i) => f.slider(`r${i}`, `Rotation ${a} (°)`, -180, 180, 1, Math.round(v.rot[i])));
     f.slider("scale", "Size (%)", 10, 500, 5, Math.round(v.scale * 100));
+  } else if (t.kind === "joint") {
+    f.slider("bend", "Bend (°)", BEND_MIN, BEND_MAX, 3, Math.round(v.bend));
   } else {
     ["X", "Y", "Z"].forEach((a, i) => f.slider(`r${i}`, `Rotation ${a} (°)`, -180, 180, 1, Math.round(v.rot[i])));
     ["X", "Y", "Z"].forEach((a, i) => f.slider(`p${i}`, `Move ${a} (px)`, -POS_LIMIT, POS_LIMIT, 0.25, v.pos[i]));
@@ -930,9 +1057,13 @@ function typeExact(player, s, t, resume) {
     } else if (t.kind === "npc") {
       setRot(t.npc, "root", [r.r0, r.r1, r.r2]);
       setScale(t.npc, r.scale / 100);
+    } else if (t.kind === "joint") {
+      setBend(t.npc, t.k, Number(r.bend));
+      mirrorEdit(stateFor(player), t);
     } else {
       setRot(t.npc, t.key, [r.r0, r.r1, r.r2]);
       setPos(t.npc, t.key, /** @type {[number, number, number]} */ ([r.p0, r.p1, r.p2].map(snapPos)));
+      mirrorEdit(stateFor(player), t);
     }
     resume();
   }, resume);

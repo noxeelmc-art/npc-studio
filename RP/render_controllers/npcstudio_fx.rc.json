@@ -411,6 +411,87 @@
      1
     ]
    }
+  },
+  "controller.render.npcstudio.fx.cracks": {
+   "geometry": "Geometry.cracks",
+   "materials": [
+    {
+     "*": "Material.crack"
+    }
+   ],
+   "textures": [
+    "Array.t[math.clamp(query.property('npcstudio:fx_var'), 0, 9)]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.t": [
+      "Texture.crack0",
+      "Texture.crack1",
+      "Texture.crack2",
+      "Texture.crack3",
+      "Texture.crack4",
+      "Texture.crack5",
+      "Texture.crack6",
+      "Texture.crack7",
+      "Texture.crack8",
+      "Texture.crack9"
+     ]
+    }
+   },
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.shulker_box": {
+   "geometry": "Geometry.shulker",
+   "materials": [
+    {
+     "*": "Material.shulker"
+    }
+   ],
+   "textures": [
+    "Array.t[math.mod(query.property('npcstudio:fx_var'), 17)]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.t": [
+      "Texture.shulker_undyed",
+      "Texture.shulker_white",
+      "Texture.shulker_orange",
+      "Texture.shulker_magenta",
+      "Texture.shulker_light_blue",
+      "Texture.shulker_yellow",
+      "Texture.shulker_lime",
+      "Texture.shulker_pink",
+      "Texture.shulker_gray",
+      "Texture.shulker_silver",
+      "Texture.shulker_cyan",
+      "Texture.shulker_purple",
+      "Texture.shulker_blue",
+      "Texture.shulker_brown",
+      "Texture.shulker_green",
+      "Texture.shulker_red",
+      "Texture.shulker_black"
+     ]
+    }
+   }
+  },
+  "controller.render.npcstudio.fx.end_crystal": {
+   "geometry": "Geometry.ender_crystal",
+   "materials": [
+    {
+     "*": "Material.ender_crystal"
+    }
+   ],
+   "textures": [
+    "Array.t[0]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.t": [
+      "Texture.endercrystal"
+     ]
+    }
+   },
+   "ignore_lighting": true
   }
  }
 }

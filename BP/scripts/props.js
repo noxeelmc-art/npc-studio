@@ -15,7 +15,9 @@ import {
   world, system, menu, modal, msg, confirm, sfx, ICON, NPC_ID, NPC_FAMILY, MOB_TAG, CAMERA_ID, STAMP_ID, ROTATOR_ID, TELEPORTER_ID,
   MONITOR_ID, forward, right, toDeg, getJson, setJson, npcLabel, npcsNear, isLocked
 } from "./core.js";
-import { applyPose, expandPreset, setRot, setScale } from "./rig.js";
+import { applyPose, expandPreset, setRot, setScale, getScale } from "./rig.js";
+import { mobOf, setSkin, PREMADE } from "./skins.js";
+import { setVariant } from "./look.js";
 import { POSE_CATEGORIES } from "./poses.js";
 import { equipBasic, searchItems } from "./wardrobe.js";
 import { setProp, select, getSelection } from "./selection.js";
@@ -184,16 +186,51 @@ function copyTo(src) {
   return id;
 }
 
+// Java's duplicate recipe, the Bedrock way: snap to the ground, skip spots inside blocks, face a target,
+// mixed looks, rings and a little size noise
+const PASSABLE = /air|grass|fern|flower|tulip|dandelion|poppy|orchid|allium|bluet|daisy|lily|rose|bush|sapling|snow_layer|carpet|vine|torch|button|pressure_plate|rail|sign|banner|mushroom|leaf_litter|petals|moss_carpet|seagrass|kelp|water|lava/;
+function blocked(dim, at) {
+  for (const dy of [0, 1]) {
+    try {
+      const b = dim.getBlock({ x: at.x, y: at.y + dy, z: at.z });
+      if (b && !b.isAir && !b.isLiquid && !PASSABLE.test(b.typeId)) return true;
+    } catch {
+      return true; // not loaded
+    }
+  }
+  return false;
+}
+function groundY(dim, loc) {
+  try {
+    const hit = dim.getBlockFromRay({ x: loc.x, y: loc.y + 4, z: loc.z }, { x: 0, y: -1, z: 0 }, { maxDistance: 16, includeLiquidBlocks: true, includePassableBlocks: false });
+    if (hit) return Number(hit.block.y ?? hit.block.location?.y) + 1;
+  } catch {
+    /* not loaded */
+  }
+  return loc.y;
+}
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
 export function openCrowdMenu(player, src, back) {
   if (!src?.isValid) return msg(player, "§cPick an NPC first (it becomes the crowd's look).");
   const LAYOUTS = ["Grid", "Line", "Circle (facing in)", "Circle (facing out)", "Random scatter"];
-  const POSE_SETS = ["Keep the same pose", "Random: Basic", "Random: Action", "Random: Emotes", "Random: everything"];
+  const POSE_SETS = ["Keep the same pose", "Random: Basic", "Random: Action", "Random: Emotes", "Random: Bendy", "Random: everything"];
+  const POSE_CAT = [null, "Basic", "Action", "Emotes", "Bendy", "*"];
+  const FACE = ["Formation", "Look at me", "Same way as this NPC", "Away from me"];
+  const mob = mobOf(src);
+  const LOOKS = ["Same look", mob?.variants ? "Random mob variants" : "Random premade skins"];
   modal(`Crowd from ${npcLabel(src)}`)
     .dropdown("layout", "Formation", LAYOUTS, 0)
     .slider("count", "How many copies", 2, 50, 1, 9)
     .slider("gap", "Spacing (blocks x10)", 8, 60, 2, 15)
+    .slider("rings", "Circle rings", 1, 5, 1, 1)
+    .dropdown("face", "Facing", FACE, 0)
     .slider("turn", "Random turn (degrees)", 0, 180, 5, 15)
+    .slider("size", "Random size (+/- %)", 0, 30, 1, 0)
     .dropdown("poses", "Poses", POSE_SETS, 0)
+    .dropdown("looks", "Looks", LOOKS, 0)
+    .toggle("ground", "Stand on the ground", true)
+    .toggle("free", "Skip spots inside blocks", true)
     .submit("Make Crowd")
     .show(player, (v) => {
       if (!src.isValid) return;
@@ -201,8 +238,22 @@ export function openCrowdMenu(player, src, back) {
       const yaw0 = src.getRotation().y;
       const f = forward(yaw0), r = right(yaw0);
       const c0 = src.location;
+      const dim = src.dimension;
       const spots = [];
       const n = v.count;
+      const rings = Math.max(1, Math.min(5, v.rings | 0));
+      // circle rings: copies spread over the rings by their length, inner ring first
+      const ringOf = [];
+      if (v.layout === 2 || v.layout === 3) {
+        const base = Math.max(gap * 1.2, (gap * Math.ceil(n / rings)) / (2 * Math.PI));
+        const radii = [...Array(rings).keys()].map((k) => base + k * gap * 1.2);
+        const total = radii.reduce((a, b) => a + b, 0);
+        let given = 0;
+        radii.forEach((rad, k) => {
+          const cnt = k === rings - 1 ? n - given : Math.max(1, Math.round((n * rad) / total));
+          for (let j = 0; j < cnt && given < n; j++, given++) ringOf.push({ rad, j, cnt });
+        });
+      }
       for (let i = 0; i < n; i++) {
         let dx = 0, dz = 0, yaw = yaw0;
         if (v.layout === 0) {
@@ -215,46 +266,61 @@ export function openCrowdMenu(player, src, back) {
           dx = r.x * (i + 1) * gap;
           dz = r.z * (i + 1) * gap;
         } else if (v.layout === 2 || v.layout === 3) {
-          const radius = Math.max(gap * 1.2, (gap * n) / (2 * Math.PI));
-          const a = (i / n) * 360;
+          const { rad, j, cnt } = ringOf[i];
+          const a = (j / cnt) * 360 + (rad % 2) * 15; // rings a little offset, so rows don't line up
           const p = forward(a);
-          dx = p.x * radius;
-          dz = p.z * radius;
+          dx = p.x * rad;
+          dz = p.z * rad;
           yaw = toDeg(Math.atan2(dx, -dz)) + (v.layout === 3 ? 180 : 0);
         } else {
           const radius = gap * Math.sqrt(n) * 1.2;
           dx = (Math.random() * 2 - 1) * radius;
           dz = (Math.random() * 2 - 1) * radius;
         }
+        const loc = { x: c0.x + dx, y: c0.y, z: c0.z + dz };
+        if (v.ground) loc.y = groundY(dim, loc);
+        if (v.face === 1 || v.face === 3) yaw = toDeg(Math.atan2(-(player.location.x - loc.x), player.location.z - loc.z)) + (v.face === 3 ? 180 : 0);
+        else if (v.face === 2) yaw = yaw0;
         yaw += (Math.random() * 2 - 1) * v.turn;
-        spots.push({ loc: { x: c0.x + dx, y: c0.y, z: c0.z + dz }, yaw });
+        spots.push({ loc, yaw });
       }
-      const pool = v.poses === 0 ? null : v.poses === 4 ? POSE_CATEGORIES.flatMap((c) => Object.values(c.poses)) : Object.values(POSE_CATEGORIES[[0, 0, 1, 3][v.poses]]?.poses ?? {});
-      let made = 0;
+      const cat = POSE_CAT[v.poses];
+      const pool = !cat ? null : cat === "*" ? POSE_CATEGORIES.flatMap((c) => Object.values(c.poses)) : Object.values(POSE_CATEGORIES.find((c) => c.name === cat)?.poses ?? {});
+      let made = 0, skipped = 0;
       let id;
       try {
         id = copyTo(src);
       } catch (e) {
         return msg(player, `§cCouldn't copy that NPC: ${e}`);
       }
+      const srcScale = getScale(src);
       for (const s of spots) {
         const at = blockOf(s.loc);
+        if (v.free && blocked(dim, at)) {
+          skipped++;
+          continue;
+        }
         try {
-          const before = new Set([...src.dimension.getEntities({ families: [NPC_FAMILY], location: { x: at.x + 0.5, y: at.y + 0.5, z: at.z + 0.5 }, maxDistance: 2 })].map((e) => e.id));
-          world.structureManager.place(id, src.dimension, at, { includeBlocks: false, includeEntities: true });
-          const fresh = [...src.dimension.getEntities({ families: [NPC_FAMILY], location: { x: at.x + 0.5, y: at.y + 0.5, z: at.z + 0.5 }, maxDistance: 2 })].filter((e) => !before.has(e.id));
+          const before = new Set([...dim.getEntities({ families: [NPC_FAMILY], location: { x: at.x + 0.5, y: at.y + 0.5, z: at.z + 0.5 }, maxDistance: 2 })].map((e) => e.id));
+          world.structureManager.place(id, dim, at, { includeBlocks: false, includeEntities: true });
+          const fresh = [...dim.getEntities({ families: [NPC_FAMILY], location: { x: at.x + 0.5, y: at.y + 0.5, z: at.z + 0.5 }, maxDistance: 2 })].filter((e) => !before.has(e.id));
           for (const c of fresh) {
             c.teleport(s.loc, { rotation: { x: 0, y: s.yaw } });
             c.nameTag = "";
             c.setDynamicProperty("npcstudio:timeline", undefined);
-            if (pool?.length) applyPose(c, expandPreset(pool[Math.floor(Math.random() * pool.length)]));
+            if (pool?.length) applyPose(c, expandPreset(pick(pool)));
+            if (v.size) setScale(c, srcScale * (1 + ((Math.random() * 2 - 1) * v.size) / 100));
+            if (v.looks === 1) {
+              if (mob?.variants) setVariant(c, Math.floor(Math.random() * mob.variants.length));
+              else setSkin(c, Math.floor(Math.random() * PREMADE.length));
+            }
             made++;
           }
         } catch (e) {
           console.warn(`[NPC Studio] crowd copy: ${e}`);
         }
       }
-      msg(player, `§aCrowd made: ${made} copies of ${npcLabel(src)} (gear, trims and skin included).`);
+      msg(player, `§aCrowd made: ${made} copies of ${npcLabel(src)} (gear, trims and skin included).${skipped ? ` §7${skipped} spots were inside blocks, skipped.` : ""}`);
       back?.();
     }, back);
 }

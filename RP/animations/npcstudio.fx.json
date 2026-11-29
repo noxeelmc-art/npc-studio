@@ -2093,6 +2093,53 @@
      ]
     }
    }
+  },
+  "animation.npcstudio.fx.cracks": {
+   "loop": true,
+   "bones": {
+    "fx": {
+     "scale": 1
+    }
+   }
+  },
+  "animation.npcstudio.fx.shulker_box": {
+   "loop": true,
+   "bones": {
+    "base": {
+     "rotation": [
+      0,
+      "-query.property('npcstudio:fx_yaw')",
+      0
+     ],
+     "scale": "query.property('npcstudio:fx_scale')"
+    },
+    "head": {
+     "scale": 0
+    },
+    "lid": {
+     "position": [
+      0,
+      "(query.property('npcstudio:fx_var') >= 17) ? 8 : 0",
+      0
+     ],
+     "rotation": [
+      0,
+      "(query.property('npcstudio:fx_var') >= 17) ? -90 : 0",
+      0
+     ]
+    }
+   }
+  },
+  "animation.npcstudio.fx.end_crystal": {
+   "loop": true,
+   "bones": {
+    "outerglass": {
+     "scale": "query.property('npcstudio:fx_scale')"
+    },
+    "base": {
+     "scale": "query.property('npcstudio:fx_var') == 1 ? 0 : query.property('npcstudio:fx_scale')"
+    }
+   }
   }
  }
 }

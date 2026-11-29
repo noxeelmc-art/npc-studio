@@ -11,12 +11,13 @@
  */
 import * as ui from "@minecraft/server-ui";
 import { world, system, msg } from "./core.js";
-import { BONES, getRot, setRot, getPos, setPos, getScale, setScale, getAnim, setAnim, readPose, applyPose, mirrorPose, undo, redo, POS_LIMIT } from "./rig.js";
+import { BONES, getRot, setRot, getPos, setPos, getScale, setScale, getAnim, setAnim, readPose, applyPose, mirrorPose, undo, redo, POS_LIMIT, JOINTS, getBends, setBend, BEND_MIN, BEND_MAX } from "./rig.js";
+import { GLOW_COLORS, HURT_LEVELS, isGlowing, setGlowing, getGlowColor, setGlowColor, isBodyInvisible, setBodyInvisible, getHurtLevel, setHurtLevel } from "./look.js";
 import { undoOnce } from "./live.js";
 import { bringToMe, lookAtMyView } from "./npc.js";
 import { LOOP_ANIMS } from "./poses.js";
 import { SKIN_COUNT, MODEL_FIRST, MODEL_COUNT, MOB_FIRST, MOBS, skinPlainName, setSkin, setModel, setMob, partLabel } from "./skins.js";
-import { getCape, setCape, isBright, setBright, areOutlinesHidden, setOutlinesHidden, isHurt, setHurt, isFrozen, setFrozen } from "./selection.js";
+import { getCape, setCape, isBright, setBright, areOutlinesHidden, setOutlinesHidden, isHurt, setHurt, isFrozen, setFrozen, isSlim, setSlim } from "./selection.js";
 import { CAPE_COUNT, CAPE_LIST } from "./capes.js";
 import { isSneaking, setSneak, isOnFire, setOnFire, lookAtPlayer, flip, worldBright, setWorldBright, GAMERULES, ruleOn, setRule } from "./extras.js";
 import { GUIDE_STYLES, guideStyle, setGuideStyle, npcsHidden, setNpcsHidden, camerasHidden, setCamerasHidden, nameTagsHidden, setNameTagsHidden } from "./studio.js";
@@ -67,9 +68,9 @@ export function openLiveEditor(player, npc, onClose, startTab = 0, tries = 0) {
   form.header("Model", D);
   form.dropdown("Skin", skin, items(skinNames), D);
   watch(skin, (i) => (i >= MOB_FIRST ? setMob(npc, i - MOB_FIRST) : i >= MODEL_FIRST ? setModel(npc, i - MODEL_FIRST + 1) : setSkin(npc, i)));
-  const slim = B(npc.getProperty("npcstudio:slim"));
+  const slim = B(isSlim(npc));
   form.toggle("Slim arms", slim, D);
-  watch(slim, (v) => npc.setProperty("npcstudio:slim", v));
+  watch(slim, (v) => setSlim(npc, v));
   const cape = N(getCape(npc));
   form.dropdown("Cloak", cape, items(CAPE_LIST.slice(0, CAPE_COUNT).map((n, i) => n ?? `Your cape ${i - 8}`)), D);
   watch(cape, (c) => setCape(npc, c));
@@ -85,9 +86,21 @@ export function openLiveEditor(player, npc, onClose, startTab = 0, tries = 0) {
   const hurt = B(isHurt(npc));
   form.toggle("Hurt Flash", hurt, D);
   watch(hurt, (v) => setHurt(npc, v));
+  const hurtLevel = N(getHurtLevel(npc));
+  form.dropdown("Hurt flash strength", hurtLevel, items(HURT_LEVELS), D);
+  watch(hurtLevel, (v) => setHurtLevel(npc, v));
   const frozen = B(isFrozen(npc));
   form.toggle("Frozen", frozen, D);
   watch(frozen, (v) => setFrozen(npc, v));
+  const glow = B(isGlowing(npc));
+  form.toggle("Glowing", glow, D);
+  watch(glow, (v) => setGlowing(npc, v));
+  const glowColor = N(getGlowColor(npc));
+  form.dropdown("Glow colour", glowColor, items(GLOW_COLORS.map((c) => c[0])), D);
+  watch(glowColor, (v) => setGlowColor(npc, v));
+  const invis = B(isBodyInvisible(npc));
+  form.toggle("Invisible (keep gear)", invis, D);
+  watch(invis, (v) => setBodyInvisible(npc, v));
   const bright = B(isBright(npc));
   form.toggle("NPC Bright", bright, D);
   watch(bright, (v) => setBright(npc, v));
@@ -133,12 +146,19 @@ export function openLiveEditor(player, npc, onClose, startTab = 0, tries = 0) {
     form.slider(label, pp[i], -POS_LIMIT, POS_LIMIT, { step: 0.25, ...P });
     watch(pp[i], () => (undoOnce(npc), setPos(npc, BONES[part.getData()].key, v3(pp))));
   });
+  // elbows and knees (Java's bendable player)
+  const bends = getBends(npc).map((v) => N(v));
+  JOINTS.forEach((j, k) => {
+    form.slider(j.label, bends[k], BEND_MIN, BEND_MAX, { step: 3, ...P });
+    watch(bends[k], (v) => (undoOnce(npc), setBend(npc, k, v)));
+  });
   const refreshAll = () => {
     loadPart();
     syncing = true;
     const r = getRot(npc, "root");
     rot.forEach((o, i) => o.setData(Math.round(r[i])));
     scale.setData(Math.round(getScale(npc) * 100));
+    getBends(npc).forEach((v, k) => bends[k].setData(v));
     syncing = false;
   };
   form.button("Reset this part", () => {

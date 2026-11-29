@@ -47,7 +47,7 @@
           ]
         }
       },
-      "geometry": "Array.geos[math.mod(math.floor(query.property('npcstudio:flags') / 64), 2) == 1 ? 2 : (query.property('npcstudio:slim') ? 1 : 0)]",
+      "geometry": "Array.geos[math.mod(math.floor(query.property('npcstudio:flags') / 64), 2) == 1 ? 2 : ((math.mod(math.floor(query.property('npcstudio:flags') / 1048576), 2) == 1) ? 1 : 0)]",
       "materials": [
         {
           "*": "Material.default"
@@ -60,8 +60,73 @@
         "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
         "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
         "b": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 1.0",
-        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.5 : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
-      }
+        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 0 ? 0.5 : (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 1 ? 0.25 : (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 2 ? 0.7 : 0.9))) : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
+      },
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "head": "math.mod(math.floor(query.property('npcstudio:look') / 1), 2) == 0"
+        },
+        {
+          "hat": "math.mod(math.floor(query.property('npcstudio:look') / 1), 2) == 0"
+        },
+        {
+          "body": "math.mod(math.floor(query.property('npcstudio:look') / 2), 2) == 0"
+        },
+        {
+          "jacket": "math.mod(math.floor(query.property('npcstudio:look') / 2), 2) == 0"
+        },
+        {
+          "rightArm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "rightSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "rightForearm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "rightForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "leftArm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "leftSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "leftForearm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "leftForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "rightLeg": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "rightPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "rightShin": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "rightShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "leftLeg": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        },
+        {
+          "leftPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        },
+        {
+          "leftShin": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        },
+        {
+          "leftShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        }
+      ]
     },
     "controller.render.npcstudio.bright": {
       "arrays": {
@@ -109,7 +174,7 @@
           ]
         }
       },
-      "geometry": "Array.geos[math.mod(math.floor(query.property('npcstudio:flags') / 64), 2) == 1 ? 2 : (query.property('npcstudio:slim') ? 1 : 0)]",
+      "geometry": "Array.geos[math.mod(math.floor(query.property('npcstudio:flags') / 64), 2) == 1 ? 2 : ((math.mod(math.floor(query.property('npcstudio:flags') / 1048576), 2) == 1) ? 1 : 0)]",
       "materials": [
         {
           "*": "Material.default"
@@ -123,8 +188,73 @@
         "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
         "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
         "b": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 1.0",
-        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.5 : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
-      }
+        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 0 ? 0.5 : (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 1 ? 0.25 : (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 2 ? 0.7 : 0.9))) : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
+      },
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "head": "math.mod(math.floor(query.property('npcstudio:look') / 1), 2) == 0"
+        },
+        {
+          "hat": "math.mod(math.floor(query.property('npcstudio:look') / 1), 2) == 0"
+        },
+        {
+          "body": "math.mod(math.floor(query.property('npcstudio:look') / 2), 2) == 0"
+        },
+        {
+          "jacket": "math.mod(math.floor(query.property('npcstudio:look') / 2), 2) == 0"
+        },
+        {
+          "rightArm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "rightSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "rightForearm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "rightForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "leftArm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "leftSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "leftForearm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "leftForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "rightLeg": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "rightPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "rightShin": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "rightShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "leftLeg": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        },
+        {
+          "leftPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        },
+        {
+          "leftShin": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        },
+        {
+          "leftShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        }
+      ]
     },
     "controller.render.npcstudio.outline": {
       "arrays": {
@@ -135,7 +265,7 @@
           ]
         }
       },
-      "geometry": "Array.outline[query.property('npcstudio:slim') ? 1 : 0]",
+      "geometry": "Array.outline[(math.mod(math.floor(query.property('npcstudio:flags') / 1048576), 2) == 1) ? 1 : 0]",
       "materials": [
         {
           "*": "Material.outline"
@@ -144,7 +274,72 @@
       "textures": [
         "Texture.outline"
       ],
-      "ignore_lighting": true
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "head": "math.mod(math.floor(query.property('npcstudio:look') / 1), 2) == 0"
+        },
+        {
+          "hat": "math.mod(math.floor(query.property('npcstudio:look') / 1), 2) == 0"
+        },
+        {
+          "body": "math.mod(math.floor(query.property('npcstudio:look') / 2), 2) == 0"
+        },
+        {
+          "jacket": "math.mod(math.floor(query.property('npcstudio:look') / 2), 2) == 0"
+        },
+        {
+          "rightArm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "rightSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "rightForearm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "rightForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "leftArm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "leftSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "leftForearm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "leftForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "rightLeg": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "rightPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "rightShin": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "rightShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "leftLeg": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        },
+        {
+          "leftPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        },
+        {
+          "leftShin": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        },
+        {
+          "leftShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        }
+      ]
     },
     "controller.render.npcstudio.cape": {
       "arrays": {
@@ -224,7 +419,7 @@
         "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
         "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
         "b": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 1.0",
-        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.5 : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
+        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 0 ? 0.5 : (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 1 ? 0.25 : (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 2 ? 0.7 : 0.9))) : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
       }
     },
     "controller.render.npcstudio.outline_sil": {
@@ -262,18 +457,104 @@
             "Geometry.sil_2_slim_t3",
             "Geometry.sil_2_slim_armor"
           ]
+        },
+        "textures": {
+          "Array.glow": [
+            "Texture.glow0",
+            "Texture.glow1",
+            "Texture.glow2",
+            "Texture.glow3",
+            "Texture.glow4",
+            "Texture.glow5",
+            "Texture.glow6",
+            "Texture.glow7",
+            "Texture.glow8",
+            "Texture.glow9",
+            "Texture.glow10",
+            "Texture.glow11",
+            "Texture.glow12",
+            "Texture.glow13",
+            "Texture.glow14",
+            "Texture.glow15",
+            "Texture.outline_sil"
+          ]
         }
       },
-      "geometry": "Array.sil[math.mod(math.floor(query.property('npcstudio:flags') / 128), 4) * 10 + (query.property('npcstudio:slim') ? 5 : 0) + (math.mod(math.floor(query.property('npcstudio:flags') / 1024), 2) == 1 ? 4 : math.mod(math.floor(query.property('npcstudio:flags') / 16384), 2) * 2 + math.mod(math.floor(query.property('npcstudio:flags') / 32768), 2))]",
+      "geometry": "Array.sil[math.mod(math.floor(query.property('npcstudio:flags') / 128), 4) * 10 + ((math.mod(math.floor(query.property('npcstudio:flags') / 1048576), 2) == 1) ? 5 : 0) + (math.mod(math.floor(query.property('npcstudio:flags') / 1024), 2) == 1 ? 4 : math.mod(math.floor(query.property('npcstudio:flags') / 16384), 2) * 2 + math.mod(math.floor(query.property('npcstudio:flags') / 32768), 2))]",
       "materials": [
         {
           "*": "Material.outline_sil"
         }
       ],
       "textures": [
-        "Texture.outline_sil"
+        "Array.glow[math.mod(math.floor(query.property('npcstudio:flags') / 1), 2) == 1 ? 16 : 15 - math.mod(math.floor(query.property('npcstudio:look') / 256), 16)]"
       ],
-      "ignore_lighting": true
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "head": "math.mod(math.floor(query.property('npcstudio:look') / 1), 2) == 0"
+        },
+        {
+          "hat": "math.mod(math.floor(query.property('npcstudio:look') / 1), 2) == 0"
+        },
+        {
+          "body": "math.mod(math.floor(query.property('npcstudio:look') / 2), 2) == 0"
+        },
+        {
+          "jacket": "math.mod(math.floor(query.property('npcstudio:look') / 2), 2) == 0"
+        },
+        {
+          "rightArm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "rightSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "rightForearm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "rightForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+        },
+        {
+          "leftArm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "leftSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "leftForearm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "leftForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+        },
+        {
+          "rightLeg": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "rightPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "rightShin": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "rightShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+        },
+        {
+          "leftLeg": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        },
+        {
+          "leftPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        },
+        {
+          "leftShin": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        },
+        {
+          "leftShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+        }
+      ]
     },
     "controller.render.npcstudio.custom_model": {
       "arrays": {
@@ -319,7 +600,7 @@
         "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
         "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
         "b": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 1.0",
-        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.5 : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
+        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 0 ? 0.5 : (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 1 ? 0.25 : (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 2 ? 0.7 : 0.9))) : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
       }
     },
     "controller.render.npcstudio.custom_model_bright": {
@@ -367,7 +648,7 @@
         "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
         "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
         "b": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 1.0",
-        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.5 : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
+        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 0 ? 0.5 : (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 1 ? 0.25 : (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 2 ? 0.7 : 0.9))) : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
       }
     },
     "controller.render.npcstudio.mob": {
@@ -375,33 +656,468 @@
         "textures": {
           "Array.tex": [
             "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
             "Texture.mob_husk",
             "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton_v1",
+            "Texture.mob_skeleton_v2",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
             "Texture.mob_skeleton",
             "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
             "Texture.mob_enderman",
             "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
             "Texture.mob_wandering_trader",
             "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
             "Texture.mob_pillager",
             "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
             "Texture.mob_evoker",
             "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
             "Texture.mob_piglin_brute",
             "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
             "Texture.mob_vex",
             "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
             "Texture.mob_warden",
             "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
             "Texture.mob_cow",
             "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom_v1",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
             "Texture.mob_pig",
             "Texture.mob_wolf",
+            "Texture.mob_wolf_v1",
+            "Texture.mob_wolf_v2",
+            "Texture.mob_wolf_v3",
+            "Texture.mob_wolf_v4",
+            "Texture.mob_wolf_v5",
+            "Texture.mob_wolf_v6",
+            "Texture.mob_wolf_v7",
+            "Texture.mob_wolf_v8",
+            "Texture.mob_wolf",
+            "Texture.mob_wolf",
+            "Texture.mob_wolf",
+            "Texture.mob_wolf",
+            "Texture.mob_wolf",
+            "Texture.mob_wolf",
+            "Texture.mob_wolf",
+            "Texture.mob_fox",
+            "Texture.mob_fox_v1",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
             "Texture.mob_fox",
             "Texture.mob_horse",
+            "Texture.mob_horse_v1",
+            "Texture.mob_horse_v2",
+            "Texture.mob_horse_v3",
+            "Texture.mob_horse_v4",
+            "Texture.mob_horse_v5",
+            "Texture.mob_horse_v6",
+            "Texture.mob_horse_v7",
+            "Texture.mob_horse_v8",
+            "Texture.mob_horse",
+            "Texture.mob_horse",
+            "Texture.mob_horse",
+            "Texture.mob_horse",
+            "Texture.mob_horse",
+            "Texture.mob_horse",
+            "Texture.mob_horse",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
             "Texture.mob_camel",
             "Texture.mob_spider",
+            "Texture.mob_spider_v1",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
             "Texture.mob_axolotl",
+            "Texture.mob_axolotl_v1",
+            "Texture.mob_axolotl_v2",
+            "Texture.mob_axolotl_v3",
+            "Texture.mob_axolotl_v4",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_frog",
+            "Texture.mob_frog_v1",
+            "Texture.mob_frog_v2",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
             "Texture.mob_frog"
           ]
         },
@@ -452,13 +1168,13 @@
         }
       ],
       "textures": [
-        "Array.tex[query.property('npcstudio:skin_index') - 42]"
+        "Array.tex[(query.property('npcstudio:skin_index') - 42) * 16 + math.mod(math.floor(query.property('npcstudio:look') / 4096), 16)]"
       ],
       "overlay_color": {
         "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
         "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
         "b": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 1.0",
-        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.5 : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
+        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 0 ? 0.5 : (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 1 ? 0.25 : (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 2 ? 0.7 : 0.9))) : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
       }
     },
     "controller.render.npcstudio.mob_bright": {
@@ -466,33 +1182,468 @@
         "textures": {
           "Array.tex": [
             "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_zombie",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
+            "Texture.mob_husk",
             "Texture.mob_husk",
             "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_drowned",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton_v1",
+            "Texture.mob_skeleton_v2",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
+            "Texture.mob_skeleton",
             "Texture.mob_skeleton",
             "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_wither_skeleton",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
+            "Texture.mob_enderman",
             "Texture.mob_enderman",
             "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_creeper",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
+            "Texture.mob_wandering_trader",
             "Texture.mob_wandering_trader",
             "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_witch",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
+            "Texture.mob_pillager",
             "Texture.mob_pillager",
             "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_vindicator",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
+            "Texture.mob_evoker",
             "Texture.mob_evoker",
             "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
+            "Texture.mob_piglin_brute",
             "Texture.mob_piglin_brute",
             "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_zombified_piglin",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
+            "Texture.mob_vex",
             "Texture.mob_vex",
             "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_iron_golem",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
+            "Texture.mob_warden",
             "Texture.mob_warden",
             "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_allay",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
+            "Texture.mob_cow",
             "Texture.mob_cow",
             "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom_v1",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_mooshroom",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
+            "Texture.mob_pig",
             "Texture.mob_pig",
             "Texture.mob_wolf",
+            "Texture.mob_wolf_v1",
+            "Texture.mob_wolf_v2",
+            "Texture.mob_wolf_v3",
+            "Texture.mob_wolf_v4",
+            "Texture.mob_wolf_v5",
+            "Texture.mob_wolf_v6",
+            "Texture.mob_wolf_v7",
+            "Texture.mob_wolf_v8",
+            "Texture.mob_wolf",
+            "Texture.mob_wolf",
+            "Texture.mob_wolf",
+            "Texture.mob_wolf",
+            "Texture.mob_wolf",
+            "Texture.mob_wolf",
+            "Texture.mob_wolf",
+            "Texture.mob_fox",
+            "Texture.mob_fox_v1",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
+            "Texture.mob_fox",
             "Texture.mob_fox",
             "Texture.mob_horse",
+            "Texture.mob_horse_v1",
+            "Texture.mob_horse_v2",
+            "Texture.mob_horse_v3",
+            "Texture.mob_horse_v4",
+            "Texture.mob_horse_v5",
+            "Texture.mob_horse_v6",
+            "Texture.mob_horse_v7",
+            "Texture.mob_horse_v8",
+            "Texture.mob_horse",
+            "Texture.mob_horse",
+            "Texture.mob_horse",
+            "Texture.mob_horse",
+            "Texture.mob_horse",
+            "Texture.mob_horse",
+            "Texture.mob_horse",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
+            "Texture.mob_camel",
             "Texture.mob_camel",
             "Texture.mob_spider",
+            "Texture.mob_spider_v1",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
+            "Texture.mob_spider",
             "Texture.mob_axolotl",
+            "Texture.mob_axolotl_v1",
+            "Texture.mob_axolotl_v2",
+            "Texture.mob_axolotl_v3",
+            "Texture.mob_axolotl_v4",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_axolotl",
+            "Texture.mob_frog",
+            "Texture.mob_frog_v1",
+            "Texture.mob_frog_v2",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
+            "Texture.mob_frog",
             "Texture.mob_frog"
           ]
         },
@@ -543,14 +1694,14 @@
         }
       ],
       "textures": [
-        "Array.tex[query.property('npcstudio:skin_index') - 42]"
+        "Array.tex[(query.property('npcstudio:skin_index') - 42) * 16 + math.mod(math.floor(query.property('npcstudio:look') / 4096), 16)]"
       ],
       "ignore_lighting": true,
       "overlay_color": {
         "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
         "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
         "b": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 1.0",
-        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.5 : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
+        "a": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 0 ? 0.5 : (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 1 ? 0.25 : (math.mod(math.floor(query.property('npcstudio:look') / 65536), 4) == 2 ? 0.7 : 0.9))) : (math.mod(math.floor(query.property('npcstudio:flags') / 524288), 2) ? 0.45 : 0.0)"
       }
     }
   }
