@@ -11,6 +11,7 @@ import { world, menu, modal, msg, ICON } from "./core.js";
 import { MOB_FIRST, MOBS } from "./mobdata.js";
 import { setSlim } from "./selection.js";
 import { setVariant } from "./look.js";
+import { fixOldBends } from "./rig.js";
 
 export const PREMADE = ["Steve", "Alex", "Dream", "Technoblade", "Warden", "Soldier", "Knight", "Mage", "Assassin", "NoxeelMC", "Mercenary", "Scientist"];
 export const CUSTOM_COUNT = 20;
@@ -122,6 +123,7 @@ function showModelHelp(player, back) {
 // Minecraft forgets a removed property, so an NPC from an older world gets its skin's usual arms back once.
 const V4 = "npcstudio:v4";
 export function migrateV4(npc) {
+  fixOldBends(npc);
   try {
     if (!npc?.isValid || npc.getDynamicProperty(V4)) return;
     const i = Number(npc.getProperty("npcstudio:skin_index") ?? 0);
@@ -138,7 +140,10 @@ export function migrateV4(npc) {
 /** A newly made NPC already has the V4 layout: only remember that. */
 export function markV4(npc) {
   try {
-    if (npc?.isValid) npc.setDynamicProperty(V4, true);
+    if (npc?.isValid) {
+      npc.setDynamicProperty(V4, true);
+      npc.setDynamicProperty("npcstudio:bends2", true);
+    }
   } catch {
     /* removed */
   }

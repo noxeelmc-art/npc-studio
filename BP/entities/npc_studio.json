@@ -283,7 +283,7 @@
             0,
             16777215
           ],
-          "default": 2130440,
+          "default": 0,
           "client_sync": true
         },
         "npcstudio:look": {

@@ -17,7 +17,7 @@ import { BONES, getRot, setRot, getPos, setPos, getScale, setScale, readPose, ap
 import { POSE_CATEGORIES, LOOP_ANIMS } from "./poses.js";
 import { swapHotbar, restoreHotbar } from "./hotbar.js";
 import { NPC_FAMILY } from "./core.js";
-import { FX_ID, FX_PARENT, fxKind, readFx, writeFx, rebuildChain, childrenOf, duplicateFx } from "./fx.js";
+import { FX_ID, FX_PARENT, fxKind, readFx, writeFx, rebuildChain, childrenOf, duplicateFx, anglesOf } from "./fx.js";
 import { cloneNpc } from "./npc.js";
 
 const editorState = new Map(); // player.id -> { bone, sens, snap }
@@ -658,7 +658,9 @@ function gizmoReadout(s) {
   const sym = st.sym && (t?.kind === "joint" || PAIR[t?.key]) ? " §8· §dSymmetry" : "";
   const head = t && tValid(t) ? `§f§l${tName(t).toUpperCase()}§r${t.kind === "npc" ? ` §7(whole${more ? ` +${more} selected` : ""})` : ""} ${mode}${flags}${sym}` : `§7Nothing selected ${mode}`;
   let vals = "§7look at a body part, an elbow / knee, an NPC's feet or an effect";
-  if (t && tValid(t) && s.mode !== "select") {
+  if (t && tValid(t) && isProj(t) && s.axis === 0 && (s.mode === "pos" || s.mode === "rot")) {
+    vals = s.mode === "pos" ? "§6CARRY§f: it floats in front of you and flies the way you look" : "§bAIM§f: it points at whatever your crosshair is on";
+  } else if (t && tValid(t) && s.mode !== "select") {
     const v = readT(t);
     if (t.kind === "joint") vals = `§fBend §b${Math.round(v.bend)}°`;
     else if (s.mode === "scale") vals = `§fSize §b${Math.round((t.kind === "fx" ? v.scale : v.scale) * 100)}%`;
@@ -788,10 +790,48 @@ function startGrab(s) {
   s.grab = { base: readT(t), acc: [0, 0, 0], group: group.map((n) => ({ n, loc: { ...n.location }, rot: getRot(n, "root"), scale: getScale(n) })) };
 }
 
+// ---------- projectiles: carry and aim (no fiddling with angles) ----------
+const isProj = (t) => t?.kind === "fx" && fxKind(t.fx)?.group === "proj";
+/** Free axis on a projectile: Move carries it in front of you, pointing the way you look;
+ *  Rotate points it at whatever is under your crosshair (a block, an NPC, a mob). */
+function projAim(player, s, t) {
+  const e = t.fx, k = fxKind(e), eye = player.getHeadLocation(), dir = player.getViewDirection();
+  if (s.mode === "pos") {
+    if (s.grab.carry === undefined) s.grab.carry = clamp(Math.hypot(e.location.x - eye.x, e.location.y - eye.y, e.location.z - eye.z), 1.5, 12);
+    const c = s.grab.carry;
+    moveEntity(s, e, { x: eye.x + dir.x * c, y: eye.y + dir.y * c, z: eye.z + dir.z * c });
+    if (k?.aim) writeFx(e, anglesOf(dir));
+  } else {
+    let to;
+    try {
+      const hit = player.getEntitiesFromViewDirection({ maxDistance: 64 }).find((h) => h.entity.typeId !== FX_ID && h.entity.typeId !== GIZMO_ID);
+      if (hit) to = { x: hit.entity.location.x, y: hit.entity.location.y + 1.1, z: hit.entity.location.z };
+    } catch {
+      /* ignore */
+    }
+    if (!to)
+      try {
+        const hit = player.getBlockFromViewDirection({ maxDistance: 64 });
+        if (hit) {
+          const b = hit.block, f = hit.faceLocation ?? { x: 0.5, y: 0.5, z: 0.5 };
+          to = { x: Number(b.x ?? b.location?.x) + f.x, y: Number(b.y ?? b.location?.y) + f.y, z: Number(b.z ?? b.location?.z) + f.z };
+        }
+      } catch {
+        /* ignore */
+      }
+    if (!to || ![to.x, to.y, to.z].every(Number.isFinite)) to = { x: eye.x + dir.x * 32, y: eye.y + dir.y * 32, z: eye.z + dir.z * 32 };
+    const d = { x: to.x - e.location.x, y: to.y - e.location.y, z: to.z - e.location.z };
+    if (Math.hypot(d.x, d.y, d.z) < 0.3) return;
+    writeFx(e, anglesOf(d));
+  }
+  s.dirty.add(e.id);
+}
+
 function applyDelta(player, s, dPitch, dYaw) {
   const st = stateFor(player);
   const t = s.target;
   if (!s.grab) startGrab(s);
+  if (isProj(t) && s.axis === 0 && (s.mode === "pos" || s.mode === "rot")) return projAim(player, s, t);
   const g = s.grab, k = Number(st.sens) || 1;
   if (s.mode === "scale") {
     g.acc[0] += (dYaw - dPitch) * 0.01 * k;
@@ -896,7 +936,7 @@ function tickGizmo(player, s) {
       if (t.kind === "bone") stateFor(player).bone = t.i;
       sfx(player, "click");
     }
-  } else if (s.target && (dPitch !== 0 || dYaw !== 0)) applyDelta(player, s, dPitch, dYaw);
+  } else if (s.target && (dPitch !== 0 || dYaw !== 0 || (s.grab && s.mode === "pos" && s.axis === 0 && isProj(s.target)))) applyDelta(player, s, dPitch, dYaw); // a carried projectile also follows you while you walk
 
   // Sneak = done, Jump = cancel (rising edges) — only in the frozen mode; walking needs both keys
   if (s.grace === 0 && !s.walk) {

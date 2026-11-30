@@ -70,8 +70,9 @@ export function setPos(npc, bone, [x, y, z]) {
   safeSet(npc, `${bone}_pos`, pack3(x, y, z, POS_STEP));
 }
 // ---------- elbows and knees (Java's bendable player) ----------
-// npcstudio:bends holds 4 joints x 6 bits; angle = (v - 8) * 3 degrees, so 0 = straight and a joint
-// folds up to 165 degrees (forearms forward, shins back), with a little give the other way.
+// npcstudio:bends holds 4 joints x 6 bits s = (angle / 3) mod 64, read as ((s + 8) mod 64 - 8) * 3:
+// 0 = straight (so NPCs from before V4 stand straight), joints fold up to 165 degrees (forearms
+// forward, shins back), with a little give the other way (down to -24).
 export const JOINTS = [
   { key: "right_elbow", label: "Right Elbow", limb: "right_arm" },
   { key: "left_elbow", label: "Left Elbow", limb: "left_arm" },
@@ -81,19 +82,35 @@ export const JOINTS = [
 export const BEND_STEP = 3;
 export const BEND_MIN = -24;
 export const BEND_MAX = 165;
-export const BENDS_STRAIGHT = 8 + 8 * 64 + 8 * 4096 + 8 * 262144;
+export const BENDS_STRAIGHT = 0;
+const OLD_STRAIGHT = 8 + 8 * 64 + 8 * 4096 + 8 * 262144; // the V4 test build stored "straight" like this
 export const jointOf = (limb) => JOINTS.findIndex((j) => j.limb === limb);
 export function getBends(npc) {
   const v = Math.max(0, Math.floor(Number(safeGet(npc, "bends", BENDS_STRAIGHT))));
-  return JOINTS.map((_, k) => ((Math.floor(v / 64 ** k) % 64) - 8) * BEND_STEP);
+  return JOINTS.map((_, k) => ((((Math.floor(v / 64 ** k) % 64) + 8) % 64) - 8) * BEND_STEP);
 }
 export function setBends(npc, list) {
   let v = 0;
   JOINTS.forEach((_, k) => {
     const deg = clamp(Number(list?.[k] ?? 0) || 0, BEND_MIN, BEND_MAX);
-    v += (Math.round(deg / BEND_STEP) + 8) * 64 ** k;
+    v += (((Math.round(deg / BEND_STEP) % 64) + 64) % 64) * 64 ** k;
   });
   if (Number(safeGet(npc, "bends", BENDS_STRAIGHT)) !== v) safeSet(npc, "bends", v);
+}
+/** NPCs posed with the V4 test build: turn their joints into the final layout (once). */
+export function fixOldBends(npc) {
+  try {
+    if (npc.getDynamicProperty("npcstudio:bends2")) return;
+    const v = Number(npc.getProperty("npcstudio:bends") ?? 0);
+    if (v !== 0) {
+      let out = 0;
+      for (let k = 0; k < 4; k++) out += ((((Math.floor(v / 64 ** k) % 64) - 8) % 64) + 64) % 64 * 64 ** k;
+      npc.setProperty("npcstudio:bends", v === OLD_STRAIGHT ? 0 : out);
+    }
+    npc.setDynamicProperty("npcstudio:bends2", true);
+  } catch {
+    /* not loaded */
+  }
 }
 export function getBend(npc, k) {
   return getBends(npc)[k] ?? 0;

@@ -37,7 +37,7 @@ const PIC = {
   splash: "textures/items/bucket_water", explosion: "textures/blocks/tnt_side", lightning: "textures/items/lightning_rod",
   cracks: "textures/items/iron_pickaxe", shulker_box: "textures/blocks/shulker_top_purple", end_crystal: "textures/items/end_crystal"
 };
-const pic = (k) => PIC[k.key] ?? ICON("particle");
+const pic = (k) => PIC[k.key] ?? ICON("fx_burst");
 const wrap180 = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
 
 // ---------- small vector helpers ----------
@@ -244,7 +244,7 @@ export function openFxMenu(player, back) {
   const npc = targetNpc(player);
   const where = npc ? `§7On §f${npc.nameTag || "the NPC"}§7.` : "§7At the spot you look at. Look at an NPC to put effects on it.";
   const m = menu("FX Lab", `§7Frozen vanilla effects for your shots. ${where}`).reopen(self);
-  m.section("proj", "Projectiles", "textures/items/arrow");
+  m.section("proj", "Projectiles", ICON("fx_arrow"));
   const place = (key, opts) => {
     const onNpc = !opts?.noNpc && !!npc;
     const fx = spawnFx(player, key, opts);
@@ -253,11 +253,11 @@ export function openFxMenu(player, back) {
   };
   for (const k of FX_KINDS.filter((x) => x.group === "proj")) m.btn(k.name, pic(k), () => place(k.key, { noNpc: true }));
   m.btn("Arrow Rain", "textures/items/arrow", () => (arrowRain(player), self()));
-  m.section("fx", "Effects", ICON("particle"));
+  m.section("fx", "Effects", ICON("fx_burst"));
   for (const k of FX_KINDS.filter((x) => x.group === "fx")) m.btn(k.name, pic(k), () => place(k.key));
   m.btn("Sonic Boom", "textures/items/echo_shard", () => place("sonic1", { noNpc: true }));
   // Java's block props: Minecraft's own models, posed and frozen
-  m.section("props", "Props", ICON("prop"));
+  m.section("props", "Props", ICON("fx_crack"));
   for (const k of FX_KINDS.filter((x) => x.group === "prop")) m.btn(k.name, pic(k), () => place(k.key, { noNpc: true }));
   m.section("npc", "On The NPC", ICON("bright"));
   if (npc) {
@@ -265,12 +265,11 @@ export function openFxMenu(player, back) {
     m.toggle("Frozen", isFrozen(npc), () => (setFrozen(npc, !isFrozen(npc)), self()));
     m.toggle("On Fire", isOnFire(npc), () => (setOnFire(npc, !isOnFire(npc)), self()));
   } else m.btn("§7Look at an NPC or select one first", ICON("outline"), self);
-  m.section("edit", "Edit", ICON("tools"));
-  m.btn("Edit Nearest Effect", ICON("sliders"), () => {
-    const fx = nearestFx(player);
-    if (fx) openFxEditor(player, fx, self);
-    else (msg(player, "§cNo effects within 16 blocks."), self());
-  });
+  // every effect around you, nearest first, like the NPC list: tap one to edit it
+  const placed = fxNear(player);
+  m.section("list", `Your Effects (${placed.length})`, ICON("fx_list"));
+  if (!placed.length) m.btn("§7None placed near you yet", ICON("fx_list"), self);
+  for (const { e, k, d } of placed.slice(0, 30)) m.btn(`${k?.name ?? "Effect"}${k?.vars?.length ? ` · ${k.vars[readFx(e).var] ?? ""}` : ""} §8${d.toFixed(0)}m`, k ? pic(k) : ICON("fx_burst"), () => (e.isValid ? openFxEditor(player, e, self) : self()));
   m.btn("§cRemove All Effects Near Me", ICON("clear_x"), () => {
     let n = 0;
     for (const e of player.dimension.getEntities({ type: FX_ID, location: player.location, maxDistance: 16 })) (e.remove(), n++);
@@ -281,14 +280,18 @@ export function openFxMenu(player, back) {
   m.show(player);
 }
 
-function nearestFx(player) {
-  let best, bd = Infinity;
-  for (const e of player.dimension.getEntities({ type: FX_ID, location: player.location, maxDistance: 16 })) {
-    if (e.getDynamicProperty(PARENT) !== undefined) continue; // trail pieces belong to their projectile
-    const d = dist(e.location, player.location);
-    if (d < bd) (bd = d), (best = e);
+/** The effects within 32 blocks (not trail pieces), nearest first. */
+function fxNear(player) {
+  const out = [];
+  try {
+    for (const e of player.dimension.getEntities({ type: FX_ID, location: player.location, maxDistance: 32 })) {
+      if (e.getDynamicProperty(PARENT) !== undefined) continue;
+      out.push({ e, k: KIND.get(readFx(e).kind), d: dist(e.location, player.location) });
+    }
+  } catch {
+    /* ignore */
   }
-  return best;
+  return out.sort((a, b) => a.d - b.d);
 }
 /** The effect itself, or the projectile a trail piece belongs to. */
 export function fxOwner(e) {

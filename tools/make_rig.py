@@ -42,7 +42,8 @@ SLIM_OLD = "query.property('npcstudio:slim')"
 SLIM_NEW = f"(math.mod(math.floor({FL} / 1048576), 2) == 1)"
 bit = lambda prop, n: f"math.mod(math.floor({prop} / {2 ** n}), 2)"
 
-BEND_DEFAULT = 8 + 8 * 64 + 8 * 4096 + 8 * 262144  # every joint straight
+BEND_DEFAULT = 0  # every joint straight. 0 MUST mean straight: NPCs made before V4 can load with 0
+# each joint is 6 bits s = (angle / 3) mod 64, read back as ((s + 8) mod 64 - 8) * 3 degrees (-24 .. 165)
 # limb -> (lower bone, bends slot, sign: forearms bend forward (-x), shins backward (+x))
 LIMBS = {
     "rightArm": ("rightForearm", 0, -1),
@@ -91,7 +92,7 @@ def patch_properties():
     props.pop("npcstudio:slim", None)
     props.pop("npcstudio:locked", None)
     props["npcstudio:flags"]["range"] = [0, 16777215]
-    props.setdefault("npcstudio:bends", {"type": "int", "range": [0, 16777215], "default": BEND_DEFAULT, "client_sync": True})
+    props["npcstudio:bends"] = {"type": "int", "range": [0, 16777215], "default": BEND_DEFAULT, "client_sync": True}
     props.setdefault("npcstudio:look", {"type": "int", "range": [0, 16777215], "default": 0, "client_sync": True})
     assert len(props) <= 32, f"too many entity properties: {len(props)}"
     save(path, e)
@@ -182,7 +183,7 @@ def patch_freepose():
     bones = d["animations"]["animation.npcstudio.freepose"]["bones"]
     for limb, (lower, k, sign) in LIMBS.items():
         v = f"math.mod(math.floor({BD} / {64 ** k}), 64)" if k else f"math.mod({BD}, 64)"
-        bones[lower] = {"rotation": [f"{'-' if sign < 0 else ''}({v} - 8) * 3", 0, 0]}
+        bones[lower] = {"rotation": [f"{'-' if sign < 0 else ''}(math.mod({v} + 8, 64) - 8) * 3", 0, 0]}
     save(path, d)
 
 

@@ -407,7 +407,7 @@ function presetsTab(player, m, npc, self) {
   m.btn("Bulk Tools", ICON("bulkequip"), () => openBulkMenu(player, self));
   m.section("props", "Props", ICON("prop"));
   m.btn("Block Props", ICON("prop"), () => openPropMenu(player, self));
-  m.btn("FX Lab", "textures/items/arrow", () => openFxMenu(player, self));
+  m.btn("FX Lab", ICON("fxlab"), () => openFxMenu(player, self));
   m.btn("Particles", ICON("particle"), () => openParticleMenu(player, self));
   m.btn("Mob Props", "textures/items/npcstudio_mob_tool", () => openMobToolMenu(player, self));
   m.section("tools", "Tools", ICON("tools"));

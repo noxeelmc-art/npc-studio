@@ -90,28 +90,28 @@
         },
         "rightForearm": {
           "rotation": [
-            "-(math.mod(query.property('npcstudio:bends'), 64) - 8) * 3",
+            "-(math.mod(math.mod(query.property('npcstudio:bends'), 64) + 8, 64) - 8) * 3",
             0,
             0
           ]
         },
         "leftForearm": {
           "rotation": [
-            "-(math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) - 8) * 3",
+            "-(math.mod(math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) + 8, 64) - 8) * 3",
             0,
             0
           ]
         },
         "rightShin": {
           "rotation": [
-            "(math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) - 8) * 3",
+            "(math.mod(math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) + 8, 64) - 8) * 3",
             0,
             0
           ]
         },
         "leftShin": {
           "rotation": [
-            "(math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) - 8) * 3",
+            "(math.mod(math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) + 8, 64) - 8) * 3",
             0,
             0
           ]

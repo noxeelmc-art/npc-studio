@@ -125,7 +125,9 @@ export const CHAPTERS = [
         "§fProjectiles§7: arrow, trident, fireballs, snowball, egg, ender pearl, wind charge, splash potion, Bottle o' Enchanting, firework. §fArrow Rain§7 places a volley.",
         "§fEffects§7: critical hits, magic crits, explosion, smoke, hearts, angry cloud, totem pop, snow, water splash, dust, fire, soul fire, lightning, ice block, sonic boom.",
         "§7Look at an NPC first and hits land on its chest, hearts over its head, fire and ice at its feet. Tap an effect with the Baton to edit: size, aim, trail, position, copy, delete.",
-        "§fProps§7: Block Cracks (10 stages, sits on the block you look at), Shulker Box (17 colours, open or shut), End Crystal."
+        "§fProps§7: Block Cracks (10 stages, sits on the block you look at), Shulker Box (17 colours, open or shut), End Crystal.",
+        "§fProjectiles in the gizmo§7: §62 Move§7 carries it in front of you, flying the way you look. §b3 Rotate§7 points it at whatever your crosshair is on (an NPC, a mob, a block). Pick an axis (5) for the old fine moves.",
+        "§fYour Effects§7 (bottom of FX Lab) lists every effect near you: tap one to edit it."
       ]),
       P("eye", "Glow, Hidden Parts, Variants", [
         "Display > §bEffects§f: §fGlowing§7 draws the outline in one of Minecraft's 16 colours, for everyone, also while filming. §fFlash strength§7 sets how red the Hurt Flash is.",

@@ -739,6 +739,74 @@ def particle():
 
 
 @icon
+def fxlab():
+    """FX Lab: a glass flask with a glowing brew and a spark (the lab where the effects are made)."""
+    glass, dg = mask()
+    dg.rectangle([13, 4, 18, 11], fill=255)
+    dg.polygon([(13, 11), (18, 11), (27, 25), (25, 29), (6, 29), (4, 25)], fill=255)
+    brew, db = mask(); db.polygon([(8, 19), (23, 19), (27, 25), (25, 29), (6, 29), (4, 25)], fill=255)
+    bub, du = mask(); du.rectangle([11, 22, 12, 23], fill=255); du.rectangle([17, 24, 18, 25], fill=255); du.rectangle([14, 20, 15, 21], fill=255)
+    cork, dc = mask(); dc.rectangle([12, 1, 19, 4], fill=255)
+    spark, ds = mask()
+    ds.polygon([(26, 3), (27, 7), (31, 8), (27, 9), (26, 13), (25, 9), (21, 8), (25, 7)], fill=255)
+    finish([(glass, (205, 225, 238)), (brew, (170, 95, 240)), (bub, (235, 200, 255)), (cork, (150, 105, 65)), (spark, PAL["yellow"])], "fxlab")
+
+
+@icon
+def fx_arrow():
+    """Projectiles: an arrow in flight."""
+    shaft, ds = mask(); ds.line([(6, 26), (22, 10)], fill=255, width=3)
+    head, dh = mask(); dh.polygon([(27, 5), (25, 15), (22, 12), (19, 9), (17, 7)], fill=255)
+    fl, df = mask(); df.polygon([(4, 22), (8, 22), (10, 26), (10, 30), (6, 28)], fill=255); df.polygon([(10, 20), (10, 24), (6, 22)], fill=255)
+    finish([(shaft, (150, 105, 65)), (head, PAL["gray"]), (fl, PAL["white"])], "fx_arrow")
+
+
+@icon
+def fx_burst():
+    """Effects: a critical-hit burst."""
+    outer, do = mask()
+    pts = []
+    for i in range(16):
+        a = math.radians(i * 22.5 - 90)
+        r = 14 if i % 2 == 0 else 6
+        pts.append((16 + math.cos(a) * r, 16 + math.sin(a) * r))
+    do.polygon(pts, fill=255)
+    inner, di = mask()
+    pts = []
+    for i in range(16):
+        a = math.radians(i * 22.5 - 90)
+        r = 8 if i % 2 == 0 else 4
+        pts.append((16 + math.cos(a) * r, 16 + math.sin(a) * r))
+    di.polygon(pts, fill=255)
+    finish([(outer, PAL["orange"]), (inner, PAL["yellow"])], "fx_burst")
+
+
+@icon
+def fx_crack():
+    """Props: a block with Minecraft's breaking cracks."""
+    top, dt = mask(); dt.polygon([(16, 4), (28, 10), (16, 16), (4, 10)], fill=255)
+    left, dl = mask(); dl.polygon([(4, 10), (16, 16), (16, 29), (4, 23)], fill=255)
+    rightf, dr = mask(); dr.polygon([(16, 16), (28, 10), (28, 23), (16, 29)], fill=255)
+    crack, dc = mask()
+    dc.line([(9, 9), (14, 11), (12, 13)], fill=255, width=1)
+    dc.line([(7, 14), (10, 18), (8, 22), (12, 25)], fill=255, width=1)
+    dc.line([(20, 15), (23, 19), (21, 22), (25, 24)], fill=255, width=1)
+    finish([(top, (165, 170, 175)), (left, (128, 132, 138)), (rightf, (100, 104, 110)), (crack, (40, 42, 46))], "fx_crack")
+
+
+@icon
+def fx_list():
+    """The effects around you, as a list."""
+    rows, dr = mask()
+    for y in (6, 14, 22):
+        dr.rectangle([13, y, 28, y + 4], fill=255)
+    dots, dd = mask()
+    for y in (8, 16, 24):
+        dd.polygon([(7, y - 4), (10, y), (7, y + 4), (4, y)], fill=255)
+    finish([(rows, PAL["white"]), (dots, PAL["yellow"])], "fx_list")
+
+
+@icon
 def stamp():
     handle, dh = mask(); dh.ellipse([11, 2, 20, 10], fill=255); dh.rectangle([14, 9, 17, 16], fill=255)
     base, db = mask(); db.rectangle([5, 16, 26, 22], fill=255)
