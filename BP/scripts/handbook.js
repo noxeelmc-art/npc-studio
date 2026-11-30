@@ -115,6 +115,7 @@ export const CHAPTERS = [
         "§7Add-ons can't save pictures by themselves, so the screenshot is yours to take."
       ]),
       P("backdrop", "Green Screen & Layers", [
+        "§bOnly NPCs§f (on by default): while a backdrop is up, the blocks around the scene step aside (barrier under the feet) and come back exactly as they were when you turn it off, even after a save-and-quit.",
         "§bGreen Screen§f puts a flat green box around your scene. Remove the green in any editor (CapCut, PicsArt, Photopea) for a clean NPC picture.",
         "",
         "§bLayer Shot§f takes 3 photos from the same camera: full shot, NPCs on green, background only. They line up perfectly.",

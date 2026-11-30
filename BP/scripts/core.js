@@ -348,6 +348,60 @@ export function fmtNum(v) {
  * Returns false when this game version has no live forms (the caller types the number instead).
  */
 const HAS_DRAG = typeof ui.CustomForm === "function" && typeof ui.ObservableNumber === "function";
+// ---------- look slider (V4.32): tap a number, the panel steps aside, turn your view to change it ----------
+// The world stays in full view while the NPC changes (Mojang's live form covers the whole screen and
+// no pack can move it). Turn left / right; Sneak or a Baton tap = done, Jump = back to where it was.
+const lookDrags = new Map(); // player.id -> state
+export const inLookDrag = (player) => lookDrags.has(player.id);
+export function endLookDrag(player, reopen = true) {
+  const st = lookDrags.get(player.id);
+  if (!st) return false;
+  lookDrags.delete(player.id);
+  system.clearRun(st.run);
+  try {
+    player.onScreenDisplay.setActionBar(" ");
+  } catch {
+    /* left */
+  }
+  if (reopen) system.runTimeout(st.done, 2);
+  return true;
+}
+function lookDrag(player, label, value, min, max, step, unit, set, done) {
+  if (!player?.isValid || typeof player.getRotation !== "function") return false;
+  endLookDrag(player, false);
+  const r0 = player.getRotation();
+  const st = { v: value, yaw: r0.y, sneak: player.isSneaking, jump: player.isJumping, done, run: 0 };
+  const per = Math.max(1.5, 160 / Math.max(1, (max - min) / step)); // the whole range in about half a turn
+  st.run = system.runInterval(() => {
+    if (!player.isValid) return endLookDrag(player, false);
+    const d = wrapDeg(player.getRotation().y - st.yaw);
+    const n = clamp(Math.round((value + Math.round(d / per) * step) / step) * step, min, max);
+    if (n !== st.v) {
+      st.v = n;
+      try {
+        set(n);
+      } catch (e) {
+        console.warn(`[NPC Studio] look slider ${label}: ${e}`);
+      }
+    }
+    const fill = Math.round(((n - min) / (max - min || 1)) * 14);
+    actionbar(player, `§f${label}  §8[§b${"|".repeat(fill)}§8${"|".repeat(14 - fill)}§8]  §b${fmtNum(n)}${unit}\n§7turn left / right  ·  §aSneak§7 done  ·  §cJump§7 undo`);
+    if (player.isSneaking && !st.sneak) return endLookDrag(player);
+    if (player.isJumping && !st.jump) {
+      try {
+        set(value);
+      } catch {
+        /* ignore */
+      }
+      return endLookDrag(player);
+    }
+    st.sneak = player.isSneaking;
+    st.jump = player.isJumping;
+  }, 1);
+  lookDrags.set(player.id, st);
+  return true;
+}
+
 function dragSlider(player, label, value, min, max, step, unit, set, done, tries = 0) {
   if (!HAS_DRAG || !player) return false;
   try {
@@ -481,9 +535,11 @@ export function menu(title, body) {
             if (Number.isFinite(n)) set(clamp(n, min, max));
             again();
           }, again);
-      const exact = keep(() => (dragSlider(lastPlayer, label, v, min, max, step, unit, set, again) ? undefined : typed()));
+      // the number: look slider (world stays in view); the label: type an exact value
+      const exact = keep(() => (lookDrag(lastPlayer, label, v, min, max, step, unit, set, again) ? undefined : dragSlider(lastPlayer, label, v, min, max, step, unit, set, again) ? undefined : typed()));
+      const typeIt = keep(typed);
       rows.push({
-        kind: "row", text: SLIDE + label, fn: exact, sec: section,
+        kind: "row", text: SLIDE + label, fn: typeIt, sec: section,
         a: { text: A_SMALL + " ", icon: ICON("dec"), fn: to(v - step) },
         b: { text: B_WIDE + V + fmtNum(v) + unit, icon: TRACK((v - min) / (max - min || 1)), fn: exact },
         c: { text: C_SMALL + " ", icon: ICON("inc"), fn: to(v + step) }

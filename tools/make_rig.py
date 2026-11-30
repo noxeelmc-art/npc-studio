@@ -92,6 +92,8 @@ def patch_properties():
     props.pop("npcstudio:slim", None)
     props.pop("npcstudio:locked", None)
     props["npcstudio:flags"]["range"] = [0, 16777215]
+    # anim: 0-63 = which animation (32+ = the mob's own), / 64 = frozen frame + 1 (Java's frame slider)
+    props["npcstudio:anim"]["range"] = [0, 65535]
     props["npcstudio:bends"] = {"type": "int", "range": [0, 16777215], "default": BEND_DEFAULT, "client_sync": True}
     props.setdefault("npcstudio:look", {"type": "int", "range": [0, 16777215], "default": 0, "client_sync": True})
     assert len(props) <= 32, f"too many entity properties: {len(props)}"
@@ -243,6 +245,8 @@ def patch_render_controllers():
     de["render_controllers"] = [({"controller.render.npcstudio.outline_sil": cond_sil}
                                  if "controller.render.npcstudio.outline_sil" in r else r) for r in old]
     de["render_controllers"] = deep_replace(de["render_controllers"], SLIM_OLD, SLIM_NEW)
+    # the animation number lives in the low 6 bits of npcstudio:anim (the rest is the frozen frame)
+    de["scripts"] = deep_replace(de["scripts"], "query.property('npcstudio:anim') ==", "math.mod(query.property('npcstudio:anim'), 64) ==")
     save(path, ce)
     for i, hexc in enumerate(GLOW):
         c = tuple(int(hexc[j:j + 2], 16) for j in (0, 2, 4))

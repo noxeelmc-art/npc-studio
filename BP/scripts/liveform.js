@@ -15,8 +15,7 @@ import { BONES, getRot, setRot, getPos, setPos, getScale, setScale, getAnim, set
 import { GLOW_COLORS, HURT_LEVELS, isGlowing, setGlowing, getGlowColor, setGlowColor, isBodyInvisible, setBodyInvisible, getHurtLevel, setHurtLevel } from "./look.js";
 import { undoOnce } from "./live.js";
 import { bringToMe, lookAtMyView } from "./npc.js";
-import { LOOP_ANIMS } from "./poses.js";
-import { SKIN_COUNT, MODEL_FIRST, MODEL_COUNT, MOB_FIRST, MOBS, skinPlainName, setSkin, setModel, setMob, partLabel } from "./skins.js";
+import { SKIN_COUNT, MODEL_FIRST, MODEL_COUNT, MOB_FIRST, MOBS, skinPlainName, setSkin, setModel, setMob, partLabel, animList } from "./skins.js";
 import { getCape, setCape, isBright, setBright, areOutlinesHidden, setOutlinesHidden, isHurt, setHurt, isFrozen, setFrozen, isSlim, setSlim } from "./selection.js";
 import { CAPE_COUNT, CAPE_LIST } from "./capes.js";
 import { isSneaking, setSneak, isOnFire, setOnFire, lookAtPlayer, flip, worldBright, setWorldBright, GAMERULES, ruleOn, setRule } from "./extras.js";
@@ -74,9 +73,10 @@ export function openLiveEditor(player, npc, onClose, startTab = 0, tries = 0) {
   const cape = N(getCape(npc));
   form.dropdown("Cloak", cape, items(CAPE_LIST.slice(0, CAPE_COUNT).map((n, i) => n ?? `Your cape ${i - 8}`)), D);
   watch(cape, (c) => setCape(npc, c));
-  const anim = N(getAnim(npc));
-  form.dropdown("Animation", anim, items(["Idle", ...LOOP_ANIMS]), D);
-  watch(anim, (a) => setAnim(npc, a));
+  const animOpts = animList(npc); // the mob's own animations too
+  const anim = N(Math.max(0, animOpts.findIndex((x) => x.value === getAnim(npc))));
+  form.dropdown("Animation", anim, items(animOpts.map((x) => x.name.replace("None (hold pose)", "Idle"))), D);
+  watch(anim, (i) => setAnim(npc, animOpts[i]?.value ?? 0));
   const sneak = B(isSneaking(npc));
   form.toggle("Sneak", sneak, D);
   watch(sneak, (v) => setSneak(npc, v));

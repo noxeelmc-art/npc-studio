@@ -10,11 +10,11 @@
  */
 import { InputPermissionCategory } from "@minecraft/server";
 import { world, system, menu, modal, msg, sfx, editorHudReset, actionbar, corner, clearCorner, ICON, clamp, wrapDeg, round, getJson, setJson, forward, right } from "./core.js";
-import { partLabel, isPlayerShaped } from "./skins.js";
+import { partLabel, isPlayerShaped, animList, animLabel, mobOf, npcHead as headIcon } from "./skins.js";
 import { getSelection } from "./selection.js";
 import { BONES, getRot, setRot, getPos, setPos, getScale, setScale, readPose, applyPose, mirrorPose, expandPreset, pushUndo, undo, redo, historySize, snapPos, POS_LIMIT, getAnim, setAnim,
   JOINTS, getBend, setBend, BEND_MIN, BEND_MAX } from "./rig.js";
-import { POSE_CATEGORIES, LOOP_ANIMS } from "./poses.js";
+import { POSE_CATEGORIES } from "./poses.js";
 import { swapHotbar, restoreHotbar } from "./hotbar.js";
 import { NPC_FAMILY } from "./core.js";
 import { FX_ID, FX_PARENT, fxKind, readFx, writeFx, rebuildChain, childrenOf, duplicateFx, anglesOf } from "./fx.js";
@@ -77,7 +77,7 @@ export function openPoseEditor(player, npc, back) {
       self();
     })
     .btn("Size / Height", ICON("scale"), () => openScaleMenu(player, npc, self))
-    .btn(`Looping Animation: §b${getAnim(npc) ? LOOP_ANIMS[getAnim(npc) - 1] : "None"}`, ICON("animate"), () => openLoopAnims(player, npc, self))
+    .btn(`Animation: §b${animLabel(npc, getAnim(npc))}`, ICON("animate"), () => openLoopAnims(player, npc, self))
     .btn("Advanced §8(exact numbers, nudge, settings)", ICON("sliders"), () => openAdvanced(player, npc, self))
     .back(back)
     .show(player);
@@ -272,16 +272,23 @@ export function openScaleMenu(player, npc, back) {
 }
 
 export function openLoopAnims(player, npc, back) {
+  if (!npc?.isValid) return msg(player, "§cThat NPC is gone.");
   const cur = getAnim(npc);
-  const m = menu("Looping Animation", "§7Plays on top of the current pose, forever, on every client. Pick None to stop.");
-  m.btn(`${cur === 0 ? "§a> " : ""}None (hold pose)`, ICON("clear_x"), () => {
-    setAnim(npc, 0);
+  const list = animList(npc);
+  const mob = mobOf(npc);
+  const m = menu("Animation", mob?.anims ? `§7${mob.name}s have their own Minecraft animations at the top. Freeze one on any frame in Display.` : "§7Plays on top of the current pose, forever, on every client. Pick None to stop.");
+  const pick = (a) => () => {
+    if (!npc.isValid) return;
+    pushUndo(npc);
+    setAnim(npc, a.value);
     back();
-  });
-  LOOP_ANIMS.forEach((name, i) => m.btn(`${cur === i + 1 ? "§a> " : ""}${name}`, ICON("animate"), () => {
-    setAnim(npc, i + 1);
-    back();
-  }));
+  };
+  if (mob?.anims) {
+    m.section("own", `${mob.name} Animations`, headIcon(npc));
+    for (const a of list.filter((x) => x.own)) m.btn(`${cur === a.value ? "§a> " : ""}${a.name.replace(`${mob.name}: `, "")}`, ICON("animate"), pick(a));
+  }
+  m.section("all", "Studio Loops", ICON("animate"));
+  for (const a of list.filter((x) => !x.own)) m.btn(`${cur === a.value ? "§a> " : ""}${a.name}`, a.value ? ICON("animate") : ICON("clear_x"), pick(a));
   m.back(back).show(player);
 }
 

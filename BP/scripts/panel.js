@@ -14,9 +14,8 @@ import {
   isSneaking, setSneak, isLiving, setLiving, lookAtPlayer, flip, isOnFire, setOnFire, worldBright, setWorldBright, GAMERULES, ruleOn, setRule
 } from "./extras.js";
 import { menu, modal, msg, confirm, ICON, npcLabel, npcsNear, isLocked, setLocked, setEditorHooks, NPC_FAMILY } from "./core.js";
-import { getAnim, readPose, applyPose, mirrorPose, pushUndo, undo, redo, historySize } from "./rig.js";
-import { LOOP_ANIMS } from "./poses.js";
-import { pickSkin, setSkin, skinLabel, npcHead, headIcon, pickModel, setModel, isCustomModel, isPlayerShaped, mobOf, pickMob, setMob } from "./skins.js";
+import { BONES, getAnim, setAnim, getAnimFrame, setAnimFrame, readPose, applyPose, mirrorPose, pushUndo, undo, redo, historySize } from "./rig.js";
+import { pickSkin, setSkin, skinLabel, npcHead, headIcon, pickModel, setModel, isCustomModel, isPlayerShaped, mobOf, pickMob, setMob, animList, animLabel, partLabel } from "./skins.js";
 import { openWardrobe, openSlotMenu, getEquip, equipIcon, SLOTS } from "./wardrobe.js";
 import { openPoseEditor, openPoseLibrary, openLoopAnims, startGizmo, poseWalkOn, setPoseWalk } from "./poseEditor.js";
 import { openAnimator, playAllTimelines, stopAllTimelines } from "./animator.js";
@@ -33,19 +32,19 @@ import {
   getOutlineLook, setOutlineLook, THICKNESS, OUTLINE_STYLES, refreshOutline,
   isHurt, setHurt, isFrozen, setFrozen, isSlim, setSlim
 } from "./selection.js";
-import { poseRows, resetPart, transformRows, trimPage, timeRows, fogRows, setPoseBone } from "./live.js";
+import { poseRows, resetPart, transformRows, trimPage, timeRows, fogRows, setPoseBone, getPoseBone } from "./live.js";
 import {
   peek, photoMode, layerShot, placeBackdrop, removeBackdrop, getBackdrop, BACKDROP_COLORS, npcsHidden, setNpcsHidden,
   camerasHidden, setCamerasHidden, nameTagsHidden, setNameTagsHidden, guidesOn, setGuides, guideStyle, setGuideStyle, GUIDE_STYLES,
   depthOn, setDepth, depthStart, depthLength, setDepthStart, setDepthLength, DEPTH_STARTS, DEPTH_LENGTHS, chunks,
-  HAZE_LEVELS, hazeLevel, setHazeLevel
+  HAZE_LEVELS, hazeLevel, setHazeLevel, cleanSetOn, setCleanSet
 } from "./studio.js";
 import { openFxMenu } from "./fx.js";
 import {
   PARTS, isPartHidden, setPartHidden, isBodyInvisible, setBodyInvisible, isGlowing, setGlowing, getGlowColor, setGlowColor, glowLabel,
   HURT_LEVELS, getHurtLevel, setHurtLevel, getVariant, setVariant
 } from "./look.js";
-import { openPropMenu, openParticleMenu, openCrowdMenu, openScenesMenu, openToolsMenu, openStudioRules } from "./props.js";
+import { openPropMenu, openParticleMenu, openCrowdMenu, openScenesMenu, openToolsMenu, openStudioRules, makeCrowd, CROWD_DEFAULTS } from "./props.js";
 
 export const TABS = ["Display", "Pose", "Presets", "World", "Camera", "Layers"];
 const lastTab = new Map(); // player.id -> tab
@@ -265,7 +264,13 @@ function displayTab(player, m, npc, self) {
   m.field("Nametag", npc.getDynamicProperty("npcstudio:real_name") !== undefined ? "Hidden" : npcLabel(npc), ICON("nametag"), () => openNameTag(player, npc, self));
   m.toggle("Sneak", isSneaking(npc), () => (setSneak(npc, !isSneaking(npc)), self()));
   m.toggle("Living", isLiving(npc), () => (setLiving(npc, !isLiving(npc)), self()));
-  m.field("Animation", anim ? LOOP_ANIMS[anim - 1] : "Idle", ICON("animate"), () => openLoopAnims(player, npc, self));
+  m.field("Animation", animLabel(npc, anim), ICON("animate"), () => openLoopAnims(player, npc, self), anim ? () => setAnim(npc, 0) : undefined);
+  // Java's frame slider: freeze a mob's own animation on any frame (0 = keep playing)
+  const own = animList(npc).find((a) => a.value === anim && a.own);
+  if (own) {
+    const frames = Math.max(1, Math.round(own.len * 20));
+    m.slider("Freeze at frame", Math.min(getAnimFrame(npc), frames), { min: 0, max: frames, step: 1 }, (v) => setAnimFrame(npc, v));
+  }
 
   m.section("inv", "Inventory", ICON("equip"));
   const slot = (def) => ({ label: def.key, icon: equipIcon(npc, def.key), on: !!getEquip(npc, def.key), fn: () => openSlotMenu(player, npc, def.key, self) });
@@ -307,6 +312,8 @@ function displayTab(player, m, npc, self) {
   m.choices("Thickness", THICKNESS, look.thick, (i) => setOutlineLook({ thick: i }));
   m.choices("Style", OUTLINE_STYLES, look.style, (i) => setOutlineLook({ style: i }));
 
+  duplicateRows(player, m, npc);
+
   m.section("more", "More", ICON("manage"));
   m.btn("Animator", ICON("record"), () => openAnimator(player, npc, self));
   m.btn(isMounted(npc) ? "§bRiding" : "Ride A Mob", ICON("ride"), () => openRideMenu(player, npc, self));
@@ -319,6 +326,35 @@ function displayTab(player, m, npc, self) {
     setLocked(npc, true);
     msg(player, "§aLocked.");
     self();
+  });
+}
+
+// Java's Duplicate section, right in the Display tab: shape, count, spacing, noise, ground rules, Make
+const crowdOpts = new Map(); // player.id -> settings
+const SHAPES = [["Line", 1], ["Square", 0], ["Circle", 2]];
+const POSE_MIX = ["Same pose", "Random Basic", "Random Action", "Random Emotes", "Random Bendy", "Random any"];
+function duplicateRows(player, m, npc) {
+  let o = crowdOpts.get(player.id);
+  if (!o) crowdOpts.set(player.id, (o = { ...CROWD_DEFAULTS }));
+  m.section("dup", "Duplicate", ICON("crowd"));
+  m.choices("Shape", SHAPES.map((x) => x[0]), Math.max(0, SHAPES.findIndex((x) => x[1] === (o.layout === 3 ? 2 : o.layout))), (i) => (o.layout = SHAPES[i][1]));
+  m.slider("Count", o.count, { min: 1, max: 100, step: 1 }, (v) => (o.count = v));
+  m.slider("Spacing", o.gap / 10, { min: 0.8, max: 6, step: 0.2 }, (v) => (o.gap = Math.round(v * 10)));
+  if (o.layout === 2) m.slider("Rings", o.rings, { min: 1, max: 5, step: 1 }, (v) => (o.rings = v));
+  m.slider("Noise: turn", o.turn, { min: 0, max: 180, step: 5, unit: "°" }, (v) => (o.turn = v));
+  m.slider("Noise: size", o.size, { min: 0, max: 30, step: 1, unit: "%" }, (v) => (o.size = v));
+  m.cycle("Poses", POSE_MIX[o.poses], (d) => (o.poses = (o.poses + d + POSE_MIX.length) % POSE_MIX.length));
+  const mob = mobOf(npc);
+  m.cycle("Looks", o.looks ? (mob?.variants ? "Random variants" : "Random skins") : "Same look", () => (o.looks = o.looks ? 0 : 1));
+  m.toggle("Ground Snap", o.ground, () => ((o.ground = !o.ground), openStudio(player, 0)));
+  m.toggle("No Inside Blocks", o.free, () => ((o.free = !o.free), openStudio(player, 0)));
+  m.toggle("Avoid Water & Lava", o.dry, () => ((o.dry = !o.dry), openStudio(player, 0)));
+  m.toggle("Clear Plants", o.plants, () => ((o.plants = !o.plants), openStudio(player, 0)));
+  m.btn(`Make ${o.count} NPC${o.count === 1 ? "" : "s"}`, ICON("crowd"), () => {
+    if (o.count > 40)
+      return confirm(player, "Lots of NPCs", `${o.count} NPCs can slow the game down on phones. Make them anyway?`, "Make them", () => (makeCrowd(player, npc, o), openStudio(player, 0)), () => openStudio(player, 0));
+    makeCrowd(player, npc, o);
+    openStudio(player, 0);
   });
 }
 
@@ -364,8 +400,17 @@ function openNameTag(player, npc, back) {
 function poseTab(player, m, npc, self) {
   if (!npc) return noNpc(m, player, self);
   const h = historySize(npc);
-  m.section("part", "Body part", ICON("sliders"));
-  poseRows(m, player, npc);
+  // Java's outliner: every part on its own row: edit it, show / hide it
+  m.section("outl", "Outliner", ICON("pose_manual"));
+  const editing = getPoseBone(player);
+  const shaped = isPlayerShaped(npc);
+  for (const b of BONES) {
+    const pi = PARTS.findIndex((p) => p.key === b.key);
+    const items = [{ text: editing === b.key ? "Editing" : "Edit", on: editing === b.key, fn: () => setPoseBone(player, b.key), stay: true }];
+    if (shaped && pi >= 0) items.push({ text: isPartHidden(npc, pi) ? "Hidden" : "Shown", on: !isPartHidden(npc, pi), fn: () => setPartHidden(npc, pi, !isPartHidden(npc, pi)), stay: true });
+    m.trio(partLabel(npc, b.key, b.label), items);
+  }
+  poseRows(m, player, npc, false); // same section: pick a part above, its sliders right below (like Java)
   m.btn("Reset This Part", ICON("clear_x"), () => (resetPart(player, npc), self()));
   m.section("tools", "Pose tools", ICON("gizmo"));
   m.toggle("Walk in Pose Mode", poseWalkOn(player), () => (setPoseWalk(player, !poseWalkOn(player)), self()));
@@ -490,6 +535,8 @@ function layersTab(player, m, npc, self) {
   const bd = getBackdrop(player);
   const cur = bd ? bd.getProperty("npcstudio:color") : -1;
   m.section("bd", "Backdrop", ICON("backdrop"));
+  // Java's green screen shows only the NPCs: the blocks around step aside and come back after
+  m.toggle("Only NPCs (blocks come back after)", cleanSetOn(player), () => (setCleanSet(player, !cleanSetOn(player)), self()));
   BACKDROP_COLORS.forEach((name, i) =>
     m.toggle(name, cur === i, () => {
       if (cur === i) removeBackdrop(player);

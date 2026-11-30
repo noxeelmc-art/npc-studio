@@ -254,7 +254,7 @@
           "type": "int",
           "range": [
             0,
-            31
+            65535
           ],
           "default": 0,
           "client_sync": true

@@ -9,8 +9,8 @@
  * See LICENSE.md in this pack for full terms.
  */
 import { ItemStack, EquipmentSlot, EntityComponentTypes, CommandPermissionLevel, CustomCommandStatus } from "@minecraft/server";
-import { world, system, safeOn, msg, sfx, actionbar, toggleDebug, editorHudReset, NPC_ID, CAMERA_ID, WAND_ID, CAMERA_TOOL_ID, MOB_TOOL_ID, HANDBOOK_ID, MONITOR_ID, STAMP_ID, ROTATOR_ID, TELEPORTER_ID, MOB_TAG, TOOL_IDS, isLocked } from "./core.js";
-import { peek, setDepth, depthOn } from "./studio.js";
+import { world, system, safeOn, msg, sfx, actionbar, toggleDebug, editorHudReset, NPC_ID, CAMERA_ID, WAND_ID, CAMERA_TOOL_ID, MOB_TOOL_ID, HANDBOOK_ID, MONITOR_ID, STAMP_ID, ROTATOR_ID, TELEPORTER_ID, MOB_TAG, TOOL_IDS, isLocked, inLookDrag, endLookDrag } from "./core.js";
+import { peek, setDepth, depthOn, restoreAfterQuit, dropBackdrop } from "./studio.js";
 import { stampCopy, stampPaste, rotateToMe, teleportLook } from "./props.js";
 import { openHandbook } from "./handbook.js";
 import { openMainMenu, openManageMenu, getLookedAtNPC, startLookLoop } from "./npc.js";
@@ -97,6 +97,7 @@ safeOn(() => world.afterEvents.playerSpawn, (ev) => {
   restoreAfterRejoin(player);
   restoreCinemaAfterRejoin(player);
   restoreFog(player);
+  system.runTimeout(() => player.isValid && restoreAfterQuit(player), 20); // a save-and-quit can't leave the world black
   system.runTimeout(reapplyMobPoses, 60);
   if (!ev.initialSpawn) return;
   system.runTimeout(() => {
@@ -125,11 +126,21 @@ safeOn(() => world.afterEvents.playerSpawn, (ev) => {
   }, 40);
 }, "playerSpawn");
 
-safeOn(() => world.afterEvents.playerLeave, (ev) => dropPlayer({ id: ev.playerId }), "playerLeave");
+safeOn(() => world.afterEvents.playerLeave, (ev) => {
+  dropPlayer({ id: ev.playerId });
+  dropBackdrop(ev.playerId); // their green screen goes and the blocks come back
+}, "playerLeave");
 
 // ---------- right-click with a tool ----------
 safeOn(() => world.beforeEvents.itemUse, (ev) => {
   const itemId = ev.itemStack?.typeId;
+  if (inLookDrag(ev.source)) {
+    // a tap while turning a look slider = done, back to the panel
+    ev.cancel = true;
+    const p = ev.source;
+    system.run(() => endLookDrag(p));
+    return;
+  }
   if (isStudioTempItem(itemId)) {
     // tap the screen while filming / posing
     ev.cancel = true;

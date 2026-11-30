@@ -8,11 +8,14 @@
  * Layer Shot: three photos from the same camera so the layers line up in an editor:
  *   ① full shot  ② NPCs on a green screen  ③ background without NPCs.
  * Green screen: a big flat-colour box around the scene (npcstudio:backdrop, drawn from inside).
+ *   Clean set (V4.32): the blocks inside the box are saved, swapped for air (invisible barrier under
+ *   the NPCs' feet) and put back exactly when the backdrop goes. The restore is saved in the world, so
+ *   a crash or save-and-quit puts the blocks back on the next load.
  * Add-ons can't take screenshots or save files, so the player presses their device's screenshot.
  * Copyright (c) 2026 NoxeelMC.
  */
-import { HudVisibility } from "@minecraft/server";
-import { world, system, msg, sfx, actionbar, NPC_FAMILY, MOB_TAG, CAMERA_ID, CAM_PRESET, getJson, setJson, forward, clamp } from "./core.js";
+import { HudVisibility, StructureSaveMode } from "@minecraft/server";
+import { world, system, msg, sfx, actionbar, safeOn, NPC_FAMILY, MOB_TAG, CAMERA_ID, CAM_PRESET, getJson, setJson, forward, clamp } from "./core.js";
 import { enterCinema, exitCinema, inCinema, hideHud, setCinemaTap } from "./cinema.js";
 import { allCameras, getSelectedCamera, lookThrough, camState, isCamLocked } from "./camera.js";
 import { getSelection, setOutlinesHidden, areOutlinesHidden } from "./selection.js";
@@ -215,6 +218,57 @@ function sceneCenter(player, from) {
   return c;
 }
 
+// ---------- clean set: the blocks around the scene step aside while the backdrop is up ----------
+const CLEAR_KEY = "npcstudio:gs_restore"; // world: [{ id, owner, dim, x, y, z }]
+const clears = new Map(); // player.id -> record
+const CLEAR_MAX = 30; // blocks from the scene centre (a structure is at most 64 wide)
+export const cleanSetOn = (player) => player.getDynamicProperty("npcstudio:clean_set") !== false;
+export function setCleanSet(player, on) {
+  player.setDynamicProperty("npcstudio:clean_set", on);
+}
+const pendingSets = () => getJson(world, CLEAR_KEY, []);
+const savePending = (list) => setJson(world, CLEAR_KEY, list.length ? list : undefined);
+
+function clearSet(player, c, R) {
+  const dim = player.dimension;
+  const fy = Math.floor(c.y);
+  const top = Math.min(fy + 24, (dim.heightRange?.max ?? 320) - 1);
+  const min = { x: Math.floor(c.x) - R, y: fy - 1, z: Math.floor(c.z) - R };
+  const max = { x: Math.floor(c.x) + R, y: top, z: Math.floor(c.z) + R };
+  const id = `npcstudio:gs_${String(player.id).replace(/[^a-z0-9]/gi, "").slice(-12)}`;
+  try {
+    world.structureManager.delete(id);
+  } catch {
+    /* none */
+  }
+  world.structureManager.createFromWorld(id, dim, min, max, { includeBlocks: true, includeEntities: false, saveMode: StructureSaveMode.World });
+  const rec = { id, owner: player.id, dim: dim.id, x: min.x, y: min.y, z: min.z };
+  savePending([...pendingSets().filter((r) => r.id !== id), rec]); // saved BEFORE anything changes
+  for (let y = min.y; y <= max.y; y++) dim.runCommand(`fill ${min.x} ${y} ${min.z} ${max.x} ${y} ${max.z} ${y === min.y ? "barrier" : "air"}`);
+  return rec;
+}
+/** Put the saved blocks back. False if that spot isn't loaded yet (tried again later). */
+function restoreSet(rec) {
+  try {
+    world.structureManager.place(rec.id, world.getDimension(rec.dim), { x: rec.x, y: rec.y, z: rec.z }, { includeEntities: false, includeBlocks: true });
+  } catch {
+    return false;
+  }
+  try {
+    world.structureManager.delete(rec.id);
+  } catch {
+    /* gone */
+  }
+  savePending(pendingSets().filter((r) => r.id !== rec.id));
+  return true;
+}
+/** Anything a crash, a leave or a save-and-quit left cleared: put it back. */
+function restoreLeftovers() {
+  for (const rec of pendingSets()) if (![...clears.values()].some((c) => c.id === rec.id)) restoreSet(rec);
+}
+system.runTimeout(restoreLeftovers, 30);
+system.runInterval(restoreLeftovers, 200);
+
 export function removeBackdrop(player) {
   const b = backdrops.get(player.id);
   backdrops.delete(player.id);
@@ -223,6 +277,22 @@ export function removeBackdrop(player) {
   } catch {
     /* ignore */
   }
+  const rec = clears.get(player.id);
+  clears.delete(player.id);
+  if (rec && !restoreSet(rec)) msg(player, "§eThe blocks around the green screen come back as soon as that spot is loaded again.");
+}
+/** A player left: their backdrop and cleared blocks go away too. */
+export function dropBackdrop(playerId) {
+  const b = backdrops.get(playerId);
+  backdrops.delete(playerId);
+  try {
+    if (b?.isValid) b.remove();
+  } catch {
+    /* ignore */
+  }
+  const rec = clears.get(playerId);
+  clears.delete(playerId);
+  if (rec) restoreSet(rec);
 }
 export function getBackdrop(player) {
   const b = backdrops.get(player.id);
@@ -235,9 +305,25 @@ export function placeBackdrop(player, color = 0) {
   const from = viewPoint(player);
   const c = sceneCenter(player, from);
   const dist = Math.hypot(from.x - c.x, from.z - c.z);
-  const size = clamp(Math.ceil(dist * 2 + 12), 16, 200);
+  const hasNpcs = player.dimension.getEntities({ families: [NPC_FAMILY], location: c, maxDistance: 24 }).length > 0;
+  if (!hasNpcs) msg(player, "§eNo NPCs near your view: the backdrop is up, but spawn or select an NPC for the shot.");
+  let size = clamp(Math.ceil(dist * 2 + 12), 16, 200);
+  let y = c.y + 0.02; // just above the ground (the ground would show through a floor at its height)
+  if (cleanSetOn(player)) {
+    // only the NPCs in front of the colour: the blocks around step aside for the shot
+    const R = clamp(Math.ceil(dist + 4), 8, CLEAR_MAX);
+    if (dist > CLEAR_MAX - 3)
+      msg(player, `§eYour camera is ${Math.round(dist)} blocks from the NPCs. Come within ${CLEAR_MAX - 3} for a clean green screen (blocks further out stay).`);
+    try {
+      clears.set(player.id, clearSet(player, c, R));
+      size = 2 * R + 1;
+      y = Math.floor(c.y) - 0.05; // the floor sits under the feet now (no more cut feet)
+    } catch (e) {
+      msg(player, `§eCouldn't clear the blocks there (${e}). The backdrop is up without it.`);
+    }
+  }
   try {
-    const b = player.dimension.spawnEntity(BACKDROP_ID, { x: c.x, y: c.y + 0.02, z: c.z });
+    const b = player.dimension.spawnEntity(BACKDROP_ID, { x: c.x, y, z: c.z });
     b.setProperty("npcstudio:size", size);
     b.setProperty("npcstudio:color", color);
     b.setDynamicProperty("npcstudio:owner", player.id);
@@ -247,6 +333,17 @@ export function placeBackdrop(player, color = 0) {
     msg(player, `§cCouldn't place the backdrop: ${e}`);
   }
 }
+
+safeOn(() => world.afterEvents.entityLoad, (e) => {
+  const t = e.entity?.typeId;
+  if ((t === BACKDROP_ID || t === DEPTH_SKY_ID) && ![...backdrops.values(), ...[...depthState.values()].map((d) => d.sky)].some((x) => x?.id === e.entity.id)) {
+    try {
+      e.entity.remove();
+    } catch {
+      /* ignore */
+    }
+  }
+}, "entityLoad (backdrops)");
 
 // =====================================================================================
 // Hide / show
@@ -368,6 +465,9 @@ export { areOutlinesHidden, setOutlinesHidden };
 // Layer Shot
 // =====================================================================================
 export function layerShot(player, color = 0) {
+  if (!player.dimension.getEntities({ families: [NPC_FAMILY], location: player.location, maxDistance: 64 }).length)
+    return msg(player, "§cLayer Shot needs NPCs in the scene. Spawn one first (Display > Get started).");
+  if (inCinema(player)) return msg(player, "§cLeave the camera view first (tap the screen or /exitcam), then start the Layer Shot.");
   const cam = getSelectedCamera(player);
   const steps = [
     { name: "① Full shot", run: () => {} },
@@ -431,6 +531,37 @@ system.runTimeout(() => {
 // /npcstudio:depth toggles it.
 // =====================================================================================
 const DEPTH_SKY_ID = "npcstudio:depth_sky";
+const DEPTH_RESTORE = "npcstudio:depth_restore";
+/** On (re)join: anything a save-and-quit left on (black depth fog, frozen noon, hidden tags / cameras,
+ *  a backdrop) goes back to normal. */
+export function restoreAfterQuit(player) {
+  if (depthOn(player)) return;
+  try {
+    player.runCommand("fog @s remove npcstudio_depthmap");
+  } catch {
+    /* none */
+  }
+  const s = getJson(player, DEPTH_RESTORE, undefined);
+  if (s) {
+    player.setDynamicProperty(DEPTH_RESTORE, undefined);
+    try {
+      player.dimension.runCommand(`time set ${s.time}`);
+      if (s.cycle) player.dimension.runCommand("gamerule dodaylightcycle true");
+    } catch {
+      /* ignore */
+    }
+    if (!s.names) setNameTagsHidden(player, false);
+    if (!s.cams) setCamerasHidden(player, false);
+    msg(player, "§7NPC Studio: the depth map was still on when you left, so the world is back to normal.");
+  }
+  if (!backdrops.has(player.id)) {
+    try {
+      for (const b of player.dimension.getEntities({ type: BACKDROP_ID })) if (b.getDynamicProperty("npcstudio:owner") === player.id) b.remove();
+    } catch {
+      /* ignore */
+    }
+  }
+}
 const depthState = new Map(); // player.id -> { restore, sky, loop }
 export const DEPTH_STARTS = [0, 8, 16, 32, 48, 64, 96, 128]; // blocks (DMS "Gradient Start")
 export const DEPTH_LENGTHS = [16, 32, 48, 64, 96, 128, 192, 256]; // blocks (DMS "Max. Distance")
@@ -544,6 +675,7 @@ export function setDepth(player, on) {
     }
     const st = { restore: { time, cycle, names: nameTagsHidden(player), cams: camerasHidden(player), outlines: areOutlinesHidden() } };
     depthState.set(player.id, st);
+    setJson(player, DEPTH_RESTORE, st.restore); // survives a save-and-quit (see restoreAfterQuit)
     run("gamerule dodaylightcycle false");
     run("time set 6000");
     run("weather clear 999999");
@@ -590,6 +722,7 @@ export function setDepth(player, on) {
       }
     }
     const s = st.restore;
+    player.setDynamicProperty(DEPTH_RESTORE, undefined);
     run(`time set ${s.time}`);
     if (s.cycle) run("gamerule dodaylightcycle true");
     if (!s.names) setNameTagsHidden(player, false);

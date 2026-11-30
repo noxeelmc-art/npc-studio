@@ -37,18 +37,19 @@ function poseOf(player) {
   if (!s) poseState.set(player.id, (s = { bone: 0, step: 1 }));
   return s;
 }
+export const getPoseBone = (player) => BONES[poseOf(player).bone].key;
 export function setPoseBone(player, key) {
   const i = BONES.findIndex((b) => b.key === key);
   if (i >= 0) poseOf(player).bone = i;
 }
 
-export function poseRows(m, player, npc) {
+export function poseRows(m, player, npc, partRow = true) {
   const s = poseOf(player);
   const bone = BONES[s.bone];
   const step = STEPS[s.step];
   const rot = getRot(npc, bone.key);
   const pos = getPos(npc, bone.key);
-  m.cycle("Part", partLabel(npc, bone.key, bone.label), (d) => (s.bone = wrap(s.bone + d, BONES.length)));
+  if (partRow) m.cycle("Part", partLabel(npc, bone.key, bone.label), (d) => (s.bone = wrap(s.bone + d, BONES.length)));
   m.choices("Step", STEPS.map((x) => x.name), s.step, (i) => (s.step = i));
   ["Tilt", "Turn", "Roll"].forEach((name, i) =>
     m.slider(name, Math.round(rot[i] * 10) / 10, { min: -180, max: 180, step: bone.key === "root" ? Math.max(1.5, step.rot) : step.rot, unit: "°" }, (v) => {

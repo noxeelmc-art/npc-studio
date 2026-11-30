@@ -8,7 +8,8 @@
  * Copyright (c) 2026 NoxeelMC.
  */
 import { world, menu, modal, msg, ICON } from "./core.js";
-import { MOB_FIRST, MOBS } from "./mobdata.js";
+import { MOB_FIRST, MOBS, MOB_ANIM_FIRST } from "./mobdata.js";
+import { LOOP_ANIMS } from "./poses.js";
 import { setSlim } from "./selection.js";
 import { setVariant } from "./look.js";
 import { fixOldBends } from "./rig.js";
@@ -31,6 +32,16 @@ const skinOf = (npc) => Number(npc.getProperty("npcstudio:skin_index") ?? 0);
 export const mobOf = (npc) => (isMobIndex(skinOf(npc)) ? MOBS[skinOf(npc) - MOB_FIRST] : undefined);
 /** True for skins (player model with cape / slim arms / outline); false for 3D models and mobs. */
 export const isPlayerShaped = (npc) => skinOf(npc) < MODEL_FIRST;
+/** Every animation this NPC can play: [{ value, name, len? }] (the mob's own ones too). */
+export function animList(npc) {
+  const out = [{ value: 0, name: "None (hold pose)" }, ...LOOP_ANIMS.map((name, i) => ({ value: i + 1, name }))];
+  const mob = npc?.isValid ? mobOf(npc) : undefined;
+  (mob?.anims ?? []).forEach((a, n) => out.push({ value: MOB_ANIM_FIRST + n, name: `${mob.name}: ${a.name}`, len: a.len, own: true }));
+  return out;
+}
+export function animLabel(npc, a) {
+  return animList(npc).find((x) => x.value === a)?.name.replace("None (hold pose)", "Idle") ?? "Idle";
+}
 /** Name of a pose part on this NPC: "Front right leg" on a cow, "Right Arm" on a player. */
 export function partLabel(npc, key, fallback) {
   const mob = npc?.isValid ? mobOf(npc) : undefined;

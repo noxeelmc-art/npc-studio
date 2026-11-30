@@ -125,6 +125,97 @@ MOBS = [
      {"kind": "animal", "hide": ["tongue", "croaking_body"],
       "variants": [("Temperate", "textures/entity/frog/temperate_frog"), ("Warm", "textures/entity/frog/warm_frog"), ("Cold", "textures/entity/frog/cold_frog")]}),
 ]
+# ---------------------------------------------------------------------------------------------- mob animations
+# Each mob's own Minecraft animations (Java NPC Studio plays a mob's animations too). The keyframes are
+# Minecraft's; the bones are renamed like the model, and what the game normally drives from the mob's
+# AI (distance walked, attack swing) runs on the animation's own clock instead, so it plays in place.
+# npcstudio:anim = MOB_ANIM_FIRST + n picks one; anim / 64 > 0 freezes it at frame (anim / 64 - 1) x 0.05 s.
+MOB_ANIM_FIRST = 32
+A = lambda label, file, aid: (label, file, aid)
+HUMANOID_ATTACK = [A("Attack", "zombie", "animation.zombie.attack_bare_hand")]
+PIGLIN = [A("Admire Gold", "piglin", "animation.piglin.admire"), A("Celebrate", "piglin", "animation.piglin.celebrate_hunt_special"),
+          A("Sword Attack", "piglin", "animation.piglin.sword.attack"), A("Crossbow Hold", "piglin", "animation.piglin.crossbow.hold")]
+QUAD_WALK = [A("Walk", "quadruped", "animation.quadruped.walk")]
+MOB_ANIMS = {
+    "zombie": HUMANOID_ATTACK, "husk": HUMANOID_ATTACK, "drowned": HUMANOID_ATTACK,
+    "skeleton": [A("Attack", "skeleton", "animation.skeleton.attack")],
+    "wither_skeleton": [A("Attack", "skeleton", "animation.skeleton.attack")],
+    "enderman": [A("Scary Face", "enderman", "animation.enderman.scary_face"), A("Carry Block", "enderman", "animation.enderman.carrying")],
+    "creeper": [A("Swell (about to blow)", "creeper", "animation.creeper.swelling"), A("Walk", "creeper", "animation.creeper.legs")],
+    "pillager": [A("Crossbow Charge", "pillager", "animation.pillager.crossbow.charge"), A("Crossbow Hold", "pillager", "animation.pillager.crossbow.hold")],
+    "vindicator": [A("Attack", "vindicator", "animation.vindicator.attack")],
+    "evoker": [A("Cast Spell", "evoker", "animation.evoker.casting")],
+    "piglin": PIGLIN, "piglin_brute": PIGLIN, "zombified_piglin": PIGLIN,
+    "vex": [A("Charge", "vex", "animation.vex.charge"), A("Idle", "vex", "animation.vex.idle")],
+    "iron_golem": [A("Attack", "iron_golem", "animation.iron_golem.attack"), A("Hold Flower", "iron_golem", "animation.iron_golem.flower"),
+                   A("Walk", "iron_golem", "animation.iron_golem.walk")],
+    "warden": [A("Roar", "warden", "animation.warden.roar"), A("Sniff", "warden", "animation.warden.sniff"), A("Emerge", "warden", "animation.warden.emerge"),
+               A("Dig", "warden", "animation.warden.dig"), A("Sonic Boom", "warden", "animation.warden.sonic_boom"), A("Attack", "warden", "animation.warden.attack"),
+               A("Tendrils Shiver", "warden", "animation.warden.shiver")],
+    "allay": [A("Dance", "allay", "animation.allay.dance"), A("Fly", "allay", "animation.allay.fly"), A("Idle", "allay", "animation.allay.idle"),
+              A("Hold Item", "allay", "animation.allay.hold_item")],
+    "cow": QUAD_WALK, "mooshroom": QUAD_WALK, "pig": QUAD_WALK,
+    "wolf": [A("Sit", "wolf", "animation.wolf.sitting"), A("Shake Dry", "wolf", "animation.wolf.shaking")] + QUAD_WALK,
+    "fox": [A("Sit", "fox", "animation.fox.sit"), A("Sleep", "fox", "animation.fox.sleep"), A("Crouch", "fox", "animation.fox.crouch"),
+            A("Pounce", "fox", "animation.fox.pounce"), A("Wiggle", "fox", "animation.fox.wiggle")] + QUAD_WALK,
+    "horse": [A("Rear Up", "horse_v3", "animation.horse.v3.rear"), A("Eat Grass", "horse_v3", "animation.horse.v3.eat"), A("Walk", "horse_v3", "animation.horse.v3.walk")],
+    "camel": [A("Sit", "camel", "animation.camel.sit"), A("Sit Down", "camel", "animation.camel.sit_down"), A("Stand Up", "camel", "animation.camel.stand_up"),
+              A("Dash", "camel", "animation.camel.dash"), A("Idle", "camel", "animation.camel.idle"), A("Walk", "camel", "animation.camel.walk")],
+    "spider": [A("Walk", "spider", "animation.spider.walk")],
+    "axolotl": [A("Play Dead", "axolotl", "animation.axolotl.play_dead"), A("Idle", "axolotl", "animation.axolotl.idle_floor"),
+                A("Swim", "axolotl", "animation.axolotl.swim"), A("Walk", "axolotl", "animation.axolotl.walk_floor")],
+    "frog": [A("Jump", "frog", "animation.frog.jump"), A("Walk", "frog", "animation.frog.walk"), A("Swim", "frog", "animation.frog.swim"),
+             A("Idle (water)", "frog", "animation.frog.idle.water")],
+}
+# what the game feeds a mob's animations from its AI, replaced by the animation's own clock
+AI_DRIVEN = [
+    ("query.modified_distance_moved", "(query.anim_time * 6)"), ("query.modified_move_speed", "1"), ("query.walk_distance", "(query.anim_time * 6)"),
+    ("variable.attack_time", "math.mod(query.anim_time * 1.2, 1)"), ("variable.tcos0", "(math.cos(query.anim_time * 229) * 57.3)"),
+]
+FREEZE = ("math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : "
+          "query.anim_time + query.delta_time")
+_anim_cache = {}
+low_ = lambda s: (s or "").lower()
+
+
+def _swap(o):
+    if isinstance(o, str):
+        for a, b in AI_DRIVEN:
+            o = o.replace(a, b).replace(a.replace("query.", "q.").replace("variable.", "v."), b)
+        return o
+    if isinstance(o, list):
+        return [_swap(x) for x in o]
+    if isinstance(o, dict):
+        return {k: _swap(v) for k, v in o.items()}
+    return o
+
+
+def mob_anims(key, rename, hidden, bones):
+    out = []
+    for label, file, aid in MOB_ANIMS.get(key, []):
+        if file not in _anim_cache:
+            _anim_cache[file] = json.load(open(os.path.join(CACHE, "anims", f"{file}.json")))["animations"]
+        src = _anim_cache[file].get(aid)
+        if not src:
+            print(f"  ({key}: {aid} not found, skipped)")
+            continue
+        nb = {}
+        for bn, ch in src.get("bones", {}).items():
+            n = low_(bn)
+            if n in hidden:
+                continue
+            new = rename.get(n, bn)
+            if low_(new) not in bones:
+                continue
+            nb[new] = _swap(ch)
+        if not nb:
+            continue
+        length = float(src.get("animation_length", 2.0))
+        out.append({"name": label, "len": round(length, 2),
+                    "anim": {"loop": True, "animation_length": length, "anim_time_update": FREEZE, "bones": nb}})
+    return out
+
+
 VARIANT_STRIDE = 16  # texture slots per mob in the render controller (look bits 12-15)
 DEFAULT_LABELS = {"head": "Head", "body": "Body", "right_arm": "Right arm", "left_arm": "Left arm", "right_leg": "Right leg", "left_leg": "Left leg"}
 
@@ -295,7 +386,7 @@ def convert(key, vanilla, parts, opt):
     bones.insert(0, {"name": "root", "pivot": [0, 0, 0]})
     extra = {rename.get(low(k), k): v for k, v in opt.get("extra", {}).items()}
     return {"description": {"identifier": f"geometry.npcstudio.mob.{key}", "texture_width": vanilla["tw"], "texture_height": vanilla["th"], **BOUNDS},
-            "bones": bones}, extra
+            "bones": bones}, extra, rename, hide
 
 
 def face_icon(key, vanilla, parts, opt):
@@ -350,15 +441,22 @@ def main():
         read_vanilla(a.src)
 
     geos, js, extras = [], [], {}
+    mob_anim_defs, mob_anim_use = {}, []  # Minecraft's own mob animations, renamed onto our bones
     for i, (key, name, gid, tex, parts, opt) in enumerate(MOBS):
         vanilla = json.load(open(os.path.join(CACHE, f"{key}.json")))
-        geo, extra = convert(key, vanilla, parts, opt)
+        geo, extra, rename, hidden = convert(key, vanilla, parts, opt)
+        own = mob_anims(key, rename, hidden, {low_(b["name"]) for b in geo["bones"]})
         geos.append(geo)
         if extra:
             extras[key] = extra
         face_icon(key, vanilla, parts, opt).save(os.path.join(HEADS, f"skin{FIRST_MOB + i}.png"))
         labels = {p: opt.get("labels", {}).get(p, DEFAULT_LABELS[p]) for p in PARTS if p in parts}
         entry = {"key": key, "name": name, "parts": labels}
+        if own:
+            entry["anims"] = [{"name": a["name"], "len": a["len"]} for a in own]
+            for n, a in enumerate(own):
+                mob_anim_defs[f"animation.npcstudio.mobanim.{key}.{n}"] = a["anim"]
+                mob_anim_use.append((key, i, n))
         if opt.get("variants"):
             entry["variants"] = [v[0] for v in opt["variants"]]
         js.append(entry)
@@ -371,6 +469,8 @@ def main():
         anims[f"animation.npcstudio.mobx.{key}"] = {"loop": True, "bones": {b: {"rotation": pose_rot(p)} for b, p in extra.items()}}
     with open(os.path.join(RP, "animations", "npcstudio.mobs.json"), "w") as f:
         json.dump({"format_version": "1.10.0", "animations": anims}, f, indent=1)
+    with open(os.path.join(RP, "animations", "npcstudio.mobanims.json"), "w") as f:
+        json.dump({"format_version": "1.10.0", "animations": mob_anim_defs}, f, indent=1)
 
     # client entity: geometry + textures + render controllers + the extra animations
     skin = "query.property('npcstudio:skin_index')"
@@ -386,8 +486,12 @@ def main():
         d["textures"][f"mob_{key}"] = tex
         for n, (_, vt) in enumerate(opt.get("variants", [])[1:], 1):
             d["textures"][f"mob_{key}_v{n}"] = vt
-    d["animations"] = {k: v for k, v in d["animations"].items() if not k.startswith("mobx_")}
-    d["scripts"]["animate"] = [a for a in d["scripts"]["animate"] if not (isinstance(a, dict) and next(iter(a)).startswith("mobx_"))]
+    d["animations"] = {k: v for k, v in d["animations"].items() if not k.startswith(("mobx_", "mobanim_"))}
+    d["scripts"]["animate"] = [a for a in d["scripts"]["animate"] if not (isinstance(a, dict) and next(iter(a)).startswith(("mobx_", "mobanim_")))]
+    anim_idx = "math.mod(query.property('npcstudio:anim'), 64)"
+    for key, i, n in mob_anim_use:
+        d["animations"][f"mobanim_{key}_{n}"] = f"animation.npcstudio.mobanim.{key}.{n}"
+        d["scripts"]["animate"].append({f"mobanim_{key}_{n}": f"{skin} == {FIRST_MOB + i} && {anim_idx} == {MOB_ANIM_FIRST + n}"})
     for i, (key, *_) in enumerate(MOBS):
         if key in extras:
             d["animations"][f"mobx_{key}"] = f"animation.npcstudio.mobx.{key}"
@@ -431,6 +535,7 @@ def main():
         f.write("// Generated by tools/make_mobs.py — do not edit by hand.\n")
         f.write("// Posable mobs: skin_index MOB_FIRST + n. parts = the pose editor's names for this mob's parts.\n")
         f.write(f"export const MOB_FIRST = {FIRST_MOB};\n")
+        f.write(f"export const MOB_ANIM_FIRST = {MOB_ANIM_FIRST}; // npcstudio:anim value of a mob's first own animation\n")
         f.write("export const MOBS = " + json.dumps(js, indent=1) + ";\n")
     print(f"{len(MOBS)} posable mobs (skin_index {FIRST_MOB}-{FIRST_MOB + len(MOBS) - 1}), {len(extras)} with extra legs")
 

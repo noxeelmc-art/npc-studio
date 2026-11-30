@@ -175,6 +175,19 @@ function infoFromStack(stack, fromHand) {
   return info;
 }
 
+/** Only items with data a command can't give (a name, lore, dye, armor that may carry a trim) need the pick-up trick. */
+function needsExactCopy(stack) {
+  try {
+    if (stack.nameTag) return true;
+    if (typeof stack.getLore === "function" && stack.getLore().length) return true;
+    if (stack.getComponent("minecraft:dyeable")?.color) return true;
+  } catch {
+    /* older versions: be safe */
+    return true;
+  }
+  return isTrimmable(stack.typeId);
+}
+
 /** Where would the NPC put this item? */
 export function slotForItem(itemId) {
   const id = itemId.replace("minecraft:", "");
@@ -200,7 +213,10 @@ export function giveExact(player, npc, entries, onDone) {
   for (const e of entries) {
     const id = e.stack.typeId;
     // Heads/pumpkins and the offhand never get picked up into the right slot, so use commands.
-    const pickupOk = e.slotKey !== "Offhand" && !(e.slotKey === "Head" && !/_helmet$/.test(id));
+    // V4.32: plain items (no name, lore, dye or trim-able armor) also go by command: instant, and it
+    // can't go wrong when NPCs stand close together (the pick-up trick could hand the copy to the
+    // wrong NPC or wait for you to step back).
+    const pickupOk = e.slotKey !== "Offhand" && !(e.slotKey === "Head" && !/_helmet$/.test(id)) && needsExactCopy(e.stack);
     if (pickupOk) {
       viaPickup.push(e);
     } else {

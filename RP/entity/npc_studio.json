@@ -284,6 +284,77 @@
         "salute": "animation.npcstudio.anim.salute",
         "push_ups": "animation.npcstudio.anim.push_ups",
         "guard": "animation.npcstudio.anim.guard",
+        "mobanim_zombie_0": "animation.npcstudio.mobanim.zombie.0",
+        "mobanim_husk_0": "animation.npcstudio.mobanim.husk.0",
+        "mobanim_drowned_0": "animation.npcstudio.mobanim.drowned.0",
+        "mobanim_skeleton_0": "animation.npcstudio.mobanim.skeleton.0",
+        "mobanim_wither_skeleton_0": "animation.npcstudio.mobanim.wither_skeleton.0",
+        "mobanim_enderman_0": "animation.npcstudio.mobanim.enderman.0",
+        "mobanim_enderman_1": "animation.npcstudio.mobanim.enderman.1",
+        "mobanim_creeper_0": "animation.npcstudio.mobanim.creeper.0",
+        "mobanim_creeper_1": "animation.npcstudio.mobanim.creeper.1",
+        "mobanim_pillager_0": "animation.npcstudio.mobanim.pillager.0",
+        "mobanim_pillager_1": "animation.npcstudio.mobanim.pillager.1",
+        "mobanim_vindicator_0": "animation.npcstudio.mobanim.vindicator.0",
+        "mobanim_evoker_0": "animation.npcstudio.mobanim.evoker.0",
+        "mobanim_piglin_0": "animation.npcstudio.mobanim.piglin.0",
+        "mobanim_piglin_1": "animation.npcstudio.mobanim.piglin.1",
+        "mobanim_piglin_2": "animation.npcstudio.mobanim.piglin.2",
+        "mobanim_piglin_3": "animation.npcstudio.mobanim.piglin.3",
+        "mobanim_piglin_brute_0": "animation.npcstudio.mobanim.piglin_brute.0",
+        "mobanim_piglin_brute_1": "animation.npcstudio.mobanim.piglin_brute.1",
+        "mobanim_piglin_brute_2": "animation.npcstudio.mobanim.piglin_brute.2",
+        "mobanim_piglin_brute_3": "animation.npcstudio.mobanim.piglin_brute.3",
+        "mobanim_zombified_piglin_0": "animation.npcstudio.mobanim.zombified_piglin.0",
+        "mobanim_zombified_piglin_1": "animation.npcstudio.mobanim.zombified_piglin.1",
+        "mobanim_zombified_piglin_2": "animation.npcstudio.mobanim.zombified_piglin.2",
+        "mobanim_zombified_piglin_3": "animation.npcstudio.mobanim.zombified_piglin.3",
+        "mobanim_vex_0": "animation.npcstudio.mobanim.vex.0",
+        "mobanim_vex_1": "animation.npcstudio.mobanim.vex.1",
+        "mobanim_iron_golem_0": "animation.npcstudio.mobanim.iron_golem.0",
+        "mobanim_iron_golem_1": "animation.npcstudio.mobanim.iron_golem.1",
+        "mobanim_iron_golem_2": "animation.npcstudio.mobanim.iron_golem.2",
+        "mobanim_warden_0": "animation.npcstudio.mobanim.warden.0",
+        "mobanim_warden_1": "animation.npcstudio.mobanim.warden.1",
+        "mobanim_warden_2": "animation.npcstudio.mobanim.warden.2",
+        "mobanim_warden_3": "animation.npcstudio.mobanim.warden.3",
+        "mobanim_warden_4": "animation.npcstudio.mobanim.warden.4",
+        "mobanim_warden_5": "animation.npcstudio.mobanim.warden.5",
+        "mobanim_warden_6": "animation.npcstudio.mobanim.warden.6",
+        "mobanim_allay_0": "animation.npcstudio.mobanim.allay.0",
+        "mobanim_allay_1": "animation.npcstudio.mobanim.allay.1",
+        "mobanim_allay_2": "animation.npcstudio.mobanim.allay.2",
+        "mobanim_allay_3": "animation.npcstudio.mobanim.allay.3",
+        "mobanim_cow_0": "animation.npcstudio.mobanim.cow.0",
+        "mobanim_mooshroom_0": "animation.npcstudio.mobanim.mooshroom.0",
+        "mobanim_pig_0": "animation.npcstudio.mobanim.pig.0",
+        "mobanim_wolf_0": "animation.npcstudio.mobanim.wolf.0",
+        "mobanim_wolf_1": "animation.npcstudio.mobanim.wolf.1",
+        "mobanim_wolf_2": "animation.npcstudio.mobanim.wolf.2",
+        "mobanim_fox_0": "animation.npcstudio.mobanim.fox.0",
+        "mobanim_fox_1": "animation.npcstudio.mobanim.fox.1",
+        "mobanim_fox_2": "animation.npcstudio.mobanim.fox.2",
+        "mobanim_fox_3": "animation.npcstudio.mobanim.fox.3",
+        "mobanim_fox_4": "animation.npcstudio.mobanim.fox.4",
+        "mobanim_fox_5": "animation.npcstudio.mobanim.fox.5",
+        "mobanim_horse_0": "animation.npcstudio.mobanim.horse.0",
+        "mobanim_horse_1": "animation.npcstudio.mobanim.horse.1",
+        "mobanim_horse_2": "animation.npcstudio.mobanim.horse.2",
+        "mobanim_camel_0": "animation.npcstudio.mobanim.camel.0",
+        "mobanim_camel_1": "animation.npcstudio.mobanim.camel.1",
+        "mobanim_camel_2": "animation.npcstudio.mobanim.camel.2",
+        "mobanim_camel_3": "animation.npcstudio.mobanim.camel.3",
+        "mobanim_camel_4": "animation.npcstudio.mobanim.camel.4",
+        "mobanim_camel_5": "animation.npcstudio.mobanim.camel.5",
+        "mobanim_spider_0": "animation.npcstudio.mobanim.spider.0",
+        "mobanim_axolotl_0": "animation.npcstudio.mobanim.axolotl.0",
+        "mobanim_axolotl_1": "animation.npcstudio.mobanim.axolotl.1",
+        "mobanim_axolotl_2": "animation.npcstudio.mobanim.axolotl.2",
+        "mobanim_axolotl_3": "animation.npcstudio.mobanim.axolotl.3",
+        "mobanim_frog_0": "animation.npcstudio.mobanim.frog.0",
+        "mobanim_frog_1": "animation.npcstudio.mobanim.frog.1",
+        "mobanim_frog_2": "animation.npcstudio.mobanim.frog.2",
+        "mobanim_frog_3": "animation.npcstudio.mobanim.frog.3",
         "mobx_spider": "animation.npcstudio.mobx.spider"
       },
       "scripts": {
@@ -291,61 +362,274 @@
         "animate": [
           "freepose",
           {
-            "breathe": "query.property('npcstudio:anim') == 1"
+            "breathe": "math.mod(query.property('npcstudio:anim'), 64) == 1"
           },
           {
-            "walk": "query.property('npcstudio:anim') == 2"
+            "walk": "math.mod(query.property('npcstudio:anim'), 64) == 2"
           },
           {
-            "run": "query.property('npcstudio:anim') == 3"
+            "run": "math.mod(query.property('npcstudio:anim'), 64) == 3"
           },
           {
-            "jump": "query.property('npcstudio:anim') == 4"
+            "jump": "math.mod(query.property('npcstudio:anim'), 64) == 4"
           },
           {
-            "wave": "query.property('npcstudio:anim') == 5"
+            "wave": "math.mod(query.property('npcstudio:anim'), 64) == 5"
           },
           {
-            "talk": "query.property('npcstudio:anim') == 6"
+            "talk": "math.mod(query.property('npcstudio:anim'), 64) == 6"
           },
           {
-            "dance": "query.property('npcstudio:anim') == 7"
+            "dance": "math.mod(query.property('npcstudio:anim'), 64) == 7"
           },
           {
-            "look_around": "query.property('npcstudio:anim') == 8"
+            "look_around": "math.mod(query.property('npcstudio:anim'), 64) == 8"
           },
           {
-            "swing": "query.property('npcstudio:anim') == 9"
+            "swing": "math.mod(query.property('npcstudio:anim'), 64) == 9"
           },
           {
-            "clap": "query.property('npcstudio:anim') == 10"
+            "clap": "math.mod(query.property('npcstudio:anim'), 64) == 10"
           },
           {
-            "zombie": "query.property('npcstudio:anim') == 11"
+            "zombie": "math.mod(query.property('npcstudio:anim'), 64) == 11"
           },
           {
-            "sit_idle": "query.property('npcstudio:anim') == 12"
+            "sit_idle": "math.mod(query.property('npcstudio:anim'), 64) == 12"
           },
           {
-            "hover": "query.property('npcstudio:anim') == 13"
+            "hover": "math.mod(query.property('npcstudio:anim'), 64) == 13"
           },
           {
-            "cheer": "query.property('npcstudio:anim') == 14"
+            "cheer": "math.mod(query.property('npcstudio:anim'), 64) == 14"
           },
           {
-            "nod": "query.property('npcstudio:anim') == 15"
+            "nod": "math.mod(query.property('npcstudio:anim'), 64) == 15"
           },
           {
-            "shake_head": "query.property('npcstudio:anim') == 16"
+            "shake_head": "math.mod(query.property('npcstudio:anim'), 64) == 16"
           },
           {
-            "salute": "query.property('npcstudio:anim') == 17"
+            "salute": "math.mod(query.property('npcstudio:anim'), 64) == 17"
           },
           {
-            "push_ups": "query.property('npcstudio:anim') == 18"
+            "push_ups": "math.mod(query.property('npcstudio:anim'), 64) == 18"
           },
           {
-            "guard": "query.property('npcstudio:anim') == 19"
+            "guard": "math.mod(query.property('npcstudio:anim'), 64) == 19"
+          },
+          {
+            "mobanim_zombie_0": "query.property('npcstudio:skin_index') == 42 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_husk_0": "query.property('npcstudio:skin_index') == 43 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_drowned_0": "query.property('npcstudio:skin_index') == 44 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_skeleton_0": "query.property('npcstudio:skin_index') == 45 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_wither_skeleton_0": "query.property('npcstudio:skin_index') == 46 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_enderman_0": "query.property('npcstudio:skin_index') == 47 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_enderman_1": "query.property('npcstudio:skin_index') == 47 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_creeper_0": "query.property('npcstudio:skin_index') == 48 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_creeper_1": "query.property('npcstudio:skin_index') == 48 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_pillager_0": "query.property('npcstudio:skin_index') == 51 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_pillager_1": "query.property('npcstudio:skin_index') == 51 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_vindicator_0": "query.property('npcstudio:skin_index') == 52 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_evoker_0": "query.property('npcstudio:skin_index') == 53 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_piglin_0": "query.property('npcstudio:skin_index') == 54 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_piglin_1": "query.property('npcstudio:skin_index') == 54 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_piglin_2": "query.property('npcstudio:skin_index') == 54 && math.mod(query.property('npcstudio:anim'), 64) == 34"
+          },
+          {
+            "mobanim_piglin_3": "query.property('npcstudio:skin_index') == 54 && math.mod(query.property('npcstudio:anim'), 64) == 35"
+          },
+          {
+            "mobanim_piglin_brute_0": "query.property('npcstudio:skin_index') == 55 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_piglin_brute_1": "query.property('npcstudio:skin_index') == 55 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_piglin_brute_2": "query.property('npcstudio:skin_index') == 55 && math.mod(query.property('npcstudio:anim'), 64) == 34"
+          },
+          {
+            "mobanim_piglin_brute_3": "query.property('npcstudio:skin_index') == 55 && math.mod(query.property('npcstudio:anim'), 64) == 35"
+          },
+          {
+            "mobanim_zombified_piglin_0": "query.property('npcstudio:skin_index') == 56 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_zombified_piglin_1": "query.property('npcstudio:skin_index') == 56 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_zombified_piglin_2": "query.property('npcstudio:skin_index') == 56 && math.mod(query.property('npcstudio:anim'), 64) == 34"
+          },
+          {
+            "mobanim_zombified_piglin_3": "query.property('npcstudio:skin_index') == 56 && math.mod(query.property('npcstudio:anim'), 64) == 35"
+          },
+          {
+            "mobanim_vex_0": "query.property('npcstudio:skin_index') == 57 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_vex_1": "query.property('npcstudio:skin_index') == 57 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_iron_golem_0": "query.property('npcstudio:skin_index') == 58 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_iron_golem_1": "query.property('npcstudio:skin_index') == 58 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_iron_golem_2": "query.property('npcstudio:skin_index') == 58 && math.mod(query.property('npcstudio:anim'), 64) == 34"
+          },
+          {
+            "mobanim_warden_0": "query.property('npcstudio:skin_index') == 59 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_warden_1": "query.property('npcstudio:skin_index') == 59 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_warden_2": "query.property('npcstudio:skin_index') == 59 && math.mod(query.property('npcstudio:anim'), 64) == 34"
+          },
+          {
+            "mobanim_warden_3": "query.property('npcstudio:skin_index') == 59 && math.mod(query.property('npcstudio:anim'), 64) == 35"
+          },
+          {
+            "mobanim_warden_4": "query.property('npcstudio:skin_index') == 59 && math.mod(query.property('npcstudio:anim'), 64) == 36"
+          },
+          {
+            "mobanim_warden_5": "query.property('npcstudio:skin_index') == 59 && math.mod(query.property('npcstudio:anim'), 64) == 37"
+          },
+          {
+            "mobanim_warden_6": "query.property('npcstudio:skin_index') == 59 && math.mod(query.property('npcstudio:anim'), 64) == 38"
+          },
+          {
+            "mobanim_allay_0": "query.property('npcstudio:skin_index') == 60 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_allay_1": "query.property('npcstudio:skin_index') == 60 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_allay_2": "query.property('npcstudio:skin_index') == 60 && math.mod(query.property('npcstudio:anim'), 64) == 34"
+          },
+          {
+            "mobanim_allay_3": "query.property('npcstudio:skin_index') == 60 && math.mod(query.property('npcstudio:anim'), 64) == 35"
+          },
+          {
+            "mobanim_cow_0": "query.property('npcstudio:skin_index') == 61 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_mooshroom_0": "query.property('npcstudio:skin_index') == 62 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_pig_0": "query.property('npcstudio:skin_index') == 63 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_wolf_0": "query.property('npcstudio:skin_index') == 64 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_wolf_1": "query.property('npcstudio:skin_index') == 64 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_wolf_2": "query.property('npcstudio:skin_index') == 64 && math.mod(query.property('npcstudio:anim'), 64) == 34"
+          },
+          {
+            "mobanim_fox_0": "query.property('npcstudio:skin_index') == 65 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_fox_1": "query.property('npcstudio:skin_index') == 65 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_fox_2": "query.property('npcstudio:skin_index') == 65 && math.mod(query.property('npcstudio:anim'), 64) == 34"
+          },
+          {
+            "mobanim_fox_3": "query.property('npcstudio:skin_index') == 65 && math.mod(query.property('npcstudio:anim'), 64) == 35"
+          },
+          {
+            "mobanim_fox_4": "query.property('npcstudio:skin_index') == 65 && math.mod(query.property('npcstudio:anim'), 64) == 36"
+          },
+          {
+            "mobanim_fox_5": "query.property('npcstudio:skin_index') == 65 && math.mod(query.property('npcstudio:anim'), 64) == 37"
+          },
+          {
+            "mobanim_horse_0": "query.property('npcstudio:skin_index') == 66 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_horse_1": "query.property('npcstudio:skin_index') == 66 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_horse_2": "query.property('npcstudio:skin_index') == 66 && math.mod(query.property('npcstudio:anim'), 64) == 34"
+          },
+          {
+            "mobanim_camel_0": "query.property('npcstudio:skin_index') == 67 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_camel_1": "query.property('npcstudio:skin_index') == 67 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_camel_2": "query.property('npcstudio:skin_index') == 67 && math.mod(query.property('npcstudio:anim'), 64) == 34"
+          },
+          {
+            "mobanim_camel_3": "query.property('npcstudio:skin_index') == 67 && math.mod(query.property('npcstudio:anim'), 64) == 35"
+          },
+          {
+            "mobanim_camel_4": "query.property('npcstudio:skin_index') == 67 && math.mod(query.property('npcstudio:anim'), 64) == 36"
+          },
+          {
+            "mobanim_camel_5": "query.property('npcstudio:skin_index') == 67 && math.mod(query.property('npcstudio:anim'), 64) == 37"
+          },
+          {
+            "mobanim_spider_0": "query.property('npcstudio:skin_index') == 68 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_axolotl_0": "query.property('npcstudio:skin_index') == 69 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_axolotl_1": "query.property('npcstudio:skin_index') == 69 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_axolotl_2": "query.property('npcstudio:skin_index') == 69 && math.mod(query.property('npcstudio:anim'), 64) == 34"
+          },
+          {
+            "mobanim_axolotl_3": "query.property('npcstudio:skin_index') == 69 && math.mod(query.property('npcstudio:anim'), 64) == 35"
+          },
+          {
+            "mobanim_frog_0": "query.property('npcstudio:skin_index') == 70 && math.mod(query.property('npcstudio:anim'), 64) == 32"
+          },
+          {
+            "mobanim_frog_1": "query.property('npcstudio:skin_index') == 70 && math.mod(query.property('npcstudio:anim'), 64) == 33"
+          },
+          {
+            "mobanim_frog_2": "query.property('npcstudio:skin_index') == 70 && math.mod(query.property('npcstudio:anim'), 64) == 34"
+          },
+          {
+            "mobanim_frog_3": "query.property('npcstudio:skin_index') == 70 && math.mod(query.property('npcstudio:anim'), 64) == 35"
           },
           {
             "mobx_spider": "query.property('npcstudio:skin_index') == 68"
