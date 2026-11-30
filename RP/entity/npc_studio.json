@@ -7,7 +7,8 @@
         "default": "entity_alphatest",
         "outline": "entity_alphatest",
         "outline_sil": "npcstudio_outline",
-        "mob_glow": "entity_emissive_alpha"
+        "mob_glow": "entity_emissive_alpha",
+        "ghost": "entity_alphablend"
       },
       "textures": {
         "skin0": "textures/entity/npcstudio/steve",

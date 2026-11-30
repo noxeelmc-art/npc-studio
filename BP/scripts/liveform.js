@@ -12,7 +12,7 @@
 import * as ui from "@minecraft/server-ui";
 import { world, system, msg } from "./core.js";
 import { BONES, getRot, setRot, getPos, setPos, getScale, setScale, getAnim, setAnim, readPose, applyPose, mirrorPose, undo, redo, POS_LIMIT, JOINTS, getBends, setBend, BEND_MIN, BEND_MAX } from "./rig.js";
-import { GLOW_COLORS, HURT_LEVELS, isGlowing, setGlowing, getGlowColor, setGlowColor, isBodyInvisible, setBodyInvisible, getHurtLevel, setHurtLevel } from "./look.js";
+import { GLOW_COLORS, HURT_LEVELS, isGlowing, setGlowing, getGlowColor, setGlowColor, isBodyInvisible, setBodyInvisible, getHurtLevel, setHurtLevel, getOpacity, setOpacity, OPACITY } from "./look.js";
 import { undoOnce } from "./live.js";
 import { bringToMe, lookAtMyView } from "./npc.js";
 import { SKIN_COUNT, MODEL_FIRST, MODEL_COUNT, MOB_FIRST, MOBS, skinPlainName, setSkin, setModel, setMob, partLabel, animList } from "./skins.js";
@@ -98,6 +98,9 @@ export function openLiveEditor(player, npc, onClose, startTab = 0, tries = 0) {
   const glowColor = N(getGlowColor(npc));
   form.dropdown("Glow colour", glowColor, items(GLOW_COLORS.map((c) => c[0])), D);
   watch(glowColor, (v) => setGlowColor(npc, v));
+  const opacity = N(getOpacity(npc));
+  form.dropdown("Opacity", opacity, items(OPACITY.map((o) => `${o}%`)), D);
+  watch(opacity, (v) => setOpacity(npc, v));
   const invis = B(isBodyInvisible(npc));
   form.toggle("Invisible (keep gear)", invis, D);
   watch(invis, (v) => setBodyInvisible(npc, v));

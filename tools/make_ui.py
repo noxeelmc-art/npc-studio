@@ -114,7 +114,11 @@ A_SMALL, B_WIDE, C_SMALL, THIRD = "§k§r", "§y§r", "§m§r", "§a§r"
 DUO, HALF = "§d§r", "§v§r"   # 2 columns: main entry = empty spacer, a = left half, c = right half
 # backup build (NPCS_NO_HALF=1): the 4.22 layout, no 2-column buttons, no new screen options
 NO_HALF = bool(os.environ.get("NPCS_NO_HALF"))
-PANEL_W = "34%"
+PANEL_W = "36%"
+# V4.33 spacing (Java NPC Studio look): taller rows with a gap between them, bigger tabs and section headers
+ROW_H = 24      # one row of the panel
+TAB_H = 22      # the tab strip
+TOP_H = TAB_H + 4  # where the rows start
 BAR_H = 24
 RAIL_W = 32
 LABEL_COL = "38%"          # caption column (Java NPC Studio: label column, then the control)
@@ -203,10 +207,10 @@ ROW_PANEL = bool(os.environ.get("NPCS_ROW_PANEL"))
 
 def aux(controls):
     if ROW_PANEL:  # full row size, lying on top of the main entry inside the row's collection panel
-        return {"type": "panel", "size": ["100%", 20], "layer": 8, "anchor_from": "top_left", "anchor_to": "top_left",
+        return {"type": "panel", "size": ["100%", ROW_H], "layer": 8, "anchor_from": "top_left", "anchor_to": "top_left",
                 "bindings": [coll(BTN), view(shown())], "controls": controls}
     return {"type": "panel", "size": ["100%", 0], "bindings": [coll(BTN), view(shown())], "controls": [
-        {"over": {"type": "panel", "size": ["100%", 20], "offset": [0, -20], "anchor_from": "top_left", "anchor_to": "top_left",
+        {"over": {"type": "panel", "size": ["100%", ROW_H], "offset": [0, -ROW_H], "anchor_from": "top_left", "anchor_to": "top_left",
                   "layer": 8, "controls": controls}}]}
 
 
@@ -223,7 +227,7 @@ def variant(mark, controls):
 def small_slot(mark, anchor, offset):
     """- / + / < / > : one small button with its icon."""
     dx = -2 if anchor.startswith("right") else 2
-    parts = [one_button("small", (12, 14), anchor=anchor, offset=offset)]
+    parts = [one_button("small", (14, ROW_H - 6), anchor=anchor, offset=offset)]
     if not AUX_BARE:
         parts.append({"icon": dict(icon([8, 8], [offset[0] + dx, 0], anchor), layer=7)})
     return {f"v_{mark[1]}": variant(mark, parts)}
@@ -237,7 +241,7 @@ def control_col(controls):
 
 def third_slot(anchor):
     """One of three equal buttons across the control column (choices, slot tiles, X / Y / Z)."""
-    cell = {"cell": {"type": "panel", "size": ["32%", 16], "anchor_from": anchor, "anchor_to": anchor,
+    cell = {"cell": {"type": "panel", "size": ["32%", ROW_H - 6], "anchor_from": anchor, "anchor_to": anchor,
                      "controls": [one_button("row", ("100%", "100%")),
                                   {"icon": dict(icon([12, 12], [0, 0], "center"), layer=7)},
                                   {"text": dict(text_label(["100%", 10], [0, 0], "center", "center", [THIRD], shown(),
@@ -247,7 +251,7 @@ def third_slot(anchor):
 
 def half_slot(anchor):
     """Left or right half of a 2-column row: one button with its icon and name (same build as third_slot)."""
-    cell = {"cell": {"type": "panel", "size": ["49%", 18], "anchor_from": anchor, "anchor_to": anchor,
+    cell = {"cell": {"type": "panel", "size": ["49%", ROW_H - 4], "anchor_from": anchor, "anchor_to": anchor,
                      "controls": [one_button("row", ("100%", "100%")),
                                   {"icon": dict(icon([12, 12], [4, 0], "left_middle"), layer=7)},
                                   {"text": dict(text_label(["79%", 10], [-1, 0], "right_middle", "left", [HALF], shown(),
@@ -258,38 +262,40 @@ def half_slot(anchor):
 def row_templates():
     t = {}
     hdr_marks = [HDR, HDR_OPEN, HDR_SHUT]
-    t["npcs_main"] = {"type": "panel", "size": ["100%", 20], "bindings": [coll(BTN), view(shown())], "controls": [
+    t["npcs_main"] = {"type": "panel", "size": ["100%", ROW_H], "bindings": [coll(BTN), view(shown())], "controls": [
         # looks: plain pictures; the one button on top is see-through and only lights up on hover / press
-        image("bg_row", "row", ("100% - 6px", 18), has(PLAIN)),
-        image("bg_hdr", "hdr", ("100% - 6px", 18), has(HDR)),
+        image("bg_row", "row", ("100% - 6px", ROW_H - 4), has(PLAIN)),
+        image("bg_hdr", "hdr", ("100% - 6px", ROW_H - 2), has(HDR)),
+        # Java's guide line down the left of a section's rows
+        image("guide", "guide", (1, ROW_H), lacks(HDR), anchor="left_middle", offset=(6, 0)),
         # two buttons that are never visible together, and never under the controls:
         #   full width on button / header / checkbox rows, only the label column on control rows
         {"full": {"type": "panel", "size": ["100%", "100%"], "bindings": [coll(BTN), view(lacks(CAP) if NO_HALF else f"({lacks(CAP)} and {lacks(DUO)})")],
-                  "controls": [one_button("hit", ("100% - 6px", 18))]}},
-        {"cap": {"type": "panel", "size": [f"{LABEL_COL} - 3px", 18], "offset": [3, 0], "anchor_from": "left_middle",
+                  "controls": [one_button("hit", ("100% - 6px", ROW_H - 4))]}},
+        {"cap": {"type": "panel", "size": [f"{LABEL_COL} - 3px", ROW_H - 4], "offset": [3, 0], "anchor_from": "left_middle",
                  "anchor_to": "left_middle", "bindings": [coll(BTN), view(has(CAP))],
                  "controls": [one_button("hit", ("100%", "100%"))]}},
-        {"icon_row": dict(icon([14, 14], [8, 0], "left_middle"), bindings=tex_bindings(has(PLAIN)))},
-        {"icon_hdr": dict(icon([12, 12], [8, 0], "left_middle"), bindings=tex_bindings(has(HDR)))},
-        {"check": dict(icon([12, 12], [-5, 0], "right_middle"), bindings=tex_bindings(has(CHECK)))},
-        {"chev_open": {"type": "image", "texture": "textures/ui/npcstudio/panel/chev_open", "size": [8, 8], "layer": 6,
+        {"icon_row": dict(icon([14, 14], [12, 0], "left_middle"), bindings=tex_bindings(has(PLAIN)))},
+        {"icon_hdr": dict(icon([16, 16], [6, 0], "left_middle"), bindings=tex_bindings(has(HDR)))},
+        {"check": dict(icon([14, 14], [-6, 0], "right_middle"), bindings=tex_bindings(has(CHECK)))},
+        {"chev_open": {"type": "image", "texture": "textures/ui/npcstudio/panel/chev_open", "size": [10, 10], "layer": 6,
                        "offset": [-8, 0], "anchor_from": "right_middle", "anchor_to": "right_middle",
                        "bindings": [coll(BTN), view(has(HDR_OPEN))]}},
-        {"chev_shut": {"type": "image", "texture": "textures/ui/npcstudio/panel/chev_shut", "size": [8, 8], "layer": 6,
+        {"chev_shut": {"type": "image", "texture": "textures/ui/npcstudio/panel/chev_shut", "size": [10, 10], "layer": 6,
                        "offset": [-8, 0], "anchor_from": "right_middle", "anchor_to": "right_middle",
                        "bindings": [coll(BTN), view(has(HDR_SHUT))]}},
-        {"label_row": text_label(["100% - 56px", 10], [28, 0], "left_middle", "left", [PLAIN], has(PLAIN))},
-        {"label_hdr": text_label(["100% - 56px", 10], [26, 0], "left_middle", "left", hdr_marks, has(HDR), color=CYAN)},
-        {"label_cap": text_label([f"{LABEL_COL} - 10px", 10], [10, 0], "left_middle", "left", [CAP, FIELD, SLIDE, STEP],
+        {"label_row": text_label(["100% - 60px", 10], [32, 0], "left_middle", "left", [PLAIN], has(PLAIN))},
+        {"label_hdr": text_label(["100% - 56px", 12], [28, 0], "left_middle", "left", hdr_marks, has(HDR), color=CYAN, scale=1.1)},
+        {"label_cap": text_label([f"{LABEL_COL} - 14px", 10], [14, 0], "left_middle", "left", [CAP, FIELD, SLIDE, STEP],
                                  has(CAP), color=CAP_COLOR)},
-        {"label_chk": text_label(["100% - 36px", 10], [10, 0], "left_middle", "left", [CHECK], has(CHECK), color=CAP_COLOR)}
+        {"label_chk": text_label(["100% - 40px", 10], [14, 0], "left_middle", "left", [CHECK], has(CHECK), color=CAP_COLOR)}
     ]}
     # a: small button at the start of the control column, or the left third
     t["npcs_aux_a"] = aux([{"v_small": variant(A_SMALL, [control_col(list(small_slot(A_SMALL, "left_middle", [2, 0]).values())[0]["controls"])])},
                            third_slot("left_middle")] + ([] if NO_HALF else [half_slot("left_middle")]))
     # b: the value box between a and c (a slider's track is its picture, the number on the right), or the middle third
-    box = {"box": {"type": "panel", "size": ["48%", 14], "anchor_from": "right_middle", "anchor_to": "right_middle",
-                   "offset": [-18, 0], "controls": [one_button("row", ("100%", "100%"))] + ([] if AUX_BARE else [
+    box = {"box": {"type": "panel", "size": ["48%", ROW_H - 6], "anchor_from": "right_middle", "anchor_to": "right_middle",
+                   "offset": [-20, 0], "controls": [one_button("row", ("100%", "100%"))] + ([] if AUX_BARE else [
         {"track": dict(icon(["58%", 8], [3, 0], "left_middle"), layer=7, bindings=[
             coll("#form_button_texture", "#texture"), coll("#form_button_texture_file_system", "#texture_file_system"),
             view(HAS_TEX)])},
@@ -464,10 +470,10 @@ def build():
         "controls": [
             {"tabs@server_form.npcs_tabs": {}},
 
-            {"close@common.button": dict(btn("close", size=(14, 14), mapping="button.menu_exit", collection=False),
-                                         anchor_from="top_right", anchor_to="top_right", offset=[-3, 3])},
+            {"close@common.button": dict(btn("close", size=(16, 16), mapping="button.menu_exit", collection=False),
+                                         anchor_from="top_right", anchor_to="top_right", offset=[-3, 4])},
             {"rule": {"type": "image", "texture": "textures/ui/npcstudio/panel/rule", "size": ["100%", 1],
-                      "offset": [0, 20], "anchor_from": "top_left", "anchor_to": "top_left", "layer": 3}},
+                      "offset": [0, TOP_H - 2], "anchor_from": "top_left", "anchor_to": "top_left", "layer": 3}},
             {"scroll@server_form.npcs_scroll": {}}
         ]
     }
@@ -481,7 +487,7 @@ def build():
             {"icon": icon([10, 10], [0, 0], "center")}
         ]
     }
-    d["npcs_tabs"] = {"type": "stack_panel", "orientation": "horizontal", "size": ["100% - 22px", 18],
+    d["npcs_tabs"] = {"type": "stack_panel", "orientation": "horizontal", "size": ["100% - 22px", TAB_H],
                       "offset": [3, 2], "anchor_from": "top_left", "anchor_to": "top_left",
                       "collection_name": "form_buttons", "controls": tabs}
     d["npcs_tab"] = {
@@ -489,15 +495,15 @@ def build():
         "bindings": [coll(BTN), view(shown())],
         "controls": [
             {"button@common.button": btn("tab")},
-            {"label": label_from_button(["100% - 2px", 10], [0, 0], "center", "center", 0.7, strip_tab=True)},
+            {"label": label_from_button(["100% - 2px", 10], [0, -1], "center", "center", 0.82, strip_tab=True)},
             {"bar": {"type": "image", "texture": "textures/ui/npcstudio/panel/tab_bar", "size": ["100% - 8px", 2], "layer": 6,
                      "anchor_from": "bottom_middle", "anchor_to": "bottom_middle",
                      "bindings": [coll(BTN), view(has("§b"))]}}
         ]
     }
     d["npcs_scroll@common.scrolling_panel"] = {
-        "anchor_to": "top_left", "anchor_from": "top_left", "offset": [0, 22],
-        "$show_background": False, "size": ["100%", "100% - 23px"],
+        "anchor_to": "top_left", "anchor_from": "top_left", "offset": [0, TOP_H],
+        "$show_background": False, "size": ["100%", f"100% - {TOP_H + 1}px"],
         "$scrolling_content": "server_form.npcs_rows",
         "$scroll_size": [4, "100% - 4px"],
         "$scrolling_pane_size": ["100% - 6px", "100%"],
@@ -642,6 +648,7 @@ def textures():
     nine("tab_hover", (35, 35, 37, 255), None)
     nine("tab_pressed", (11, 70, 90, 255), None)
     Image.new("RGBA", (2, 2), (39, 211, 245, 255)).save(os.path.join(TEX, "tab_bar.png"))
+    Image.new("RGBA", (1, 2), (237, 237, 237, 40)).save(os.path.join(TEX, "guide.png"))  # section guide line
     for name, pts in [("chev_open", [(1, 2), (4, 5), (7, 2)]), ("chev_shut", [(2, 1), (5, 4), (2, 7)])]:
         img = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
         ImageDraw.Draw(img).line(pts, fill=(133, 133, 139, 255), width=1)

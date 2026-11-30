@@ -26,6 +26,7 @@ npcstudio:look bits
   8-11   glow colour, stored as 15 - colour (Minecraft's 16 text colours; 0 stored = white)
   12-15  mob variant (texture), read by make_mobs.py
   16-17  hurt flash strength (0 vanilla 0.5, 1 soft 0.25, 2 strong 0.7, 3 full 0.9)
+  18-19  opacity (0 solid, 1 = 75 %, 2 = 50 %, 3 = 25 %): Minecraft's see-through entity material
 Copyright (c) 2026 NoxeelMC.
 """
 import json, os
@@ -226,6 +227,24 @@ def patch_render_controllers():
         c = rcs.get(f"controller.render.npcstudio.{k}")
         if c is not None:
             c["overlay_color"] = overlay()
+    # opacity (Java's Opacity slider): the body is drawn with the see-through material, alpha from look bits 18-19
+    op = f"math.mod(math.floor({LK} / 262144), 4)"
+    alpha = f"{op} == 0 ? 1.0 : ({op} == 1 ? 0.75 : ({op} == 2 ? 0.5 : 0.25))"
+    for k in ("default", "bright", "custom_model", "custom_model_bright"):
+        c = rcs[f"controller.render.npcstudio.{k}"]
+        c.setdefault("arrays", {})["materials"] = {"Array.op": ["Material.default", "Material.ghost"]}
+        c["materials"] = [{"*": f"Array.op[{op} > 0 ? 1 : 0]"}]
+        c["color"] = {"r": 1.0, "g": 1.0, "b": 1.0, "a": alpha}
+    for k in ("mob", "mob_bright"):
+        c = rcs[f"controller.render.npcstudio.{k}"]
+        mats = c["arrays"].setdefault("materials", {"Array.mat": ["Material.default", "Material.mob_glow"]})
+        if "Material.ghost" not in mats["Array.mat"]:
+            mats["Array.mat"].append("Material.ghost")
+        glow_idx = c["materials"][0]["*"]
+        if "Material" not in glow_idx and "? 2 :" not in glow_idx:
+            inner = glow_idx[len("Array.mat["):-1]
+            c["materials"] = [{"*": f"Array.mat[{op} > 0 ? 2 : ({inner})]"}]
+        c["color"] = {"r": 1.0, "g": 1.0, "b": 1.0, "a": alpha}
     sil = rcs["controller.render.npcstudio.outline_sil"]
     sil.setdefault("arrays", {})["textures"] = {"Array.glow": [f"Texture.glow{i}" for i in range(16)] + ["Texture.outline_sil"]}
     # selected: the cyan selection colour; only glowing: the glow colour
@@ -239,6 +258,7 @@ def patch_render_controllers():
     de = ce["minecraft:client_entity"]["description"]
     for i in range(16):
         de["textures"][f"glow{i}"] = f"textures/entity/npcstudio/glow{i}"
+    de["materials"]["ghost"] = "entity_alphablend"
     old = de["render_controllers"]
     cond_sil = (f"(query.property('npcstudio:skin_index') < 32) && {bit(FL, 6)} == 0 && "
                 f"((math.mod({FL}, 2) == 1 && {bit(FL, 9)} == 0) || {bit(LK, 7)} == 1)")

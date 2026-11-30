@@ -807,6 +807,15 @@ def fx_list():
 
 
 @icon
+def holo():
+    """Holograms: floating lines of text with a soft glow under them."""
+    lines, dl = mask()
+    dl.rectangle([5, 6, 27, 9], fill=255); dl.rectangle([8, 13, 24, 16], fill=255); dl.rectangle([11, 20, 21, 23], fill=255)
+    glow, dg = mask(); dg.polygon([(10, 26), (22, 26), (26, 30), (6, 30)], fill=255)
+    finish([(lines, PAL["white"]), (glow, PAL["cyan"])], "holo")
+
+
+@icon
 def stamp():
     handle, dh = mask(); dh.ellipse([11, 2, 20, 10], fill=255); dh.rectangle([14, 9, 17, 16], fill=255)
     base, db = mask(); db.rectangle([5, 16, 26, 22], fill=255)

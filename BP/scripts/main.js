@@ -29,6 +29,7 @@ import { dropPlayer } from "./selection.js";
 import { restoreFog } from "./fog.js";
 import { ALL_POSES, QUICK_CYCLE } from "./poses.js";
 import { migrateV4, markV4 } from "./skins.js";
+import { isCarryingHolo, dropHologram } from "./holo.js";
 
 // V3.1: only two items. Everything else lives in the editor (Baton) and its bottom bar.
 const STARTER_ITEMS = [WAND_ID, MONITOR_ID];
@@ -134,6 +135,13 @@ safeOn(() => world.afterEvents.playerLeave, (ev) => {
 // ---------- right-click with a tool ----------
 safeOn(() => world.beforeEvents.itemUse, (ev) => {
   const itemId = ev.itemStack?.typeId;
+  if (isCarryingHolo(ev.source)) {
+    // a tap while carrying a hologram = drop it here
+    ev.cancel = true;
+    const p = ev.source;
+    system.run(() => dropHologram(p));
+    return;
+  }
   if (inLookDrag(ev.source)) {
     // a tap while turning a look slider = done, back to the panel
     ev.cancel = true;

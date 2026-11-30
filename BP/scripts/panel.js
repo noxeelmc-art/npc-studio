@@ -42,8 +42,9 @@ import {
 import { openFxMenu } from "./fx.js";
 import {
   PARTS, isPartHidden, setPartHidden, isBodyInvisible, setBodyInvisible, isGlowing, setGlowing, getGlowColor, setGlowColor, glowLabel,
-  HURT_LEVELS, getHurtLevel, setHurtLevel, getVariant, setVariant
+  HURT_LEVELS, getHurtLevel, setHurtLevel, getVariant, setVariant, getOpacity, setOpacity, OPACITY
 } from "./look.js";
+import { openHologramMenu } from "./holo.js";
 import { openPropMenu, openParticleMenu, openCrowdMenu, openScenesMenu, openToolsMenu, openStudioRules, makeCrowd, CROWD_DEFAULTS } from "./props.js";
 
 export const TABS = ["Display", "Pose", "Presets", "World", "Camera", "Layers"];
@@ -186,7 +187,8 @@ function noNpc(m, player, self) {
 function savePrompt(player, npc) {
   modal("Save Preset").text("n", "Preset name", "knight_guard").show(player, ({ n }) => {
     n = String(n ?? "").trim().slice(0, 40);
-    if (n) savePreset(player, npc, n);
+    if (!npc.isValid) msg(player, "§cThat NPC is gone (deleted or unloaded), nothing saved.");
+    else if (n) savePreset(player, npc, n);
     openStudio(player);
   }, () => openStudio(player));
 }
@@ -296,6 +298,8 @@ function displayTab(player, m, npc, self) {
   m.toggle("Hurt Flash", isHurt(npc), () => (setHurt(npc, !isHurt(npc)), self()));
   if (isHurt(npc)) m.cycle("Flash strength", HURT_LEVELS[getHurtLevel(npc)], (d) => setHurtLevel(npc, (getHurtLevel(npc) + d + 4) % 4));
   m.toggle("Frozen", isFrozen(npc), () => (setFrozen(npc, !isFrozen(npc)), self()));
+  // Java's Opacity: see-through NPC (held items and armor stay solid)
+  m.cycle("Opacity", `${OPACITY[getOpacity(npc)]}%`, (d) => setOpacity(npc, (getOpacity(npc) + d + 4) % 4));
   if (!model) {
     // Java's Glowing: the outline in a team colour, for everyone, also while filming
     m.toggle("Glowing", isGlowing(npc), () => (setGlowing(npc, !isGlowing(npc)), self()));
@@ -453,6 +457,7 @@ function presetsTab(player, m, npc, self) {
   m.section("props", "Props", ICON("prop"));
   m.btn("Block Props", ICON("prop"), () => openPropMenu(player, self));
   m.btn("FX Lab", ICON("fxlab"), () => openFxMenu(player, self));
+  m.btn("Holograms", ICON("holo"), () => openHologramMenu(player, self));
   m.btn("Particles", ICON("particle"), () => openParticleMenu(player, self));
   m.btn("Mob Props", "textures/items/npcstudio_mob_tool", () => openMobToolMenu(player, self));
   m.section("tools", "Tools", ICON("tools"));

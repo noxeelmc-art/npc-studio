@@ -8,6 +8,7 @@
  *   7      glowing (the outline drawn in the glow colour)
  *   8-11   glow colour, stored as 15 - colour so a new NPC glows white
  *   12-15  mob variant
+ *   18-19  opacity (0 solid, 1 = 75 %, 2 = 50 %, 3 = 25 %)
  *   16-17  hurt flash strength
  * Copyright (c) 2026 NoxeelMC.
  */
@@ -74,6 +75,13 @@ export function setGlowColor(npc, c) {
   setBits(npc, 8, 15, 15 - (((c % 16) + 16) % 16));
 }
 export const glowLabel = (c) => `${GLOW_COLORS[c][1]}${GLOW_COLORS[c][0]}`;
+
+// ---------- opacity (Java's Opacity slider): Minecraft's see-through material ----------
+export const OPACITY = [100, 75, 50, 25];
+export const getOpacity = (npc) => bits(npc, 18, 3);
+export function setOpacity(npc, n) {
+  setBits(npc, 18, 3, Math.max(0, Math.min(3, n | 0)));
+}
 
 // ---------- hurt flash strength / mob variant ----------
 export const getHurtLevel = (npc) => bits(npc, 16, 3);

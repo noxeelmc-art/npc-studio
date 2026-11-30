@@ -133,7 +133,9 @@ export const CHAPTERS = [
       P("eye", "Glow, Hidden Parts, Variants", [
         "Display > §bEffects§f: §fGlowing§7 draws the outline in one of Minecraft's 16 colours, for everyone, also while filming. §fFlash strength§7 sets how red the Hurt Flash is.",
         "Display > §bBody parts§f: hide the head, body, arms or legs. §fInvisible (keep gear)§7 hides the whole body: armor, held items and the cloak stay.",
-        "Display > §bMob§f > §fVariant§7: wolf types, horse colours, axolotls, frogs, foxes, mooshrooms, cave spider, stray and bogged."
+        "Display > §bMob§f > §fVariant§7: wolf types, horse colours, axolotls, frogs, foxes, mooshrooms, cave spider, stray and bogged.",
+        "Display > Effects > §fOpacity§7: 100 / 75 / 50 / 25 % see-through NPC (held items and armor stay solid).",
+        "Presets > Props > §bHolograms§f: floating text (4 lines, 16 colours, bold). Carry it with your view, put it above an NPC, edit any of them from the list."
       ]),
       P("prop", "Block, Item & Particle Props", [
         "§fBlock & Item Props§7: a floating block or item you move, turn (Display > Turn The Prop) and scale.",
