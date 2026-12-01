@@ -14,7 +14,7 @@ import {
   isSneaking, setSneak, isLiving, setLiving, lookAtPlayer, flip, isOnFire, setOnFire, worldBright, setWorldBright, GAMERULES, ruleOn, setRule
 } from "./extras.js";
 import { menu, modal, msg, confirm, ICON, npcLabel, npcsNear, isLocked, setLocked, setEditorHooks, NPC_FAMILY } from "./core.js";
-import { BONES, getAnim, setAnim, getAnimFrame, setAnimFrame, readPose, applyPose, mirrorPose, pushUndo, undo, redo, historySize } from "./rig.js";
+import { BONES, focusUndo, getAnim, setAnim, getAnimFrame, setAnimFrame, readPose, applyPose, mirrorPose, pushUndo, undo, redo, historySize } from "./rig.js";
 import { pickSkin, setSkin, skinLabel, npcHead, headIcon, pickModel, setModel, isCustomModel, isPlayerShaped, mobOf, pickMob, setMob, animList, animLabel, partLabel } from "./skins.js";
 import { openWardrobe, openSlotMenu, getEquip, equipIcon, SLOTS } from "./wardrobe.js";
 import { openPoseEditor, openPoseLibrary, openLoopAnims, startGizmo, poseWalkOn, setPoseWalk } from "./poseEditor.js";
@@ -45,6 +45,7 @@ import {
   HURT_LEVELS, getHurtLevel, setHurtLevel, getVariant, setVariant, getOpacity, setOpacity, OPACITY
 } from "./look.js";
 import { openHologramMenu } from "./holo.js";
+import { KEY_MODES, getKeyMode, setKeyMode, keysOn, deviceName } from "./input.js";
 import { openPropMenu, openParticleMenu, openCrowdMenu, openScenesMenu, openToolsMenu, openStudioRules, makeCrowd, CROWD_DEFAULTS } from "./props.js";
 
 export const TABS = ["Display", "Pose", "Presets", "World", "Camera", "Layers"];
@@ -117,7 +118,10 @@ export function openStudio(player, tab) {
   if (tab === undefined) tab = lastTab.get(player.id) ?? 0;
   lastTab.set(player.id, tab);
   const npc = currentNpc(player);
-  if (npc) refreshOutline(npc);
+  if (npc) {
+    refreshOutline(npc);
+    focusUndo(npc); // its changes become undo steps
+  }
   const self = () => openStudio(player, tab);
   const sel = getSelection(player).length;
   const body = npc
@@ -468,6 +472,21 @@ function presetsTab(player, m, npc, self) {
 // =====================================================================================
 // World
 // =====================================================================================
+function keyHelp(player, back) {
+  menu("Keybinds", [
+    `§7Now: §f${deviceName(player)} §7· keybinds §f${keysOn(player) ? "§aon" : "§7off"}`,
+    "",
+    "§bEverywhere§f: the Baton opens the panel · tap a number in the panel, then turn your view to change it (§fA / D§7 on PC§f)",
+    "§bGizmo§f: §e1-9§f pick the tools (Select, Move, Rotate, Scale, Axis, Snap, Undo, Options, Done)",
+    "  §6Move§f: §eW S A D§f · §eSpace§f up · §eShift§f down",
+    "  §bRotate§f: §eA D§f turn · §eW S§f tilt · §eSpace Shift§f roll · elbows / knees: §eW S§f bend",
+    "  §dScale§f: §eW§f bigger · §eS§f smaller",
+    "§bLook slider§f: §eA D§f change · §eShift§f done · §eSpace§f undo",
+    "",
+    "§7Phones and controllers don't need any of this: everything works with taps and your view. Keybinds only add shortcuts."
+  ].join("\n")).back(back).show(player);
+}
+
 function worldTab(player, m, npc, self) {
   const run = (cmd) => () => {
     try {
@@ -477,6 +496,12 @@ function worldTab(player, m, npc, self) {
     }
     self();
   };
+  // Controls: phones use taps and the view; PC players can add keyboard shortcuts (input.js)
+  m.section("ctl", "Controls", ICON("tools"));
+  m.field("Playing on", deviceName(player), ICON("tools"), self);
+  m.cycle("PC keybinds", KEY_MODES[getKeyMode(player)], (d) => setKeyMode(player, (getKeyMode(player) + d + 3) % 3));
+  m.btn("Keybind Help", ICON("debug"), () => keyHelp(player, self));
+  m.toggle("Baton opens Live Editor", !!player.getDynamicProperty("npcstudio:live_first"), () => (player.setDynamicProperty("npcstudio:live_first", !player.getDynamicProperty("npcstudio:live_first")), self()));
   m.section("time", "Time and weather", ICON("day"));
   timeRows(m, player, self);
   m.btn("Sunrise", ICON("sunset"), run("time set 23000"));

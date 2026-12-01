@@ -41,6 +41,10 @@ function tick(player, s) {
   if (!player.isValid) return stopLoop(player);
   const r = player.getRotation();
   const head = lensPos(player, r);
+  // a camera command every tick (even standing still) floods the client: send one only when the view moved
+  const l = s.lastCam;
+  if (l && Math.abs(l.x - head.x) + Math.abs(l.y - head.y) + Math.abs(l.z - head.z) < 0.004 && Math.abs(l.rx - r.x) + Math.abs(l.ry - r.y) < 0.05 && s.fovApplied === s.fovIdx) return;
+  s.lastCam = { x: head.x, y: head.y, z: head.z, rx: r.x, ry: r.y };
   try {
     player.camera.setCamera(CAM_PRESET, { location: head, rotation: { x: r.x, y: r.y }, easeOptions: { easeTime: s.smooth, easeType: EasingType.Linear } });
     if (s.fovApplied !== s.fovIdx) {

@@ -53,6 +53,7 @@ export function mountNpc(player, npc, mob) {
   } catch {
     real = false;
   }
+  mountInfo.delete(npc.id);
   setJson(npc, MOUNT_KEY, { id: mob.id, real, dy: 0, dz: 0, dx: 0, turn: 0 });
   if (!real) {
     try {
@@ -66,6 +67,7 @@ export function mountNpc(player, npc, mob) {
 }
 
 export function unmountNpc(npc, silent) {
+  mountInfo.delete(npc.id);
   const d = getJson(npc, MOUNT_KEY, undefined);
   if (!d) return;
   npc.setDynamicProperty(MOUNT_KEY, undefined);
@@ -121,6 +123,7 @@ function rescan() {
   }
 }
 
+const mountInfo = new Map(); // npc.id -> what it rides (read every 2 s, not every tick)
 export function startMountLoop() {
   system.runTimeout(rescan, 40);
   system.runInterval(rescan, 200);
@@ -131,7 +134,8 @@ export function startMountLoop() {
         continue;
       }
       if (npc.getDynamicProperty("npcstudio:hidden_at") !== undefined) continue; // hidden for a Layer Shot
-      const d = getJson(npc, MOUNT_KEY, undefined);
+      let d = mountInfo.get(id);
+      if (d === undefined || system.currentTick % 40 === 0) mountInfo.set(id, (d = getJson(npc, MOUNT_KEY, null)));
       const mob = d ? world.getEntity(d.id) : undefined;
       if (!mob?.isValid) {
         // the animal is gone (or its chunk unloaded): keep the NPC where it is
@@ -205,13 +209,15 @@ function rescanFrozen() {
   }
 }
 
+const frozenSpot = new Map(); // mob.id -> { loc, yaw } (read from the mob every 2 s, not every tick)
 function freezeTick() {
   for (const [id, mob] of frozenMobs) {
     if (!mob.isValid) {
       frozenMobs.delete(id);
       continue;
     }
-    const f = getJson(mob, FREEZE_KEY, undefined);
+    let f = frozenSpot.get(id);
+    if (f === undefined || system.currentTick % 40 === 0) frozenSpot.set(id, (f = getJson(mob, FREEZE_KEY, null)));
     if (!f) continue;
     const l = mob.location;
     const yaw = mob.getRotation().y;
@@ -247,6 +253,7 @@ export function openRideMenu(player, npc, back) {
       const cur = getJson(npc, MOUNT_KEY, undefined);
       if (!cur) return self();
       cur[k] = Math.round(((cur[k] ?? 0) + v) * 100) / 100;
+      mountInfo.delete(npc.id);
       setJson(npc, MOUNT_KEY, cur);
       self();
     };
@@ -273,6 +280,7 @@ export function openRideMenu(player, npc, back) {
           applyPose(npc, expandPreset(ALL_POSES["Surfing"]));
           const cur = getJson(npc, MOUNT_KEY, {});
           cur.dy = 0.55;
+          mountInfo.delete(npc.id);
           setJson(npc, MOUNT_KEY, cur);
           self();
         });
@@ -353,6 +361,7 @@ function setRiderLean(mob, rider) {
     d.dy = Math.round(((d.dy ?? 0) - prevLean.dy + lean.dy) * 100) / 100;
     d.dz = Math.round(((d.dz ?? 0) - prevLean.dz + lean.dz) * 100) / 100;
     d.lean = lean;
+    mountInfo.delete(npc.id);
     setJson(npc, MOUNT_KEY, d);
   }
 }

@@ -5,6 +5,7 @@
 import { world, system, InputPermissionCategory, HudVisibility } from "@minecraft/server";
 import { ActionFormData, ModalFormData, MessageFormData } from "@minecraft/server-ui";
 import * as ui from "@minecraft/server-ui";
+import { keysOn, keys } from "./input.js";
 
 export const NPC_ID = "npcstudio:npc";
 export const NPC_FAMILY = "npcstudio_npc";
@@ -232,7 +233,7 @@ const HALF_MAX = 13; // longest label that fits half a row
 // Values start with §f: text that starts with a digit after the tag ("100%", "1.0") showed nothing
 // in game (the UI formula seems to treat it as a number)
 const V = "§f";
-const RAIL_N = 24, BAR_N = 8, ROW_N = 24; // ROW_N must match tools/make_ui.py ROWN; + button 38 = hide / show the panel; rows start at 39
+const RAIL_N = 24, BAR_N = 8, ROW_N = 18; // ROW_N must match tools/make_ui.py ROWN; + button 38 = hide / show the panel; rows start at 39
 // Body tags (the body is a global binding, so the UI can read them anywhere):
 //   §g§r  thirds grid over the free space      §x§r  panel hidden (only the › handle, grid, hint)
 const GRID_TAG = "§g§r", MINI_TAG = "§x§r", CROSS_TAG = "§t§r"; // hooks.grid: 0 off, 1 thirds, 2 cross
@@ -358,6 +359,7 @@ export function endLookDrag(player, reopen = true) {
   if (!st) return false;
   lookDrags.delete(player.id);
   system.clearRun(st.run);
+  st.feet?.(true);
   try {
     player.onScreenDisplay.setActionBar(" ");
   } catch {
@@ -370,12 +372,28 @@ function lookDrag(player, label, value, min, max, step, unit, set, done) {
   if (!player?.isValid || typeof player.getRotation !== "function") return false;
   endLookDrag(player, false);
   const r0 = player.getRotation();
-  const st = { v: value, yaw: r0.y, sneak: player.isSneaking, jump: player.isJumping, done, run: 0 };
+  const st = { v: value, yaw: r0.y, sneak: player.isSneaking, jump: player.isJumping, done, run: 0, ko: 0, t: 0 };
+  const pc = keysOn(player);
+  const feet = (on) => {
+    try {
+      player.inputPermissions.setPermissionCategory(InputPermissionCategory.LateralMovement, on);
+    } catch {
+      /* older version */
+    }
+  };
+  if (pc) feet(false); // A / D change the value, they don't walk you away
+  st.feet = pc ? feet : undefined;
   const per = Math.max(1.5, 160 / Math.max(1, (max - min) / step)); // the whole range in about half a turn
   st.run = system.runInterval(() => {
     if (!player.isValid) return endLookDrag(player, false);
     const d = wrapDeg(player.getRotation().y - st.yaw);
-    const n = clamp(Math.round((value + Math.round(d / per) * step) / step) * step, min, max);
+    if (pc && st.t++ % 3 === 0) {
+      // PC: A / D step the value down / up (hold to keep going)
+      const k = keys(player);
+      if (k.x > 0.2) st.ko++;
+      else if (k.x < -0.2) st.ko--;
+    }
+    const n = clamp(Math.round((value + (Math.round(d / per) + st.ko) * step) / step) * step, min, max);
     if (n !== st.v) {
       st.v = n;
       try {
@@ -385,7 +403,7 @@ function lookDrag(player, label, value, min, max, step, unit, set, done) {
       }
     }
     const fill = Math.round(((n - min) / (max - min || 1)) * 14);
-    actionbar(player, `§f${label}  §8[§b${"|".repeat(fill)}§8${"|".repeat(14 - fill)}§8]  §b${fmtNum(n)}${unit}\n§7turn left / right  ·  §aSneak§7 done  ·  §cJump§7 undo`);
+    actionbar(player, `§f${label}  §8[§b${"|".repeat(fill)}§8${"|".repeat(14 - fill)}§8]  §b${fmtNum(n)}${unit}\n§7${pc ? "A / D or turn" : "turn left / right"}  ·  §aSneak§7 done  ·  §cJump§7 undo`);
     if (player.isSneaking && !st.sneak) return endLookDrag(player);
     if (player.isJumping && !st.jump) {
       try {

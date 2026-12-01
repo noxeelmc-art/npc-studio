@@ -204,6 +204,7 @@ export const CHAPTERS = [
         "§fGroups§7: select several NPCs, grab one by its feet: they all move, turn and size together.",
         "",
         "§7Frozen mode (Walk off): §aSneak§7 = done, §cJump§7 = cancel.",
+        "§bPC keybinds§f (World > Controls, Auto = on with keyboard + mouse): Move §eW S A D§f, §eSpace§f up, §eShift§f down · Rotate §eA D§f turn, §eW S§f tilt · Scale §eW S§f. Phones never need keys.",
         "§7The live numbers show in the top-right corner. Your hotbar items come back when you finish."
       ]),
       P("pose_preset", "Pose Library", [

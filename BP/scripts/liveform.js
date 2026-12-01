@@ -11,7 +11,7 @@
  */
 import * as ui from "@minecraft/server-ui";
 import { world, system, msg } from "./core.js";
-import { BONES, getRot, setRot, getPos, setPos, getScale, setScale, getAnim, setAnim, readPose, applyPose, mirrorPose, undo, redo, POS_LIMIT, JOINTS, getBends, setBend, BEND_MIN, BEND_MAX } from "./rig.js";
+import { BONES, getRot, setRot, getPos, setPos, getScale, setScale, getAnim, setAnim, readPose, applyPose, mirrorPose, undo, redo, POS_LIMIT, JOINTS, getBends, setBend, BEND_MIN, BEND_MAX, focusUndo } from "./rig.js";
 import { GLOW_COLORS, HURT_LEVELS, isGlowing, setGlowing, getGlowColor, setGlowColor, isBodyInvisible, setBodyInvisible, getHurtLevel, setHurtLevel, getOpacity, setOpacity, OPACITY } from "./look.js";
 import { undoOnce } from "./live.js";
 import { bringToMe, lookAtMyView } from "./npc.js";
@@ -28,6 +28,7 @@ const open = new Map(); // player.id -> form
 /** Opens the Live Editor for one NPC. onClose(action) runs after it closes ("panel" = open the Studio panel). */
 export function openLiveEditor(player, npc, onClose, startTab = 0, tries = 0) {
   if (!hasLiveEditor()) return false;
+  focusUndo(npc);
   try {
     open.get(player.id)?.close?.();
   } catch {

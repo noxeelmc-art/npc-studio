@@ -12,6 +12,7 @@ import { InputPermissionCategory } from "@minecraft/server";
 import { world, system, menu, modal, msg, sfx, editorHudReset, actionbar, corner, clearCorner, ICON, clamp, wrapDeg, round, getJson, setJson, forward, right } from "./core.js";
 import { partLabel, isPlayerShaped, animList, animLabel, mobOf, npcHead as headIcon } from "./skins.js";
 import { getSelection } from "./selection.js";
+import { keysOn, keys } from "./input.js";
 import { BONES, getRot, setRot, getPos, setPos, getScale, setScale, readPose, applyPose, mirrorPose, expandPreset, pushUndo, undo, redo, historySize, snapPos, POS_LIMIT, getAnim, setAnim,
   JOINTS, getBend, setBend, BEND_MIN, BEND_MAX } from "./rig.js";
 import { POSE_CATEGORIES } from "./poses.js";
@@ -420,11 +421,20 @@ function tPoint(t) {
   return gizmoWorldPos(t.npc, "root", p);
 }
 function candidates(player, s) {
-  if (s.cand && system.currentTick - s.candTick < 10) return s.cand;
+  const vd = player.getViewDirection();
+  const turned = !s.candDir || vd.x * s.candDir.x + vd.y * s.candDir.y + vd.z * s.candDir.z < 0.95; // looked somewhere else
+  if (s.cand && !turned && system.currentTick - s.candTick < 6) return s.cand;
+  s.candDir = vd;
   const out = [];
   const dim = player.dimension, at = player.location;
   try {
-    for (const n of dim.getEntities({ families: [NPC_FAMILY], location: at, maxDistance: 24 })) {
+    const eye = player.getHeadLocation(), dir = player.getViewDirection();
+    const inFront = (l) => {
+      const v = { x: l.x - eye.x, y: l.y + 1 - eye.y, z: l.z - eye.z };
+      const len = Math.hypot(v.x, v.y, v.z) || 1;
+      return len < 2.5 || (v.x * dir.x + v.y * dir.y + v.z * dir.z) / len > 0.6; // within ~50 degrees of the crosshair
+    };
+    for (const n of dim.getEntities({ families: [NPC_FAMILY], location: at, maxDistance: 24 }).filter((n) => inFront(n.location)).slice(0, 16)) {
       BONES.forEach((b, i) => out.push(i === ROOT_I ? tNpc(n) : tBone(n, i)));
       if (isPlayerShaped(n)) JOINTS.forEach((_, k) => out.push(tJoint(n, k)));
     }
@@ -675,7 +685,10 @@ function gizmoReadout(s) {
     else if (t.kind === "bone") vals = `§cX§f${v.pos[0].toFixed(1)} §aY§f${v.pos[1].toFixed(1)} §9Z§f${v.pos[2].toFixed(1)}`;
     else vals = `§cX§f${v.loc.x.toFixed(2)} §aY§f${v.loc.y.toFixed(2)} §9Z§f${v.loc.z.toFixed(2)}`;
   }
-  const keys = s.mode === "select" ? "§72 Move · 3 Rotate · 4 Scale · 8 Options · 9 Done" : "§7look around · 5 Axis · 6 Snap · 7 Undo · 9 Done";
+  const pc = keysOn(s.player);
+  const keys = s.mode === "select" ? "§72 Move · 3 Rotate · 4 Scale · 8 Options · 9 Done"
+    : pc ? `§7${{ pos: "WASD move · Space / Shift up / down", rot: "A / D turn · W / S tilt · Space / Shift roll", scale: "W bigger · S smaller" }[s.mode]} · or look around · 9 Done`
+    : "§7look around · 5 Axis · 6 Snap · 7 Undo · 9 Done";
   return `${head}\n${vals}\n${keys}`;
 }
 
@@ -926,6 +939,70 @@ function applyDelta(player, s, dPitch, dYaw) {
   }
 }
 
+/** PC keys on the selection, every tick they are held (one undo step per grab, like the mouse). */
+function keyNudge(player, s, k) {
+  const t = s.target;
+  if (!tValid(t)) return;
+  if (!s.grab) startGrab(s);
+  const st = stateFor(player), sp = Number(st.sens) || 1;
+  const fwdKey = k.y > 0.2 ? 1 : k.y < -0.2 ? -1 : 0, sideKey = k.x > 0.2 ? 1 : k.x < -0.2 ? -1 : 0, upKey = k.up ? 1 : k.down ? -1 : 0;
+  if (s.mode === "scale") {
+    const dir = fwdKey || upKey;
+    if (!dir) return;
+    const f = 1 + 0.012 * sp * dir;
+    if (t.kind === "fx") {
+      writeFx(t.fx, { scale: clamp(Number(readFx(t.fx).scale) * f, 0.1, 10) });
+      s.dirty.add(t.fx.id);
+    } else {
+      setScale(t.npc, clamp(getScale(t.npc) * f, 0.1, 5));
+      for (const m of s.grab.group ?? []) if (m.n.isValid) setScale(m.n, clamp(getScale(m.n) * f, 0.1, 5));
+    }
+    return;
+  }
+  if (s.mode === "rot") {
+    const a = 2 * sp;
+    if (t.kind === "joint") {
+      if (fwdKey) setBend(t.npc, t.k, clamp(getBend(t.npc, t.k) + fwdKey * 3, BEND_MIN, BEND_MAX));
+      return mirrorEdit(st, t);
+    }
+    if (t.kind === "fx") {
+      const o = readFx(t.fx);
+      writeFx(t.fx, { yaw: Number(o.yaw) + sideKey * a, pitch: clamp(Number(o.pitch) - fwdKey * a, -90, 90) });
+      s.dirty.add(t.fx.id);
+      return;
+    }
+    const bone = t.kind === "npc" ? "root" : t.key;
+    const r = getRot(t.npc, bone), d = [-fwdKey * a, sideKey * a, upKey * a];
+    setRot(t.npc, bone, /** @type {[number, number, number]} */ (r.map((v, i) => clamp(v + d[i], -180, 180))));
+    if (t.kind === "npc")
+      for (const m of s.grab.group ?? []) if (m.n.isValid) setRot(m.n, "root", /** @type {[number, number, number]} */ (getRot(m.n, "root").map((v, i) => clamp(v + d[i], -180, 180))));
+    return mirrorEdit(st, t);
+  }
+  // move: W / S along your view, A / D sideways, Space / Shift up / down
+  const step = 0.06 * sp, yaw = player.getRotation().y, f = forward(yaw), r = right(yaw);
+  const d = { x: (f.x * fwdKey + r.x * sideKey) * step, y: upKey * step, z: (f.z * fwdKey + r.z * sideKey) * step };
+  if (t.kind === "npc" || t.kind === "fx") {
+    const e = tEntity(t);
+    moveEntity(s, e, { x: e.location.x + d.x, y: e.location.y + d.y, z: e.location.z + d.z });
+    if (t.kind === "npc")
+      for (const m of s.grab.group ?? []) {
+        try {
+          if (m.n.isValid) m.n.teleport({ x: m.n.location.x + d.x, y: m.n.location.y + d.y, z: m.n.location.z + d.z });
+        } catch {
+          /* ignore */
+        }
+      }
+    return;
+  }
+  // a body part: the same move in the NPC's own pixels
+  const npc = t.npc, key = t.kind === "joint" ? t.limb : t.key, sc = getScale(npc) || 1, ny = npc.getRotation().y;
+  const nr = right(ny), nf = forward(ny);
+  const px = (-(d.x * nr.x + d.z * nr.z) * 16) / sc, py = (d.y * 16) / sc, pz = (-(d.x * nf.x + d.z * nf.z) * 16) / sc;
+  const p = getPos(npc, key);
+  setPos(npc, key, /** @type {[number, number, number]} */ ([p[0] + px, p[1] + py, p[2] + pz].map((v) => clamp(v, -POS_LIMIT, POS_LIMIT))));
+  mirrorEdit(st, t.kind === "joint" ? tBone(npc, limbI(t.limb)) : t);
+}
+
 function tickGizmo(player, s) {
   if (!player.isValid) return endGizmo(player, false);
   if (s.target && !tValid(s.target)) s.target = undefined;
@@ -937,7 +1014,7 @@ function tickGizmo(player, s) {
   if (s.hold && Math.abs(rot.x - s.hold.x) + Math.abs(wrapDeg(rot.y - s.hold.y)) > 10) s.hold = undefined;
   if (s.grace > 0) s.grace--;
   else if (s.mode === "select" && !s.hold) {
-    const t = pickUnderCrosshair(player, s);
+    const t = system.currentTick % 2 === 0 ? pickUnderCrosshair(player, s) : undefined; // every other tick is plenty
     if (t && t.id !== s.target?.id) {
       s.target = t;
       if (t.kind === "bone") stateFor(player).bone = t.i;
@@ -945,8 +1022,18 @@ function tickGizmo(player, s) {
     }
   } else if (s.target && (dPitch !== 0 || dYaw !== 0 || (s.grab && s.mode === "pos" && s.axis === 0 && isProj(s.target)))) applyDelta(player, s, dPitch, dYaw); // a carried projectile also follows you while you walk
 
+  // PC keybinds (World > Controls): WASD / Space / Shift move, turn or size the selection
+  const pcKeys = s.mode !== "select" && keysOn(player);
+  if (pcKeys !== !!s.keyLock) {
+    s.keyLock = pcKeys;
+    setWalk(player, !pcKeys && s.walk); // the keys work the gizmo, not your feet
+  }
+  if (pcKeys && s.target && s.grace === 0) {
+    const k = keys(player);
+    if (k.any) keyNudge(player, s, k);
+  }
   // Sneak = done, Jump = cancel (rising edges) — only in the frozen mode; walking needs both keys
-  if (s.grace === 0 && !s.walk) {
+  if (s.grace === 0 && !s.walk && !pcKeys) {
     const sneaking = player.isSneaking;
     const jumping = player.isJumping;
     if (sneaking && !s.sneak) return endGizmo(player, true);

@@ -8,7 +8,7 @@
  * properties, so packing is what lets us have full per-bone transforms.
  * Copyright (c) 2026 NoxeelMC.
  */
-import { clamp, round, world, system, NPC_FAMILY } from "./core.js";
+import { clamp, round, system } from "./core.js";
 
 export const BONES = [
   { key: "head", label: "Head", rot: true },
@@ -269,6 +269,7 @@ function settle(h) {
 }
 /** Call BEFORE changing an NPC so the change can be undone (changes are also caught on their own). */
 export function pushUndo(npc) {
+  focusUndo(npc);
   const h = stackFor(npc);
   settle(h);
   const s = snapshot(npc);
@@ -293,13 +294,34 @@ function watch(npc) {
     h.seenKey = k;
   } else settle(h);
 }
+// Only the NPCs someone is working on are watched (selected, or edited in the last minute): reading
+// every NPC near every player twice a second made big scenes lag.
+const focus = new Map(); // npc.id -> { npc, until }
+/** This NPC is being edited (the panel, the Live Editor and the gizmo call it). */
+export function focusUndo(npc) {
+  if (npc?.isValid) focus.set(npc.id, { npc, until: system.currentTick + 1200 });
+}
+let watchSource = () => [];
+/** selection.js tells rig.js who is selected (no import loop). */
+export function setUndoWatchSource(fn) {
+  watchSource = fn;
+}
 system.runInterval(() => {
-  for (const p of world.getAllPlayers()) {
-    try {
-      for (const n of p.dimension.getEntities({ families: [NPC_FAMILY], location: p.location, maxDistance: 32 }).slice(0, 40)) watch(n);
-    } catch {
-      /* ignore */
-    }
+  const now = system.currentTick;
+  const seen = new Set();
+  const look = (n) => {
+    if (!n?.isValid || seen.has(n.id) || seen.size >= 24) return;
+    seen.add(n.id);
+    watch(n);
+  };
+  for (const [id, f] of focus) {
+    if (f.until < now || !f.npc.isValid) focus.delete(id);
+    else look(f.npc);
+  }
+  try {
+    watchSource().forEach(look);
+  } catch {
+    /* ignore */
   }
   if (history.size > 400) for (const id of [...history.keys()].slice(0, 100)) history.delete(id);
 }, 10);

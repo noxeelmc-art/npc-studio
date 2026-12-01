@@ -23,6 +23,7 @@
 import { world, system, NPC_FAMILY } from "./core.js";
 import { SKIN_LAYERS } from "./skinmeta.js";
 import { CAPE_COUNT, CAPE_LIST } from "./capes.js";
+import { setUndoWatchSource } from "./rig.js";
 
 const selections = new Map(); // player.id -> Map(npc.id -> npc)
 const filming = new Set(); // player ids currently looking through a camera / taking a photo
@@ -139,6 +140,12 @@ function mapOf(player) {
   if (!m) selections.set(player.id, (m = new Map()));
   return m;
 }
+// the undo watcher follows every selected NPC
+setUndoWatchSource(() => {
+  const all = new Map();
+  for (const m of selections.values()) for (const [id, n] of m) all.set(id, n);
+  return [...all.values()];
+});
 export function getSelection(player) {
   const m = mapOf(player);
   for (const [id, npc] of m) if (!npc.isValid) m.delete(id);
