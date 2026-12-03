@@ -11,7 +11,7 @@ import { readPose, applyPose, pushUndo, getScale, setScale, getAnim, setAnim, re
 import { ALL_POSES, LOOP_ANIMS } from "./poses.js";
 import { openPoseEditor, openPoseLibrary, openScaleMenu, openLoopAnims } from "./poseEditor.js";
 import { openWardrobe, openBulkWardrobe, readAllEquip, applyEquipInfo, SLOTS } from "./wardrobe.js";
-import { pickSkin, setSkin, skinPlainName, npcHead, pickMob, headIcon, MOB_FIRST } from "./skins.js";
+import { pickSkin, setSkin, skinPlainName, npcHead, pickMob, headIcon, MOB_FIRST, isPlayerShaped } from "./skins.js";
 import { openAnimator, playAllTimelines, stopAllTimelines, getTimeline } from "./animator.js";
 import { openShotsMenu } from "./shots.js";
 import { openRideMenu, isMounted } from "./mount.js";
@@ -532,7 +532,7 @@ export function openBulkMenu(player, back) {
     .btn("Bulk Pose", ICON("pose_preset"), radius((npcs) => {
       const names = Object.keys(ALL_POSES);
       modal("Bulk Pose").dropdown("p", "Pose", names, 0).toggle("rand", "Also add the Breathing animation", false).show(player, (v) => {
-        for (const n of npcs) {
+        for (const n of npcs.filter((x) => isPlayerShaped(x))) { // player poses only fit player NPCs
           applyPose(n, expandPreset(ALL_POSES[names[v.p]]));
           if (v.rand) setAnim(n, 1, true);
         }

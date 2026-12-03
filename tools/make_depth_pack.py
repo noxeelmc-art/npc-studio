@@ -114,7 +114,7 @@ def main(vanilla):
     ver = json.load(open(os.path.join(ROOT, "RP", "manifest.json")))["header"]["version"]
     manifest = {
         "format_version": 2,
-        "header": {"name": "NPC Studio V3 Depth Map [RP]",
+        "header": {"name": "NPC Studio V4 Depth Map [RP]",
                    "description": "Depth pass for NPC Studio: everything white, near = white, far = black. "
                                   "Turn on only while filming depth shots (Studio panel > Layers > Depth map).",
                    "uuid": HEADER_UUID, "version": ver, "min_engine_version": [1, 21, 0]},

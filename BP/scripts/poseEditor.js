@@ -11,7 +11,7 @@
 import { InputPermissionCategory } from "@minecraft/server";
 import { world, system, menu, modal, msg, sfx, editorHudReset, actionbar, corner, clearCorner, ICON, clamp, wrapDeg, round, getJson, setJson, forward, right } from "./core.js";
 import { partLabel, isPlayerShaped, animList, animLabel, mobOf, npcHead as headIcon } from "./skins.js";
-import { getSelection } from "./selection.js";
+import { getSelection, isProp } from "./selection.js";
 import { keysOn, keys } from "./input.js";
 import { BONES, getRot, setRot, getPos, setPos, getScale, setScale, readPose, applyPose, mirrorPose, expandPreset, pushUndo, undo, redo, historySize, snapPos, POS_LIMIT, getAnim, setAnim,
   JOINTS, getBend, setBend, BEND_MIN, BEND_MAX } from "./rig.js";
@@ -185,6 +185,11 @@ function openNudge(player, npc, back, stepIdx = 1) {
 }
 
 export function openPoseLibrary(player, npc, back) {
+  if (npc?.isValid && (!isPlayerShaped(npc) || isProp(npc))) {
+    // the library is player poses: on a cow or a block prop they twist it into nonsense
+    msg(player, "§eThe Pose Library is for player NPCs. Pose mobs part by part (Pose tab / Pose Mode) or use their own animations.");
+    return back?.();
+  }
   const m = menu("Pose Library", "§7Pick a category. Every pose can be tweaked after with the Live Gizmo.");
   for (const cat of POSE_CATEGORIES) {
     m.btn(`${cat.name} §8(${Object.keys(cat.poses).length})`, ICON("pose_preset"), () => {

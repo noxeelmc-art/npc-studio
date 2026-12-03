@@ -11,7 +11,7 @@
       "minecraft:max_stack_size": 1,
       "minecraft:icon": "npcstudio_handbook",
       "minecraft:display_name": {
-        "value": "\u00a7bNPC Studio V3 Handbook"
+        "value": "\u00a7bNPC Studio V4 Handbook"
       },
       "minecraft:glint": false
     }

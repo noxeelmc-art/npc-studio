@@ -9,7 +9,7 @@
  * See LICENSE.md in this pack for full terms.
  */
 import { ItemStack, EquipmentSlot, EntityComponentTypes, CommandPermissionLevel, CustomCommandStatus } from "@minecraft/server";
-import { world, system, safeOn, msg, sfx, actionbar, toggleDebug, editorHudReset, NPC_ID, CAMERA_ID, WAND_ID, CAMERA_TOOL_ID, MOB_TOOL_ID, HANDBOOK_ID, MONITOR_ID, STAMP_ID, ROTATOR_ID, TELEPORTER_ID, MOB_TAG, TOOL_IDS, isLocked, inLookDrag, endLookDrag } from "./core.js";
+import { world, system, safeOn, msg, sfx, actionbar, toggleDebug, editorHudReset, NPC_ID, CAMERA_ID, WAND_ID, CAMERA_TOOL_ID, MOB_TOOL_ID, HANDBOOK_ID, MONITOR_ID, STAMP_ID, ROTATOR_ID, TELEPORTER_ID, MOB_TAG, TOOL_IDS, isLocked, isEditing, inLookDrag, endLookDrag } from "./core.js";
 import { peek, setDepth, depthOn, restoreAfterQuit, dropBackdrop } from "./studio.js";
 import { stampCopy, stampPaste, rotateToMe, teleportLook } from "./props.js";
 import { openHandbook } from "./handbook.js";
@@ -23,20 +23,20 @@ import { inCinema, exitCinema, restoreCinemaAfterRejoin, cinemaHotbar, cinemaTap
 import { isStudioTempItem, purgeTempItems } from "./hotbar.js";
 import { startMountLoop, reapplyMobPoses } from "./mount.js";
 import { inFlyCam, flyCamLock, flyCamZoom } from "./flycam.js";
-import { applyPose, expandPreset, pushUndo } from "./rig.js";
+import { applyPose, expandPreset, pushUndo, getAnim, setAnim } from "./rig.js";
 import { dropPlayer, isProp } from "./selection.js";
 import { HORSE_ARMOR, HORSE_ARMOR_ITEMS, hasSaddle, setSaddle, getHorseArmor, setHorseArmor } from "./look.js";
 // import "./viewport.js"; // free look handlers: back on together with NPCS_FREELOOK
 import { restoreFog } from "./fog.js";
 import { ALL_POSES, QUICK_CYCLE } from "./poses.js";
-import { migrateV4, markV4, mobOf } from "./skins.js";
+import { migrateV4, markV4, mobOf, isPlayerShaped, animList } from "./skins.js";
 import { isCarryingHolo, dropHologram } from "./holo.js";
 
 // V3.1: only two items. Everything else lives in the editor (Baton) and its bottom bar.
 const STARTER_ITEMS = [WAND_ID, MONITOR_ID];
 
 system.run(() => {
-  world.sendMessage("§8[§bNPC Studio V3§8] §7Studio loaded — grab your baton and roll camera. §8by NoxeelMC");
+  world.sendMessage("§8[§bNPC Studio V4§8] §7Studio loaded — grab your baton and roll camera. §8by NoxeelMC");
 });
 
 startLookLoop();
@@ -105,12 +105,12 @@ safeOn(() => world.afterEvents.playerSpawn, (ev) => {
   system.runTimeout(() => {
     if (!player.isValid) return;
     try {
-      player.onScreenDisplay.setTitle("§l§bNPC STUDIO §fV3", { subtitle: "§fwelcome to §bStudio Mode", fadeInDuration: 10, stayDuration: 60, fadeOutDuration: 20 });
+      player.onScreenDisplay.setTitle("§l§bNPC STUDIO §fV4", { subtitle: "§fwelcome to §bStudio Mode", fadeInDuration: 10, stayDuration: 60, fadeOutDuration: 20 });
       player.playSound("random.levelup", { pitch: 0.8, volume: 0.6 });
     } catch {
       /* ignore */
     }
-    msg(player, "§b§l» WELCOME TO NPC STUDIO V3");
+    msg(player, "§b§l» WELCOME TO NPC STUDIO V4");
     msg(player, "§fYou're the director now. §7Tap with the §bDirector's Baton§7 to open the editor; the §bPreview Viewer§7 looks through your cameras.");
     const inv = player.getComponent("minecraft:inventory")?.container;
     if (!inv) return;
@@ -243,7 +243,7 @@ safeOn(() => world.beforeEvents.playerInteractWithEntity, (ev) => {
     }
     const sneaking = player.isSneaking;
     system.run(() => {
-      if (isInGizmo(player)) return;
+      if (isInGizmo(player) || isEditing(player)) return; // the open panel picks the NPC instead
       // V4.37 like an armor stand: tap while holding gear = it wears / holds it (Sneak + tap = the menu)
       if (!sneaking && held && !TOOL_IDS.includes(held.typeId)) return tapEquip(player, target, held);
       if (held?.typeId === STAMP_ID) return stampCopy(player, target);
@@ -287,6 +287,18 @@ safeOn(() => world.afterEvents.entityHitEntity, (ev) => {
   }
   if (target?.typeId === NPC_ID && held?.typeId === WAND_ID) {
     if (isLocked(target)) return actionbar(attacker, "§cThat NPC is locked.");
+    if (isProp(target)) return;
+    // V4.37: the quick poses are player poses. A mob steps through its own animations instead
+    if (!isPlayerShaped(target)) {
+      const own = animList(target).filter((a) => a.own);
+      if (!own.length) return actionbar(attacker, "§7Quick poses are for player NPCs. Pose this one in Pose Mode.");
+      const at = own.findIndex((a) => a.value === getAnim(target));
+      const next = own[(at + 1) % own.length];
+      pushUndo(target);
+      setAnim(target, next.value);
+      sfx(attacker, "pose");
+      return actionbar(attacker, `§7Animation: §f${next.name} §8(Display > Frame picks the moment)`);
+    }
     const idx = ((target.getDynamicProperty("npcstudio:preset_cycle") ?? -1) + 1) % QUICK_CYCLE.length;
     const name = QUICK_CYCLE[idx];
     pushUndo(target);

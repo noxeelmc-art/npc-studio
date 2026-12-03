@@ -457,7 +457,7 @@ function poseTab(player, m, npc, self) {
   m.section("tools", "Pose tools", ICON("gizmo"));
   m.toggle("Walk in Pose Mode", poseWalkOn(player), () => (setPoseWalk(player, !poseWalkOn(player)), self()));
   m.btn("Pose Mode", ICON("gizmo"), () => startGizmo(player, npc, () => openStudio(player, 1)));
-  m.btn("Pose Library", ICON("pose_preset"), () => openPoseLibrary(player, npc, self));
+  if (isPlayerShaped(npc)) m.btn("Pose Library", ICON("pose_preset"), () => openPoseLibrary(player, npc, self));
   m.btn(`Undo (${h.undo})`, ICON("undo"), () => (undo(npc), self()));
   m.btn(`Redo (${h.redo})`, ICON("redo"), () => (redo(npc), self()));
   m.btn("Mirror", ICON("mirror"), () => {

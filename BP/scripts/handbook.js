@@ -9,7 +9,39 @@ const P = (icon, title, lines) => ({ icon, title, text: lines.join("\n") });
 
 export const CHAPTERS = [
   {
-    name: "New In V3",
+    name: "New In V4",
+    icon: "gizmo",
+    pages: [
+      P("gizmo", "One Gizmo For Everything", [
+        "Pose Mode is one Blender-style gizmo for body parts, whole NPCs and FX Lab effects: look at it, then §bMove§f, §bRotate§f or §bScale§f.",
+        "It only grabs what you selected (or what you started it on), so a block prop never steals it from your NPC.",
+        "§7Symmetry, groups (all selected NPCs move together) and undo are built in."
+      ]),
+      P("sliders", "Bendable Elbows And Knees", [
+        "Player NPCs bend at the elbow and knee (Pose tab or the gizmo). Straight limbs stay one seamless piece.",
+        "§bTap a number§f: §bMotion§f = look left / right to change it, §bManual§f = type it. §bType All Numbers§f copies a tutorial exactly."
+      ]),
+      P("animate", "Animations Stand Still", [
+        "Every animation, player or mob, stands still on a frame: the §bFrame§f slider picks the moment (made for thumbnails). Turn on §bPlay§f to make it move.",
+        "Mobs have their own Minecraft animations: warden roar, wolf sit, horse rear and more. Hit a mob with the Baton to step through them."
+      ]),
+      P("equip", "Tap To Equip", [
+        "Like an armor stand: tap an NPC while holding armor, a weapon or any item and it wears / holds it. §bSneak + tap§f opens its menu.",
+        "Horses take a §bsaddle§f and §bhorse armor§f (leather to netherite), camels a saddle: tap them with it, or Display > Inventory.",
+        "§7Glint works on every item Minecraft can enchant, in any slot."
+      ]),
+      P("eye", "Modifiers (like Java)", [
+        "Display > Modifiers: hide body parts, §bGlowing§f in 16 colours, hurt flash strength, §bOpacity§f, mob variants, gravity, deactivate.",
+        "§7Holograms (floating text), crowds from one NPC, block props and particle props live in Presets > Props."
+      ]),
+      P("layers", "Clean Shots", [
+        "§bGreen screen: only NPCs§f clears the blocks around them and puts everything back after (even after save and quit).",
+        "§7NPCs and cameras never vanish at odd angles, and PC players can turn on optional keybinds in World > Controls."
+      ])
+    ]
+  },
+  {
+    name: "The Studio Panel",
     icon: "layers",
     pages: [
       P("outline", "The Studio Panel", [
@@ -30,7 +62,7 @@ export const CHAPTERS = [
         "§7Pose tab: pick the part, pick the step (Fine, Normal, Big), then Tilt, Turn, Roll and Move."
       ]),
       P("manage", "Panel: sections and columns", [
-        "One section is open at a time: tap a section name to open it, the others fold. Everything fits without scrolling.",
+        "Every section is open, like the Java editor: tap a section name to fold it, tap again to open it. The panel remembers your page.",
         "Short buttons sit two in a row. The HUD stays hidden while you work in the panel and comes back when you close it.",
         "§7/npcstudio:debug shows a grey line in chat for every menu tap (for bug reports)."
       ]),
@@ -324,7 +356,7 @@ export const CHAPTERS = [
 
 export function openHandbook(player, back) {
   sfx(player, "open");
-  const m = menu("§lNPC Studio V3 Handbook", "§7Tap a chapter to see what each feature does.");
+  const m = menu("§lNPC Studio V4 Handbook", "§7Tap a chapter to see what each feature does.");
   for (const ch of CHAPTERS) m.btn(ch.name, ICON(ch.icon), () => openChapter(player, ch, () => openHandbook(player, back)));
   if (back) m.back(back);
   m.show(player);

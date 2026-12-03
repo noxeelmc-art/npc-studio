@@ -82,7 +82,7 @@ def write_version():
     v = ".".join(map(str, json.load(open(os.path.join(ROOT, "BP", "manifest.json")))["header"]["version"]))
     with open(os.path.join(ROOT, "BP", "scripts", "version.js"), "w", encoding="utf-8") as f:
         f.write(f'// written by tools/build.py from BP/manifest.json\nexport const VERSION = "{v}";\n'
-                f'export const RELEASE = "V3"; // the public name shown in the panel (the manifest number keeps counting up)\n')
+                f'export const RELEASE = "V4"; // the public name shown in the panel (the manifest number keeps counting up)\n')
     return v
 
 
@@ -112,7 +112,7 @@ def main():
         sys.exit("validation failed")
     ver = ".".join(map(str, json.load(open(os.path.join(bp, "manifest.json")))["header"]["version"]))
     os.makedirs(DIST, exist_ok=True)
-    out = os.path.abspath(os.path.join(DIST, "NPC Studio V3.mcaddon"))  # public name; manifest keeps counting ({ver})
+    out = os.path.abspath(os.path.join(DIST, "NPC Studio V4.mcaddon"))  # public name; manifest keeps counting ({ver})
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for folder in (bp, rp, dm):
             if not os.path.isdir(folder):

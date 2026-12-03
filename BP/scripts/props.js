@@ -347,7 +347,7 @@ export function makeCrowd(player, src, v) {
         c.teleport(s.loc, { rotation: { x: 0, y: s.yaw } });
         c.nameTag = "";
         c.setDynamicProperty("npcstudio:timeline", undefined);
-        if (pool?.length) applyPose(c, expandPreset(pick(pool)));
+        if (pool?.length && !mob) applyPose(c, expandPreset(pick(pool))); // player poses: not on mobs
         if (v.size) setScale(c, srcScale * (1 + ((Math.random() * 2 - 1) * v.size) / 100));
         if (v.looks === 1) {
           if (mob?.variants) setVariant(c, Math.floor(Math.random() * mob.variants.length));

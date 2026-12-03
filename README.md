@@ -121,7 +121,7 @@ You need **Python 3** and **Pillow** (`pip install pillow`).
 ```bash
 git clone https://github.com/noxeelmc-art/npc-studio
 cd npc-studio
-python3 tools/build.py        # → dist/NPC Studio V3.mcaddon
+python3 tools/build.py        # → dist/NPC Studio V4.mcaddon
 ```
 
 `BP/` and `RP/` work as they are: copy them into Minecraft's `development_behavior_packs` and `development_resource_packs` folders to edit live.

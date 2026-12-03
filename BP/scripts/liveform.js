@@ -183,7 +183,13 @@ export function openLiveEditor(player, npc, onClose, startTab = 0, tries = 0) {
   const W = sec(2);
   const time = N(Math.round(world.getTimeOfDay() / 500) * 500);
   form.slider("Time", time, 0, 23500, { step: 500, ...W });
-  watch(time, (t) => world.setTimeOfDay(t));
+  watch(time, (t) => {
+    try {
+      world.setTimeOfDay(t);
+    } catch {
+      player.runCommand(`time set ${Math.round(t)}`); // game versions without setTimeOfDay
+    }
+  });
   const weather = N(0);
   form.dropdown("Weather", weather, items(["Clear", "Rain", "Thunder"]), W);
   watch(weather, (w) => player.dimension.runCommand(`weather ${["clear", "rain", "thunder"][w]}`));
