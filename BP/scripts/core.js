@@ -233,7 +233,7 @@ const HALF_MAX = 13; // longest label that fits half a row
 // Values start with §f: text that starts with a digit after the tag ("100%", "1.0") showed nothing
 // in game (the UI formula seems to treat it as a number)
 const V = "§f";
-const RAIL_N = 24, BAR_N = 8, ROW_N = 18; // ROW_N must match tools/make_ui.py ROWN; + button 38 = hide / show the panel; rows start at 39
+const RAIL_N = 24, BAR_N = 8, ROW_N = 22; // ROW_N must match tools/make_ui.py ROWN; + button 38 = hide / show the panel; rows start at 39
 // Body tags (the body is a global binding, so the UI can read them anywhere):
 //   §g§r  thirds grid over the free space      §x§r  panel hidden (only the › handle, grid, hint)
 const GRID_TAG = "§g§r", MINI_TAG = "§x§r", CROSS_TAG = "§t§r"; // hooks.grid: 0 off, 1 thirds, 2 cross
@@ -251,7 +251,7 @@ export function setEditorHooks(h) {
 
 // Accordion: one section open at a time per screen. The open rows fit without scrolling, so a redraw
 // (every tap closes the menu and opens a new one) never loses your place.
-const openSection = new Map(); // `${player.id}|${screen}` -> open section id ("" = all folded)
+const openSection = new Map(); // `${player.id}|${screen}` -> Set of folded section ids (all open by default)
 
 // The HUD (hotbar, touch buttons, crosshair) is hidden for as long as you stay in the editor, so it
 // doesn't flash up in the short gap between two menus. It comes back a moment after the last one closes.
@@ -605,11 +605,14 @@ export function menu(title, body) {
       for (let i = 0; i < BAR_N; i++) add(bar[i] ? bar[i].label || " " : "", bar[i]?.icon, bar[i]?.fn);
       // 38 hide the panel (see the whole view), the › handle brings it back
       add(" ", ICON("eye"), keep(() => showMini(player, again)));
-      // 39+ rows, 4 buttons each. Accordion: only the open section shows its rows.
+      // 39+ rows, 4 buttons each. V4.35 (Java style): every section is open unless you fold it; tap a
+      // header to fold / unfold just that one, the others stay as they are.
       const secIds = rows.filter((r) => r.kind === "hdr").map((r) => r.id);
       const secKey = `${player.id}|${title}|${secIds.join(",")}`;
-      const open = openSection.get(secKey) ?? secIds[0];
-      const shown = rows.filter((r) => r.kind === "hdr" || !r.sec || r.sec === open);
+      let folded = openSection.get(secKey);
+      if (!(folded instanceof Set)) openSection.set(secKey, (folded = new Set()));
+      const isOpen = (id) => !folded.has(id);
+      const shown = rows.filter((r) => r.kind === "hdr" || !r.sec || isOpen(r.sec));
       // two short buttons in a row share it (2 columns)
       const pairable = (r) => r && r.kind === "row" && r.plain !== undefined && r.plain.replace(/§./g, "").length <= HALF_MAX;
       const visible = [];
@@ -635,8 +638,8 @@ export function menu(title, body) {
       if (page > 0) row({ text: PLAIN + "Previous page", icon: ICON("back"), fn: keep(() => stay(() => (page -= 1), true)) });
       for (const r of slice) {
         if (r.kind === "hdr") {
-          const shut = r.id !== open;
-          row({ text: `${shut ? HDR_SHUT : HDR_OPEN}${r.text}`, icon: r.icon, fn: keep(() => stay(() => openSection.set(secKey, shut ? r.id : ""), true)) });
+          const shut = !isOpen(r.id);
+          row({ text: `${shut ? HDR_SHUT : HDR_OPEN}${r.text}`, icon: r.icon, fn: keep(() => stay(() => (shut ? folded.delete(r.id) : folded.add(r.id)), true)) });
         } else row({ ...r, text: r.text || PLAIN + " " });
       }
       if (page < pages - 1) row({ text: PLAIN + "Next page", icon: ICON("play"), fn: keep(() => stay(() => (page += 1), true)) });

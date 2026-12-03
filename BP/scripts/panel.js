@@ -14,7 +14,7 @@ import {
   isSneaking, setSneak, isLiving, setLiving, lookAtPlayer, flip, isOnFire, setOnFire, worldBright, setWorldBright, GAMERULES, ruleOn, setRule
 } from "./extras.js";
 import { menu, modal, msg, confirm, ICON, npcLabel, npcsNear, isLocked, setLocked, setEditorHooks, NPC_FAMILY } from "./core.js";
-import { BONES, focusUndo, getAnim, setAnim, getAnimFrame, setAnimFrame, readPose, applyPose, mirrorPose, pushUndo, undo, redo, historySize } from "./rig.js";
+import { BONES, focusUndo, getRot, setRot, getAnim, setAnim, getAnimFrame, setAnimFrame, readPose, applyPose, mirrorPose, pushUndo, undo, redo, historySize } from "./rig.js";
 import { pickSkin, setSkin, skinLabel, npcHead, headIcon, pickModel, setModel, isCustomModel, isPlayerShaped, mobOf, pickMob, setMob, animList, animLabel, partLabel } from "./skins.js";
 import { openWardrobe, openSlotMenu, getEquip, equipIcon, SLOTS } from "./wardrobe.js";
 import { openPoseEditor, openPoseLibrary, openLoopAnims, startGizmo, poseWalkOn, setPoseWalk } from "./poseEditor.js";
@@ -45,6 +45,8 @@ import {
   HURT_LEVELS, getHurtLevel, setHurtLevel, getVariant, setVariant, getOpacity, setOpacity, OPACITY
 } from "./look.js";
 import { openHologramMenu } from "./holo.js";
+import { hasGravity, setGravity } from "./extras.js";
+import { deactivateNpc, reactivateNpc, deactivatedNear } from "./studio.js";
 import { KEY_MODES, getKeyMode, setKeyMode, keysOn, deviceName } from "./input.js";
 import { openPropMenu, openParticleMenu, openCrowdMenu, openScenesMenu, openToolsMenu, openStudioRules, makeCrowd, CROWD_DEFAULTS } from "./props.js";
 
@@ -232,40 +234,32 @@ function displayTab(player, m, npc, self) {
     m.btn("Clone", ICON("clone"), () => (cloneNpc(player, npc), self()));
     return;
   }
-  // Same order as the Java editor's Display tab: Model settings, Inventory, Transform
+  // Same order and names as the Java editor's Display tab: Model Settings, Inventory, Transform,
+  // Modifiers, Duplicate (then our extras: Body Parts, Outline, More)
   const slim = isSlim(npc);
   const anim = getAnim(npc);
   const cape = getCape(npc);
   const slimTo = (v) => () => setSlim(npc, v);
-  m.section("model", "Model settings", ICON("skin"));
+  m.section("model", "Model Settings", ICON("skin"));
   const skinIdx = Number(npc.getProperty("npcstudio:skin_index") ?? 0);
   const model = !isPlayerShaped(npc); // custom 3D model or a mob: no cape, no slim arms
   const mob = mobOf(npc);
-  if (!model)
-    m.trio("Model", [
-      { text: "Classic", on: !slim, fn: slimTo(false), stay: true },
-      { text: "Slim", on: slim, fn: slimTo(true), stay: true },
-      { text: "Mob Props", fn: () => openMobToolMenu(player, self) }
-    ]);
-  m.field("Skin", model ? "-" : skinLabel(skinIdx), npcHead(npc), () =>
-    pickSkin(player, "Choose Skin", (i) => (setSkin(npc, i), self()), self),
-    model ? undefined : () => setSkin(npc, 0)
-  );
-  // Minecraft's own mobs as the NPC's body (tools/make_mobs.py), posed part by part
-  m.field("Mob", mob ? mob.name : "None", mob ? headIcon(skinIdx) : ICON("crowd"), () =>
-    pickMob(player, "Turn Into A Mob", (n) => (setMob(npc, n), self()), self),
-    mob ? () => setMob(npc, -1) : undefined
-  );
+  m.trio("Model", [
+    { text: "Steve", icon: headIcon(0), on: !model && !slim, fn: () => (model ? setMob(npc, -1) : 0, setSlim(npc, false)), stay: true },
+    { text: "Alex", icon: headIcon(1), on: !model && slim, fn: () => (model ? setMob(npc, -1) : 0, setSlim(npc, true)), stay: true },
+    { text: "Mobs", on: !!mob, fn: () => pickMob(player, "Turn Into A Mob", (n) => (setMob(npc, n), self()), self) }
+  ]);
+  if (!mob)
+    m.field("Skin", model ? "-" : skinLabel(skinIdx), npcHead(npc), () =>
+      pickSkin(player, "Choose Skin", (i) => (setSkin(npc, i), self()), self),
+      model ? undefined : () => setSkin(npc, 0)
+    );
+  else m.field("Mob", mob.name, headIcon(skinIdx), () => pickMob(player, "Turn Into A Mob", (n) => (setMob(npc, n), self()), self), () => setMob(npc, -1));
   // Java's mob variants: Minecraft's other textures for the same mob (wolf types, horse colours...)
   if (mob?.variants) {
     const n = mob.variants.length, v = Math.min(getVariant(npc), n - 1);
     m.cycle("Variant", mob.variants[v], (d) => setVariant(npc, (v + d + n) % n));
   }
-  // custom 3D models from the player's own pack (Pack Builder website > Models)
-  m.field("3D model", isCustomModel(npc) ? skinLabel(skinIdx) : "None", isCustomModel(npc) ? headIcon(skinIdx) : ICON("prop"), () =>
-    pickModel(player, (n) => (setModel(npc, n), self()), self),
-    isCustomModel(npc) ? () => setModel(npc, 0) : undefined
-  );
   if (!model) m.field("Cloak", capeLabel(cape), cape ? capeIcon(cape) : ICON("cape"), () => pickCape(player, npc, self), cape ? () => setCape(npc, 0) : undefined);
   m.field("Nametag", npc.getDynamicProperty("npcstudio:real_name") !== undefined ? "Hidden" : npcLabel(npc), ICON("nametag"), () => openNameTag(player, npc, self));
   m.toggle("Sneak", isSneaking(npc), () => (setSneak(npc, !isSneaking(npc)), self()));
@@ -275,8 +269,13 @@ function displayTab(player, m, npc, self) {
   const own = animList(npc).find((a) => a.value === anim && a.own);
   if (own) {
     const frames = Math.max(1, Math.round(own.len * 20));
-    m.slider("Freeze at frame", Math.min(getAnimFrame(npc), frames), { min: 0, max: frames, step: 1 }, (v) => setAnimFrame(npc, v));
+    m.slider("Frame", Math.min(getAnimFrame(npc), frames), { min: 0, max: frames, step: 1 }, (v) => setAnimFrame(npc, v));
   }
+  // custom 3D models from the player's own pack (Pack Builder website > Models)
+  m.field("Custom", isCustomModel(npc) ? skinLabel(skinIdx) : "None", isCustomModel(npc) ? headIcon(skinIdx) : ICON("prop"), () =>
+    pickModel(player, (n) => (setModel(npc, n), self()), self),
+    isCustomModel(npc) ? () => setModel(npc, 0) : undefined
+  );
 
   m.section("inv", "Inventory", ICON("equip"));
   const slot = (def) => ({ label: def.key, icon: equipIcon(npc, def.key), on: !!getEquip(npc, def.key), fn: () => openSlotMenu(player, npc, def.key, self) });
@@ -288,39 +287,43 @@ function displayTab(player, m, npc, self) {
   m.section("tr", "Transform", ICON("move"));
   const at = npc.location;
   const move = () => openMoveMenu(player, npc, self);
-  m.trio("Position", [at.x, at.y, at.z].map((v) => ({ text: (Math.round(v * 10) / 10).toFixed(1), fn: move })));
+  m.trio("Position", [at.x, at.y, at.z].map((v) => ({ text: (Math.round(v * 100) / 100).toFixed(2), fn: move })));
   transformRows(m, npc);
-  m.trio("Look", [
-    { text: "At me", fn: () => lookAtPlayer(npc, player), stay: true },
-    { text: "Head", on: isLooking(npc), fn: () => setLookAtPlayers(npc, !isLooking(npc)), stay: true },
+  m.trio("Look At", [
+    { text: "Look At", fn: () => lookAtPlayer(npc, player), stay: true },
+    { text: "Head Look", on: isLooking(npc), fn: () => setLookAtPlayers(npc, !isLooking(npc)), stay: true },
     { text: "Flip", fn: () => flip(npc), stay: true }
   ]);
 
-  m.section("fx", "Effects", ICON("bright"));
-  m.toggle("NPC Bright", isBright(npc), () => (setBright(npc, !isBright(npc)), self()));
-  m.toggle("On Fire", isOnFire(npc), () => (setOnFire(npc, !isOnFire(npc)), self()));
-  m.toggle("Hurt Flash", isHurt(npc), () => (setHurt(npc, !isHurt(npc)), self()));
-  if (isHurt(npc)) m.cycle("Flash strength", HURT_LEVELS[getHurtLevel(npc)], (d) => setHurtLevel(npc, (getHurtLevel(npc) + d + 4) % 4));
-  m.toggle("Frozen", isFrozen(npc), () => (setFrozen(npc, !isFrozen(npc)), self()));
+  m.section("fx", "Modifiers", ICON("tools"));
   // Java's Opacity: see-through NPC (held items and armor stay solid)
   m.cycle("Opacity", `${OPACITY[getOpacity(npc)]}%`, (d) => setOpacity(npc, (getOpacity(npc) + d + 4) % 4));
+  m.toggle("Hit Overlay", isHurt(npc), () => (setHurt(npc, !isHurt(npc)), self()));
+  if (isHurt(npc)) m.cycle("Strength", HURT_LEVELS[getHurtLevel(npc)], (d) => setHurtLevel(npc, (getHurtLevel(npc) + d + 4) % 4));
   if (!model) {
     // Java's Glowing: the outline in a team colour, for everyone, also while filming
     m.toggle("Glowing", isGlowing(npc), () => (setGlowing(npc, !isGlowing(npc)), self()));
-    if (isGlowing(npc)) m.cycle("Glow colour", glowLabel(getGlowColor(npc)), (d) => setGlowColor(npc, getGlowColor(npc) + d));
+    if (isGlowing(npc)) m.cycle("Glow Colour", glowLabel(getGlowColor(npc)), (d) => setGlowColor(npc, getGlowColor(npc) + d));
+  }
+  m.toggle("On Fire", isOnFire(npc), () => (setOnFire(npc, !isOnFire(npc)), self()));
+  m.toggle("Frozen", isFrozen(npc), () => (setFrozen(npc, !isFrozen(npc)), self()));
+  m.toggle("Bright", isBright(npc), () => (setBright(npc, !isBright(npc)), self()));
+  m.toggle("Gravity", hasGravity(npc), () => (setGravity(npc, !hasGravity(npc)), self()));
+  m.trio("Visibility", [{ text: "Deactivate NPC", fn: () => (deactivateNpc(npc), msg(player, "§7NPC deactivated (gone from the scene). Bring it back in Presets > Deactivated."), openStudio(player, 0)) }]);
+  if (!model) {
     // Java's hidden parts / "invisible, keep gear": armor, items and the cloak stay
-    m.section("parts", "Body parts", ICON("eye"));
+    m.section("parts", "Body Parts", ICON("eye"));
     m.toggle("Invisible (keep gear)", isBodyInvisible(npc), () => (setBodyInvisible(npc, !isBodyInvisible(npc)), self()));
     PARTS.forEach((p, i) => m.toggle(`Show ${p.label}`, !isPartHidden(npc, i), () => (setPartHidden(npc, i, !isPartHidden(npc, i)), self())));
   }
+
+  duplicateRows(player, m, npc);
 
   const look = getOutlineLook();
   m.section("ol", "Outline", ICON("outline"));
   m.toggle("Show outline", !areOutlinesHidden(), () => (setOutlinesHidden(!areOutlinesHidden()), self()));
   m.choices("Thickness", THICKNESS, look.thick, (i) => setOutlineLook({ thick: i }));
   m.choices("Style", OUTLINE_STYLES, look.style, (i) => setOutlineLook({ style: i }));
-
-  duplicateRows(player, m, npc);
 
   m.section("more", "More", ICON("manage"));
   m.btn("Animator", ICON("record"), () => openAnimator(player, npc, self));
@@ -353,7 +356,7 @@ function duplicateRows(player, m, npc) {
   m.slider("Noise: size", o.size, { min: 0, max: 30, step: 1, unit: "%" }, (v) => (o.size = v));
   m.cycle("Poses", POSE_MIX[o.poses], (d) => (o.poses = (o.poses + d + POSE_MIX.length) % POSE_MIX.length));
   const mob = mobOf(npc);
-  m.cycle("Looks", o.looks ? (mob?.variants ? "Random variants" : "Random skins") : "Same look", () => (o.looks = o.looks ? 0 : 1));
+  m.choices("Source", ["Primary", mob?.variants ? "Variants" : "Random Skins"], o.looks ? 1 : 0, (i) => (o.looks = i));
   m.toggle("Ground Snap", o.ground, () => ((o.ground = !o.ground), openStudio(player, 0)));
   m.toggle("No Inside Blocks", o.free, () => ((o.free = !o.free), openStudio(player, 0)));
   m.toggle("Avoid Water & Lava", o.dry, () => ((o.dry = !o.dry), openStudio(player, 0)));
@@ -418,7 +421,17 @@ function poseTab(player, m, npc, self) {
     if (shaped && pi >= 0) items.push({ text: isPartHidden(npc, pi) ? "Hidden" : "Shown", on: !isPartHidden(npc, pi), fn: () => setPartHidden(npc, pi, !isPartHidden(npc, pi)), stay: true });
     m.trio(partLabel(npc, b.key, b.label), items);
   }
-  poseRows(m, player, npc, false); // same section: pick a part above, its sliders right below (like Java)
+  m.section("ptr", "Transform", ICON("sliders"));
+  m.trio(" ", [
+    { text: "Mirror", fn: () => (pushUndo(npc), applyPose(npc, mirrorPose(readPose(npc)))), stay: true },
+    { text: "Invert", fn: () => {
+      // Java's Invert: the selected part turns the opposite way
+      const k = getPoseBone(player);
+      pushUndo(npc);
+      setRot(npc, k, /** @type {[number, number, number]} */ (getRot(npc, k).map((v) => -v)));
+    }, stay: true }
+  ]);
+  poseRows(m, player, npc, false); // pick a part in the outliner, its sliders right below (like Java)
   m.btn("Reset This Part", ICON("clear_x"), () => (resetPart(player, npc), self()));
   m.section("tools", "Pose tools", ICON("gizmo"));
   m.toggle("Walk in Pose Mode", poseWalkOn(player), () => (setPoseWalk(player, !poseWalkOn(player)), self()));
@@ -462,6 +475,11 @@ function presetsTab(player, m, npc, self) {
   m.btn("Block Props", ICON("prop"), () => openPropMenu(player, self));
   m.btn("FX Lab", ICON("fxlab"), () => openFxMenu(player, self));
   m.btn("Holograms", ICON("holo"), () => openHologramMenu(player, self));
+  const off = deactivatedNear(player);
+  if (off.length) {
+    m.section("deact", `Deactivated (${off.length})`, ICON("eye"));
+    for (const n of off.slice(0, 12)) m.btn(`Bring Back ${npcLabel(n)}`, npcHead(n), () => (reactivateNpc(n), self()));
+  }
   m.btn("Particles", ICON("particle"), () => openParticleMenu(player, self));
   m.btn("Mob Props", "textures/items/npcstudio_mob_tool", () => openMobToolMenu(player, self));
   m.section("tools", "Tools", ICON("tools"));

@@ -106,6 +106,50 @@ system.runTimeout(() => {
   }
 }, 40);
 
+// ---------- Gravity (Java's Modifiers > Gravity): the NPC falls to the ground and stays on it ----------
+const GRAV_KEY = "npcstudio:gravity";
+const falling = new Map(); // npc.id -> npc
+export const hasGravity = (npc) => !!npc.getDynamicProperty(GRAV_KEY);
+export function setGravity(npc, on) {
+  npc.setDynamicProperty(GRAV_KEY, on ? true : undefined);
+  if (on) falling.set(npc.id, npc);
+  else falling.delete(npc.id);
+}
+function groundBelow(npc) {
+  try {
+    const l = npc.location;
+    const hit = npc.dimension.getBlockFromRay({ x: l.x, y: l.y + 0.05, z: l.z }, { x: 0, y: -1, z: 0 }, { maxDistance: 64, includeLiquidBlocks: true, includePassableBlocks: false });
+    return hit ? Number(hit.block.y ?? hit.block.location?.y) + 1 : undefined;
+  } catch {
+    return undefined;
+  }
+}
+system.runInterval(() => {
+  for (const [id, npc] of falling) {
+    if (!npc.isValid) {
+      falling.delete(id);
+      continue;
+    }
+    const g = groundBelow(npc);
+    const l = npc.location;
+    if (g === undefined || l.y - g < 0.02 || npc.getDynamicProperty("npcstudio:hidden_at") !== undefined) continue;
+    try {
+      npc.teleport({ x: l.x, y: Math.max(g, l.y - 0.8), z: l.z }, { rotation: npc.getRotation() }); // falls ~16 blocks a second
+    } catch {
+      /* ignore */
+    }
+  }
+}, 1);
+system.runTimeout(() => {
+  for (const d of ["overworld", "nether", "the_end"]) {
+    try {
+      for (const n of world.getDimension(d).getEntities({ families: [NPC_FAMILY] })) if (hasGravity(n)) falling.set(n.id, n);
+    } catch {
+      /* ignore */
+    }
+  }
+}, 45);
+
 // ---------- World Bright: everything fully lit for you (night vision, no particles) ----------
 export function worldBright(player) {
   try {

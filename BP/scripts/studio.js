@@ -394,6 +394,36 @@ export function setNpcsHidden(player, on) {
   }
 }
 
+// ---------- Deactivate NPC (Java's Visibility > Deactivate NPC): one NPC leaves the scene until you bring it back ----------
+const DEACT_KEY = "npcstudio:deactivated_at";
+export function deactivateNpc(npc) {
+  if (!npc?.isValid || npc.getDynamicProperty(DEACT_KEY) !== undefined) return;
+  const l = npc.location, r = npc.getRotation();
+  setJson(npc, DEACT_KEY, { x: l.x, y: l.y, z: l.z, ry: r.y });
+  try {
+    npc.teleport({ x: l.x, y: Math.min(l.y + 240, 318), z: l.z }); // same chunk, far out of sight
+  } catch {
+    npc.setDynamicProperty(DEACT_KEY, undefined);
+  }
+}
+export function reactivateNpc(npc) {
+  const at = getJson(npc, DEACT_KEY, undefined);
+  if (!at) return;
+  try {
+    npc.teleport({ x: at.x, y: at.y, z: at.z }, { rotation: { x: 0, y: at.ry } });
+  } catch {
+    /* ignore */
+  }
+  npc.setDynamicProperty(DEACT_KEY, undefined);
+}
+export function deactivatedNear(player) {
+  try {
+    return player.dimension.getEntities({ families: [NPC_FAMILY], location: player.location, maxDistance: 400 }).filter((n) => n.getDynamicProperty(DEACT_KEY) !== undefined);
+  } catch {
+    return [];
+  }
+}
+
 function showAllHidden(dimension) {
   for (const n of dimension.getEntities({ families: [NPC_FAMILY] })) {
     const at = getJson(n, HIDE_KEY, undefined);
