@@ -273,6 +273,34 @@ def patch_render_controllers():
         Image.new("RGBA", (4, 4), c + (255,)).save(P("RP", "textures", "entity", "npcstudio", f"glow{i}.png"))
 
 
+# ---------- 5. never cut off on screen ----------
+# Minecraft skips drawing an entity when its "visible bounds" box is off screen. The old 6 x 6 box was too
+# small for a posed / moved / scaled NPC (and 3 x 3 for a camera), so they vanished at some angles.
+BOUNDS = {"npcstudio_player": (14, 14, 5), "npcstudio_outline": (14, 14, 5), "npcstudio_silhouette": (14, 14, 5),
+          "npcstudio_prop": (14, 14, 5), "npcstudio_cape": (14, 14, 5), "npcstudio_mobs": (16, 16, 5),
+          "npcstudio_camera": (8, 8, 1), "npcstudio_fx": (10, 10, 1.5), "npcstudio_gizmo": (10, 10, 1)}
+
+
+def patch_bounds():
+    n = 0
+    folder = P("RP", "models", "entity")
+    for fn in sorted(os.listdir(folder)):
+        key = fn.replace(".geo.json", "")
+        b = BOUNDS.get(key) or ((14, 14, 5) if key.startswith("npcstudio_custom_model") else None)
+        if not b:
+            continue
+        path = os.path.join(folder, fn)
+        d = load(path)
+        for g in d["minecraft:geometry"]:
+            de = g["description"]
+            de["visible_bounds_width"] = max(de.get("visible_bounds_width", 0), b[0])
+            de["visible_bounds_height"] = max(de.get("visible_bounds_height", 0), b[1])
+            de["visible_bounds_offset"] = [0, b[2], 0]
+            n += 1
+        save(path, d)
+    return n
+
+
 def check_no_slim_left():
     left = []
     for top in ("RP", "BP"):
@@ -290,6 +318,7 @@ def main():
     m = patch_models()
     patch_freepose()
     patch_render_controllers()
+    patch_bounds()
     left = check_no_slim_left()
     if left:
         raise SystemExit("still reading the old slim / locked properties: " + ", ".join(left))

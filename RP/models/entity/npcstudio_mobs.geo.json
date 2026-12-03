@@ -6,11 +6,11 @@
     "identifier": "geometry.npcstudio.mob.zombie",
     "texture_width": 64,
     "texture_height": 32,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -239,11 +239,11 @@
     "identifier": "geometry.npcstudio.mob.husk",
     "texture_width": 64,
     "texture_height": 32,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -472,11 +472,11 @@
     "identifier": "geometry.npcstudio.mob.drowned",
     "texture_width": 64,
     "texture_height": 64,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -867,11 +867,11 @@
     "identifier": "geometry.npcstudio.mob.skeleton",
     "texture_width": 64,
     "texture_height": 32,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -1100,11 +1100,11 @@
     "identifier": "geometry.npcstudio.mob.wither_skeleton",
     "texture_width": 64,
     "texture_height": 32,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -1333,11 +1333,11 @@
     "identifier": "geometry.npcstudio.mob.enderman",
     "texture_width": 64,
     "texture_height": 32,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -1567,11 +1567,11 @@
     "identifier": "geometry.npcstudio.mob.creeper",
     "texture_width": 64,
     "texture_height": 32,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -1762,11 +1762,11 @@
     "identifier": "geometry.npcstudio.mob.wandering_trader",
     "texture_width": 64,
     "texture_height": 64,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -2024,11 +2024,11 @@
     "identifier": "geometry.npcstudio.mob.witch",
     "texture_width": 64,
     "texture_height": 128,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -2393,11 +2393,11 @@
     "identifier": "geometry.npcstudio.mob.pillager",
     "texture_width": 64,
     "texture_height": 64,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -2668,11 +2668,11 @@
     "identifier": "geometry.npcstudio.mob.vindicator",
     "texture_width": 64,
     "texture_height": 64,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -2927,11 +2927,11 @@
     "identifier": "geometry.npcstudio.mob.evoker",
     "texture_width": 64,
     "texture_height": 64,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -3191,11 +3191,11 @@
     "identifier": "geometry.npcstudio.mob.piglin",
     "texture_width": 64,
     "texture_height": 64,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -3614,11 +3614,11 @@
     "identifier": "geometry.npcstudio.mob.piglin_brute",
     "texture_width": 64,
     "texture_height": 64,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -4037,11 +4037,11 @@
     "identifier": "geometry.npcstudio.mob.zombified_piglin",
     "texture_width": 64,
     "texture_height": 64,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -4460,11 +4460,11 @@
     "identifier": "geometry.npcstudio.mob.vex",
     "texture_width": 32,
     "texture_height": 32,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -4693,11 +4693,11 @@
     "identifier": "geometry.npcstudio.mob.iron_golem",
     "texture_width": 128,
     "texture_height": 128,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -4934,11 +4934,11 @@
     "identifier": "geometry.npcstudio.mob.warden",
     "texture_width": 128,
     "texture_height": 128,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -5247,11 +5247,11 @@
     "identifier": "geometry.npcstudio.mob.allay",
     "texture_width": 32,
     "texture_height": 32,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -5505,11 +5505,11 @@
     "identifier": "geometry.npcstudio.mob.cow",
     "texture_width": 64,
     "texture_height": 64,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -5809,11 +5809,11 @@
     "identifier": "geometry.npcstudio.mob.mooshroom",
     "texture_width": 64,
     "texture_height": 64,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -6104,11 +6104,11 @@
     "identifier": "geometry.npcstudio.mob.pig",
     "texture_width": 64,
     "texture_height": 64,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -6367,11 +6367,11 @@
     "identifier": "geometry.npcstudio.mob.wolf",
     "texture_width": 64,
     "texture_height": 32,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -6678,11 +6678,11 @@
     "identifier": "geometry.npcstudio.mob.fox",
     "texture_width": 64,
     "texture_height": 32,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -6989,11 +6989,11 @@
     "identifier": "geometry.npcstudio.mob.horse",
     "texture_width": 64,
     "texture_height": 64,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -7403,11 +7403,11 @@
     "identifier": "geometry.npcstudio.mob.camel",
     "texture_width": 128,
     "texture_height": 128,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -7813,11 +7813,11 @@
     "identifier": "geometry.npcstudio.mob.spider",
     "texture_width": 64,
     "texture_height": 32,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -8187,11 +8187,11 @@
     "identifier": "geometry.npcstudio.mob.axolotl",
     "texture_width": 64,
     "texture_height": 64,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -8547,11 +8547,11 @@
     "identifier": "geometry.npcstudio.mob.frog",
     "texture_width": 48,
     "texture_height": 48,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },

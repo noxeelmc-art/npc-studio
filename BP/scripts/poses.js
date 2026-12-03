@@ -15,7 +15,9 @@ export const POSE_CATEGORIES = [
       "Relaxed": { head: [5], right_arm: [0, 0, 6], left_arm: [0, 0, -6] },
       "Walking": { right_arm: [-25], left_arm: [25], right_leg: [25], left_leg: [-25] },
       "Running": { head: [-10], body: [15], right_arm: [-60, 0, 5], left_arm: [55, 0, -5], right_leg: [50], left_leg: [-50] },
-      "Sneaking": { head: [-20], body: [30], right_arm: [-10, 0, 5], left_arm: [-10, 0, -5], right_leg: [-10], left_leg: [-10], root: [0, 0, 0, 0, -3, 0] },
+      // Minecraft's own player crouch (animation.player.sneaking): the whole body leans 28 degrees, the legs
+      // turn back to stand straight, arms 5.7, body 2 px and head 1 px lower; the head keeps looking ahead
+      "Sneaking": { head: [-28, 0, 0, 0, -1, 0], body: [0, 0, 0, 0, -2, 0], right_arm: [-5.7], left_arm: [-5.7], right_leg: [-28, 0.1, 0.1], left_leg: [-28, -0.1, -0.1], root: [28, 0, 0, 0, 1.25, 9] },
       "T-Pose": { right_arm: [0, 0, 90], left_arm: [0, 0, -90] },
       "Arms Crossed": { right_arm: [-65, 40, 0], left_arm: [-65, -40, 0] },
       "Hands on Hips": { right_arm: [-20, -30, 30], left_arm: [-20, 30, -30] },

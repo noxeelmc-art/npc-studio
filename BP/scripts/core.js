@@ -2,13 +2,43 @@
  * NPC Studio — core.js (shared constants + helpers)
  * Copyright (c) 2026 NoxeelMC.
  */
-import { world, system, InputPermissionCategory, HudVisibility } from "@minecraft/server";
+import { world, system, InputPermissionCategory, HudVisibility, Entity } from "@minecraft/server";
 import { ActionFormData, ModalFormData, MessageFormData } from "@minecraft/server-ui";
 import * as ui from "@minecraft/server-ui";
 import { keysOn, keys } from "./input.js";
 
 export const NPC_ID = "npcstudio:npc";
 export const NPC_FAMILY = "npcstudio_npc";
+
+// ---------- entity properties read back right after they change ----------
+// Minecraft applies setProperty on the NEXT tick: reading it in the same tick still gives the old value.
+// The panel redraws at once after a tap, so a checkbox could show the old state, and two changes to the
+// same packed property in one tick (look, flags) could undo each other. Every add-on read now sees the
+// value it just wrote, until the game has caught up.
+const pendingProps = new Map(); // `${entity.id}|${key}` -> { v, t }
+try {
+  const realSet = Entity.prototype.setProperty;
+  const realGet = Entity.prototype.getProperty;
+  Entity.prototype.setProperty = function (key, value) {
+    realSet.call(this, key, value);
+    pendingProps.set(`${this.id}|${key}`, { v: value, t: system.currentTick });
+  };
+  Entity.prototype.getProperty = function (key) {
+    const k = `${this.id}|${key}`;
+    const p = pendingProps.get(k);
+    if (p) {
+      if (system.currentTick - p.t <= 2) return p.v;
+      pendingProps.delete(k);
+    }
+    return realGet.call(this, key);
+  };
+  system.runInterval(() => {
+    const now = system.currentTick;
+    for (const [k, p] of pendingProps) if (now - p.t > 2) pendingProps.delete(k);
+  }, 40);
+} catch (e) {
+  console.warn(`[NPC Studio] property cache off: ${e}`);
+}
 export const WAND_ID = "npcstudio:wand";
 export const CAMERA_ID = "npcstudio:camera_marker";
 export const CAMERA_TOOL_ID = "npcstudio:camera_tool";
@@ -251,6 +281,7 @@ export function setEditorHooks(h) {
 
 // Accordion: one section open at a time per screen. The open rows fit without scrolling, so a redraw
 // (every tap closes the menu and opens a new one) never loses your place.
+const pageMem = new Map(); // `${player.id}|${screen}|${sections}` -> page shown last
 const openSection = new Map(); // `${player.id}|${screen}` -> Set of folded section ids (all open by default)
 
 // The HUD (hotbar, touch buttons, crosshair) is hidden for as long as you stay in the editor, so it
@@ -476,7 +507,7 @@ export function menu(title, body) {
   const rows = []; // {kind, text, icon, fn, sec, a, b, c}
   let section = null;
   let ownTabs = null;
-  let page = 0;
+  let page = -1; // -1 = the page this screen was last on
   let redraw = null;
   let leave = null;
   const api = {
@@ -627,7 +658,10 @@ export function menu(title, body) {
       }
       const per = ROW_N - 2;
       const pages = Math.max(1, Math.ceil(visible.length / per));
-      page = Math.min(page, pages - 1);
+      // V4.36: a tap redraws the panel; it comes back on the page you were on (not page 1)
+      if (page === -1) page = pageMem.get(secKey) ?? 0;
+      page = Math.max(0, Math.min(page, pages - 1));
+      pageMem.set(secKey, page);
       const slice = visible.slice(page * per, page * per + per);
       const row = (r) => {
         slot(r);
@@ -635,14 +669,14 @@ export function menu(title, body) {
         slot(r.b);
         slot(r.c);
       };
-      if (page > 0) row({ text: PLAIN + "Previous page", icon: ICON("back"), fn: keep(() => stay(() => (page -= 1), true)) });
+      if (page > 0) row({ text: PLAIN + "Previous page", icon: ICON("back"), fn: keep(() => stay(() => pageMem.set(secKey, (page -= 1)), true)) });
       for (const r of slice) {
         if (r.kind === "hdr") {
           const shut = !isOpen(r.id);
           row({ text: `${shut ? HDR_SHUT : HDR_OPEN}${r.text}`, icon: r.icon, fn: keep(() => stay(() => (shut ? folded.delete(r.id) : folded.add(r.id)), true)) });
         } else row({ ...r, text: r.text || PLAIN + " " });
       }
-      if (page < pages - 1) row({ text: PLAIN + "Next page", icon: ICON("play"), fn: keep(() => stay(() => (page += 1), true)) });
+      if (page < pages - 1) row({ text: PLAIN + "Next page", icon: ICON("play"), fn: keep(() => stay(() => pageMem.set(secKey, (page += 1)), true)) });
       editorLock(player, true);
       return showWithRetry(form, player)
         .then((res) => {

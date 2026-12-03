@@ -4,7 +4,7 @@
     "name": "NPC Studio V3 [BP]",
     "description": "\u00a7bPose, dress and film NPCs and mobs like a real studio.\u00a7r\n\u00a77Studio panel, Pose Mode, Live Editor, 29 posable mobs, cameras and 58 capes. Turn on the NPC Studio V3 resource pack too.\n\u00a7fBy NoxeelMC \u00a77\u00b7 youtube.com/@NoxeelMC",
     "uuid": "1488081f-6f97-490a-a9cb-9478a510a6ad",
-    "version": [4, 35, 0],
+    "version": [4, 36, 0],
     "min_engine_version": [
       1,
       21,
@@ -15,14 +15,14 @@
     {
       "type": "data",
       "uuid": "dd0b0aec-7396-409a-85a1-e599e44dd8a5",
-      "version": [4, 35, 0]
+      "version": [4, 36, 0]
     },
     {
       "type": "script",
       "language": "javascript",
       "uuid": "e6977775-dfcb-47af-ab45-6a2d7aff4aca",
       "entry": "scripts/main.js",
-      "version": [4, 35, 0]
+      "version": [4, 36, 0]
     }
   ],
   "dependencies": [
@@ -36,7 +36,7 @@
     },
     {
       "uuid": "b82d7e2a-8ee9-4d8a-a24e-eabd0e1de294",
-      "version": [4, 35, 0]
+      "version": [4, 36, 0]
     }
   ]
 }

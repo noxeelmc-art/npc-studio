@@ -4,11 +4,11 @@
   {
    "description": {
     "identifier": "geometry.npcstudio.player",
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ],
     "texture_width": 64,
@@ -817,11 +817,11 @@
   {
    "description": {
     "identifier": "geometry.npcstudio.player_slim",
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ],
     "texture_width": 64,

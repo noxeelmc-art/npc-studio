@@ -6,11 +6,11 @@
     "identifier": "geometry.npcstudio.sil_0_t0",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -319,11 +319,11 @@
     "identifier": "geometry.npcstudio.sil_0_t1",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -632,11 +632,11 @@
     "identifier": "geometry.npcstudio.sil_0_t2",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -945,11 +945,11 @@
     "identifier": "geometry.npcstudio.sil_0_t3",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -1258,11 +1258,11 @@
     "identifier": "geometry.npcstudio.sil_0_armor",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -1571,11 +1571,11 @@
     "identifier": "geometry.npcstudio.sil_0_slim_t0",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -1884,11 +1884,11 @@
     "identifier": "geometry.npcstudio.sil_0_slim_t1",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -2197,11 +2197,11 @@
     "identifier": "geometry.npcstudio.sil_0_slim_t2",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -2510,11 +2510,11 @@
     "identifier": "geometry.npcstudio.sil_0_slim_t3",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -2823,11 +2823,11 @@
     "identifier": "geometry.npcstudio.sil_0_slim_armor",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -3136,11 +3136,11 @@
     "identifier": "geometry.npcstudio.sil_1_t0",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -3449,11 +3449,11 @@
     "identifier": "geometry.npcstudio.sil_1_t1",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -3762,11 +3762,11 @@
     "identifier": "geometry.npcstudio.sil_1_t2",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -4075,11 +4075,11 @@
     "identifier": "geometry.npcstudio.sil_1_t3",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -4388,11 +4388,11 @@
     "identifier": "geometry.npcstudio.sil_1_armor",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -4701,11 +4701,11 @@
     "identifier": "geometry.npcstudio.sil_1_slim_t0",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -5014,11 +5014,11 @@
     "identifier": "geometry.npcstudio.sil_1_slim_t1",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -5327,11 +5327,11 @@
     "identifier": "geometry.npcstudio.sil_1_slim_t2",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -5640,11 +5640,11 @@
     "identifier": "geometry.npcstudio.sil_1_slim_t3",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -5953,11 +5953,11 @@
     "identifier": "geometry.npcstudio.sil_1_slim_armor",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -6266,11 +6266,11 @@
     "identifier": "geometry.npcstudio.sil_2_t0",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -6579,11 +6579,11 @@
     "identifier": "geometry.npcstudio.sil_2_t1",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -6892,11 +6892,11 @@
     "identifier": "geometry.npcstudio.sil_2_t2",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -7205,11 +7205,11 @@
     "identifier": "geometry.npcstudio.sil_2_t3",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -7518,11 +7518,11 @@
     "identifier": "geometry.npcstudio.sil_2_armor",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -7831,11 +7831,11 @@
     "identifier": "geometry.npcstudio.sil_2_slim_t0",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -8144,11 +8144,11 @@
     "identifier": "geometry.npcstudio.sil_2_slim_t1",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -8457,11 +8457,11 @@
     "identifier": "geometry.npcstudio.sil_2_slim_t2",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -8770,11 +8770,11 @@
     "identifier": "geometry.npcstudio.sil_2_slim_t3",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },
@@ -9083,11 +9083,11 @@
     "identifier": "geometry.npcstudio.sil_2_slim_armor",
     "texture_width": 4,
     "texture_height": 4,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },

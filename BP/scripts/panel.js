@@ -244,11 +244,14 @@ function displayTab(player, m, npc, self) {
   const skinIdx = Number(npc.getProperty("npcstudio:skin_index") ?? 0);
   const model = !isPlayerShaped(npc); // custom 3D model or a mob: no cape, no slim arms
   const mob = mobOf(npc);
+  // Java's Model row: the Steve / Alex faces (picture only, no name over it) and Mobs
   m.trio("Model", [
-    { text: "Steve", icon: headIcon(0), on: !model && !slim, fn: () => (model ? setMob(npc, -1) : 0, setSlim(npc, false)), stay: true },
-    { text: "Alex", icon: headIcon(1), on: !model && slim, fn: () => (model ? setMob(npc, -1) : 0, setSlim(npc, true)), stay: true },
+    { text: " ", icon: headIcon(0), on: !model && !slim, fn: () => (model ? setMob(npc, -1) : 0, setSlim(npc, false)), stay: true },
+    { text: " ", icon: headIcon(1), on: !model && slim, fn: () => (model ? setMob(npc, -1) : 0, setSlim(npc, true)), stay: true },
     { text: "Mobs", on: !!mob, fn: () => pickMob(player, "Turn Into A Mob", (n) => (setMob(npc, n), self()), self) }
   ]);
+  // a mob gets its own panel: only what a mob can do (no skin, cloak, sneak, body parts, outline)
+  const biped = !mob || mob.parts?.right_arm === "Right arm";
   if (!mob)
     m.field("Skin", model ? "-" : skinLabel(skinIdx), npcHead(npc), () =>
       pickSkin(player, "Choose Skin", (i) => (setSkin(npc, i), self()), self),
@@ -262,7 +265,7 @@ function displayTab(player, m, npc, self) {
   }
   if (!model) m.field("Cloak", capeLabel(cape), cape ? capeIcon(cape) : ICON("cape"), () => pickCape(player, npc, self), cape ? () => setCape(npc, 0) : undefined);
   m.field("Nametag", npc.getDynamicProperty("npcstudio:real_name") !== undefined ? "Hidden" : npcLabel(npc), ICON("nametag"), () => openNameTag(player, npc, self));
-  m.toggle("Sneak", isSneaking(npc), () => (setSneak(npc, !isSneaking(npc)), self()));
+  if (!model) m.toggle("Sneak", isSneaking(npc), () => (setSneak(npc, !isSneaking(npc)), self()));
   m.toggle("Living", isLiving(npc), () => (setLiving(npc, !isLiving(npc)), self()));
   m.field("Animation", animLabel(npc, anim), ICON("animate"), () => openLoopAnims(player, npc, self), anim ? () => setAnim(npc, 0) : undefined);
   // Java's frame slider: freeze a mob's own animation on any frame (0 = keep playing)
@@ -272,17 +275,20 @@ function displayTab(player, m, npc, self) {
     m.slider("Frame", Math.min(getAnimFrame(npc), frames), { min: 0, max: frames, step: 1 }, (v) => setAnimFrame(npc, v));
   }
   // custom 3D models from the player's own pack (Pack Builder website > Models)
-  m.field("Custom", isCustomModel(npc) ? skinLabel(skinIdx) : "None", isCustomModel(npc) ? headIcon(skinIdx) : ICON("prop"), () =>
+  if (!mob) m.field("Custom", isCustomModel(npc) ? skinLabel(skinIdx) : "None", isCustomModel(npc) ? headIcon(skinIdx) : ICON("prop"), () =>
     pickModel(player, (n) => (setModel(npc, n), self()), self),
     isCustomModel(npc) ? () => setModel(npc, 0) : undefined
   );
 
-  m.section("inv", "Inventory", ICON("equip"));
-  const slot = (def) => ({ label: def.key, icon: equipIcon(npc, def.key), on: !!getEquip(npc, def.key), fn: () => openSlotMenu(player, npc, def.key, self) });
-  m.tiles(SLOTS.map(slot), "Slots");
-  itemStateRow(m, npc); // bow pull, crossbow charge, trident raise, shield block...
-  m.btn("Wardrobe", ICON("equip"), () => openWardrobe(player, npc, self));
-  m.btn("Trim Studio", ICON("trim"), () => trimPage(player, npc, self));
+  if (biped) {
+    // animals can't hold or wear anything: no Inventory for them
+    m.section("inv", "Inventory", ICON("equip"));
+    const slot = (def) => ({ label: def.key, icon: equipIcon(npc, def.key), on: !!getEquip(npc, def.key), fn: () => openSlotMenu(player, npc, def.key, self) });
+    m.tiles(SLOTS.map(slot), "Slots");
+    itemStateRow(m, npc); // bow pull, crossbow charge, trident raise, shield block...
+    m.btn("Wardrobe", ICON("equip"), () => openWardrobe(player, npc, self));
+    if (!mob) m.btn("Trim Studio", ICON("trim"), () => trimPage(player, npc, self));
+  }
 
   m.section("tr", "Transform", ICON("move"));
   const at = npc.location;
@@ -319,11 +325,13 @@ function displayTab(player, m, npc, self) {
 
   duplicateRows(player, m, npc);
 
-  const look = getOutlineLook();
-  m.section("ol", "Outline", ICON("outline"));
-  m.toggle("Show outline", !areOutlinesHidden(), () => (setOutlinesHidden(!areOutlinesHidden()), self()));
-  m.choices("Thickness", THICKNESS, look.thick, (i) => setOutlineLook({ thick: i }));
-  m.choices("Style", OUTLINE_STYLES, look.style, (i) => setOutlineLook({ style: i }));
+  if (!model) {
+    const look = getOutlineLook();
+    m.section("ol", "Outline", ICON("outline"));
+    m.toggle("Show outline", !areOutlinesHidden(), () => (setOutlinesHidden(!areOutlinesHidden()), self()));
+    m.choices("Thickness", THICKNESS, look.thick, (i) => setOutlineLook({ thick: i }));
+    m.choices("Style", OUTLINE_STYLES, look.style, (i) => setOutlineLook({ style: i }));
+  }
 
   m.section("more", "More", ICON("manage"));
   m.btn("Animator", ICON("record"), () => openAnimator(player, npc, self));

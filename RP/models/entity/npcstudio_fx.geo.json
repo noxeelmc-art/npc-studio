@@ -6,8 +6,8 @@
     "identifier": "geometry.npcstudio.fx.crit",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 4,
-    "visible_bounds_height": 4,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
      1.5,
@@ -1020,8 +1020,8 @@
     "identifier": "geometry.npcstudio.fx.magic",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 4,
-    "visible_bounds_height": 4,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
      1.5,
@@ -2034,11 +2034,11 @@
     "identifier": "geometry.npcstudio.fx.explosion",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 8,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
-     2.5,
+     1.5,
      0
     ]
    },
@@ -3408,8 +3408,8 @@
     "identifier": "geometry.npcstudio.fx.smoke",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 4,
-    "visible_bounds_height": 4,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
      1.5,
@@ -4152,8 +4152,8 @@
     "identifier": "geometry.npcstudio.fx.hearts",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 4,
-    "visible_bounds_height": 4,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
      1.5,
@@ -4491,8 +4491,8 @@
     "identifier": "geometry.npcstudio.fx.angry",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 4,
-    "visible_bounds_height": 4,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
      1.5,
@@ -4740,8 +4740,8 @@
     "identifier": "geometry.npcstudio.fx.totem",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 4,
-    "visible_bounds_height": 4,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
      1.5,
@@ -8364,8 +8364,8 @@
     "identifier": "geometry.npcstudio.fx.snow",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 4,
-    "visible_bounds_height": 4,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
      1.5,
@@ -9738,8 +9738,8 @@
     "identifier": "geometry.npcstudio.fx.splash",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 4,
-    "visible_bounds_height": 4,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
      1.5,
@@ -10752,8 +10752,8 @@
     "identifier": "geometry.npcstudio.fx.dust",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 4,
-    "visible_bounds_height": 4,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
      1.5,
@@ -11586,8 +11586,8 @@
     "identifier": "geometry.npcstudio.fx.crit1",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 4,
-    "visible_bounds_height": 4,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
      1.5,
@@ -11655,8 +11655,8 @@
     "identifier": "geometry.npcstudio.fx.smoke1",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 4,
-    "visible_bounds_height": 4,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
      1.5,
@@ -11724,8 +11724,8 @@
     "identifier": "geometry.npcstudio.fx.portal1",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 4,
-    "visible_bounds_height": 4,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
      1.5,
@@ -11793,11 +11793,11 @@
     "identifier": "geometry.npcstudio.fx.sonic1",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 8,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
-     2.5,
+     1.5,
      0
     ]
    },
@@ -11862,11 +11862,11 @@
     "identifier": "geometry.npcstudio.fx.fire",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 2,
-    "visible_bounds_height": 2,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
-     0.5,
+     1.5,
      0
     ]
    },
@@ -11986,11 +11986,11 @@
     "identifier": "geometry.npcstudio.fx.soulfire",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 2,
-    "visible_bounds_height": 2,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
-     0.5,
+     1.5,
      0
     ]
    },
@@ -12110,11 +12110,11 @@
     "identifier": "geometry.npcstudio.fx.ice",
     "texture_width": 256,
     "texture_height": 128,
-    "visible_bounds_width": 2,
-    "visible_bounds_height": 3,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
-     1.0,
+     1.5,
      0
     ]
    },
@@ -12297,7 +12297,7 @@
     "visible_bounds_height": 72,
     "visible_bounds_offset": [
      0,
-     35.5,
+     1.5,
      0
     ]
    },
@@ -16093,7 +16093,7 @@
     "visible_bounds_height": 72,
     "visible_bounds_offset": [
      0,
-     35.5,
+     1.5,
      0
     ]
    },
@@ -19889,7 +19889,7 @@
     "visible_bounds_height": 72,
     "visible_bounds_offset": [
      0,
-     35.5,
+     1.5,
      0
     ]
    },
@@ -23685,7 +23685,7 @@
     "visible_bounds_height": 72,
     "visible_bounds_offset": [
      0,
-     35.5,
+     1.5,
      0
     ]
    },
@@ -27477,11 +27477,11 @@
     "identifier": "geometry.npcstudio.fx.cracks",
     "texture_width": 16,
     "texture_height": 16,
-    "visible_bounds_width": 3,
-    "visible_bounds_height": 3,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
-     0.5,
+     1.5,
      0
     ]
    },

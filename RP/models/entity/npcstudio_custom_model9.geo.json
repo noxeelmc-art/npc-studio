@@ -6,11 +6,11 @@
     "identifier": "geometry.npcstudio.custom_model9",
     "texture_width": 64,
     "texture_height": 64,
-    "visible_bounds_width": 6,
-    "visible_bounds_height": 6,
+    "visible_bounds_width": 14,
+    "visible_bounds_height": 14,
     "visible_bounds_offset": [
      0,
-     1.5,
+     5,
      0
     ]
    },

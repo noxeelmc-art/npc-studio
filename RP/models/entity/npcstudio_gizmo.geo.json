@@ -6,11 +6,11 @@
     "identifier": "geometry.npcstudio.gizmo",
     "texture_width": 32,
     "texture_height": 32,
-    "visible_bounds_width": 4,
-    "visible_bounds_height": 4,
+    "visible_bounds_width": 10,
+    "visible_bounds_height": 10,
     "visible_bounds_offset": [
      0,
-     0,
+     1,
      0
     ]
    },
