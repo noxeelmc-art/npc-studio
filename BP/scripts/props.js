@@ -21,8 +21,6 @@ import { setVariant } from "./look.js";
 import { POSE_CATEGORIES } from "./poses.js";
 import { equipBasic, searchItems } from "./wardrobe.js";
 import { setProp, select, getSelection } from "./selection.js";
-import { spawnFx, fxPic, fxKind } from "./fx.js";
-import { FX_ID } from "./fxdata.js";
 
 const blockOf = (l) => ({ x: Math.floor(l.x), y: Math.floor(l.y), z: Math.floor(l.z) });
 
@@ -130,8 +128,11 @@ const STILL = [
   ["Dragon Breath", "dragon"], ["Soul", "soul"], ["Smoke Puff", "smoke"], ["Water Splash", "splash"], ["Dust Kick", "dust"]
 ];
 
-export function openParticleMenu(player, back) {
-  const self = () => openParticleMenu(player, back);
+// fx: { spawnFx, fxPic, fxKind, FX_ID } handed over by the panel. props.js must not import fx.js:
+// that extra module link stopped the whole add-on from starting in Minecraft (V4.38 / 4.39).
+export function openParticleMenu(player, back, fx) {
+  const self = () => openParticleMenu(player, back, fx);
+  const { spawnFx, fxPic, fxKind, FX_ID } = fx;
   const list = particleProps();
   const near = list.filter((p) => p.dim === player.dimension.id && Math.hypot(p.x - player.location.x, p.z - player.location.z) < 48);
   const npc = getSelection(player)[0];

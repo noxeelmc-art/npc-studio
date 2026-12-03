@@ -39,7 +39,7 @@ import {
   depthOn, setDepth, depthStart, depthLength, setDepthStart, setDepthLength, DEPTH_STARTS, DEPTH_LENGTHS, chunks,
   HAZE_LEVELS, hazeLevel, setHazeLevel, cleanSetOn, setCleanSet
 } from "./studio.js";
-import { openFxMenu } from "./fx.js";
+import { openFxMenu, spawnFx, fxPic, fxKind, FX_ID } from "./fx.js";
 import {
   PARTS, isPartHidden, setPartHidden, isBodyInvisible, setBodyInvisible, isGlowing, setGlowing, getGlowColor, setGlowColor, glowLabel,
   HURT_LEVELS, getHurtLevel, setHurtLevel, getVariant, setVariant, getOpacity, setOpacity, OPACITY,
@@ -501,7 +501,7 @@ function presetsTab(player, m, npc, self) {
     m.section("deact", `Deactivated (${off.length})`, ICON("eye"));
     for (const n of off.slice(0, 12)) m.btn(`Bring Back ${npcLabel(n)}`, npcHead(n), () => (reactivateNpc(n), self()));
   }
-  m.btn("Particles", ICON("particle"), () => openParticleMenu(player, self));
+  m.btn("Particles", ICON("particle"), () => openParticleMenu(player, self, { spawnFx, fxPic, fxKind, FX_ID }));
   m.btn("Mob Props", "textures/items/npcstudio_mob_tool", () => openMobToolMenu(player, self));
   m.section("tools", "Tools", ICON("tools"));
   m.btn("Studio Tools", ICON("tools"), () => openToolsMenu(player, self));
