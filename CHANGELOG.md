@@ -1,7 +1,7 @@
 # NPC Studio — Changelog
 
-## V4 (4.40.0): the Java-style update
-*Compared with V3 (4.28.0)*
+## V4: the Java-style update
+*Everything new since V3*
 
 The biggest NPC Studio update yet. It adds bendable limbs, one gizmo for everything, frozen FX,
 mob animations and gear, a Java-style Studio panel, and full phone + PC support.
@@ -93,7 +93,7 @@ Still **no experiments needed**.
 - **Block prop buttons showed missing (magenta) textures** for grass, planks, logs, TNT and others.
 - **The particle menu showed only a green "+"** with no names.
 - **Player poses twisted mobs and block props** (quick-pose hits, Pose Library, Bulk Pose, crowds). Mobs now use their own animations.
-- **Seam lines** on arms and legs. Straight limbs are one piece again.
+
 - **Errors instead of messages** for missing or locked NPCs, Layer Shot without NPCs, duplicating a locked NPC, or a backdrop with no NPCs. These now show a clear message.
 - **Lag**: idle NPC checks went from about 25,600 reads every 10 s to 0 (with 40 NPCs); gizmo picking is 5× lighter; Fly Cam and riding mobs do less work every tick.
 
