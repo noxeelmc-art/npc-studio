@@ -45,7 +45,8 @@ FX Lab, a Java-style panel, and full phone + PC support. No experiments needed.
 - **Frozen effects**: crits, explosion, smoke, hearts, totem, snow, splash, fire, soul fire, ice, sonic boom, lightning. Trails and Arrow Rain.
 - **Block Cracks** (10 stages), **Shulker Box** (17 colours), **End Crystal**.
 - **Holograms**: floating text, 4 lines, 16 colours, bold. Carry it with your view or put it above an NPC.
-- **Particle props** and **block props**, with real textures on every button.
+- **Still particles around your NPC**: fire, soul fire, campfire smoke, hearts, angry, happy sparkles, crits, magic, end rod, totem, music notes, explosion, lava, snow, electric spark, dragon breath, soul, smoke, splash, dust. These are Minecraft's own particle pictures frozen in place like a photo. Move, turn or size them with the Baton. (Moving particles are still there if you want motion.)
+- **Block props** with real textures on every button.
 
 ### Studio panel
 - Java-style layout: every section open, Java's order and names, roomier rows, and it remembers your page.

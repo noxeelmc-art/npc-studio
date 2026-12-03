@@ -2034,6 +2034,819 @@
     }
    }
   },
+  "animation.npcstudio.fx.happy": {
+   "loop": true,
+   "bones": {
+    "fx": {
+     "scale": "query.property('npcstudio:fx_scale')"
+    },
+    "s0": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s1": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s2": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s3": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s4": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s5": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s6": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s7": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s8": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s9": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s10": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s11": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s12": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s13": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    }
+   }
+  },
+  "animation.npcstudio.fx.notes": {
+   "loop": true,
+   "bones": {
+    "fx": {
+     "scale": "query.property('npcstudio:fx_scale')"
+    },
+    "s0": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s1": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s2": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s3": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s4": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s5": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s6": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    }
+   }
+  },
+  "animation.npcstudio.fx.endrod": {
+   "loop": true,
+   "bones": {
+    "fx": {
+     "scale": "query.property('npcstudio:fx_scale')"
+    },
+    "s0": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s1": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s2": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s3": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s4": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s5": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s6": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s7": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s8": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s9": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s10": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s11": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s12": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s13": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s14": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s15": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    }
+   }
+  },
+  "animation.npcstudio.fx.lava": {
+   "loop": true,
+   "bones": {
+    "fx": {
+     "scale": "query.property('npcstudio:fx_scale')"
+    },
+    "s0": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s1": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s2": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s3": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s4": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s5": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s6": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s7": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s8": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s9": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s10": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s11": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s12": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s13": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    }
+   }
+  },
+  "animation.npcstudio.fx.spark": {
+   "loop": true,
+   "bones": {
+    "fx": {
+     "scale": "query.property('npcstudio:fx_scale')"
+    },
+    "s0": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s1": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s2": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s3": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s4": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s5": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s6": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s7": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s8": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s9": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s10": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s11": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s12": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s13": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s14": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s15": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    }
+   }
+  },
+  "animation.npcstudio.fx.dragon": {
+   "loop": true,
+   "bones": {
+    "fx": {
+     "scale": "query.property('npcstudio:fx_scale')"
+    },
+    "s0": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s1": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s2": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s3": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s4": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s5": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s6": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s7": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s8": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s9": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s10": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s11": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s12": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s13": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s14": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s15": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s16": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s17": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s18": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s19": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s20": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s21": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s22": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s23": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s24": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s25": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    }
+   }
+  },
+  "animation.npcstudio.fx.soul": {
+   "loop": true,
+   "bones": {
+    "fx": {
+     "scale": "query.property('npcstudio:fx_scale')"
+    },
+    "s0": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s1": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s2": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s3": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s4": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s5": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s6": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s7": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    }
+   }
+  },
+  "animation.npcstudio.fx.campsmoke": {
+   "loop": true,
+   "bones": {
+    "fx": {
+     "scale": "query.property('npcstudio:fx_scale')"
+    },
+    "s0": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s1": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s2": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s3": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s4": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    },
+    "s5": {
+     "rotation": [
+      "query.camera_rotation(0)",
+      "query.camera_rotation(1)",
+      0
+     ]
+    }
+   }
+  },
   "animation.npcstudio.fx.crit1": {
    "loop": true,
    "bones": {

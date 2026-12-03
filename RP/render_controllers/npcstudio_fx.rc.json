@@ -355,6 +355,101 @@
     "Texture.atlas"
    ]
   },
+  "controller.render.npcstudio.fx.happy": {
+   "geometry": "Geometry.fx_happy",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.notes": {
+   "geometry": "Geometry.fx_notes",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.endrod": {
+   "geometry": "Geometry.fx_endrod",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.lava": {
+   "geometry": "Geometry.fx_lava",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.spark": {
+   "geometry": "Geometry.fx_spark",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.dragon": {
+   "geometry": "Geometry.fx_dragon",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.soul": {
+   "geometry": "Geometry.fx_soul",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.npcstudio.fx.campsmoke": {
+   "geometry": "Geometry.fx_campsmoke",
+   "materials": [
+    {
+     "*": "Material.alpha"
+    }
+   ],
+   "textures": [
+    "Texture.atlas"
+   ]
+  },
   "controller.render.npcstudio.fx.crit1": {
    "geometry": "Geometry.fx_crit1",
    "materials": [

@@ -26,7 +26,8 @@ from PIL import Image
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CACHE = os.path.join(ROOT, "art", "vanilla_fx")
 SOURCES = ["textures/particle/particles.png", "textures/particle/sonic_explosion.png", "textures/blocks/fire_0.png",
-           "textures/blocks/soul_fire_0.png", "textures/blocks/ice.png"]
+           "textures/blocks/soul_fire_0.png", "textures/blocks/ice.png", "textures/particle/soul.png",
+           "textures/particle/campfire_smoke.png"]
 FX_ID = "npcstudio:fx"
 P = lambda name: f"query.property('npcstudio:{name}')"
 KIND, VAR, YAW, PITCH, SCALE = P("fx_kind"), P("fx_var"), P("fx_yaw"), P("fx_pitch"), P("fx_scale")
@@ -96,6 +97,20 @@ def build_atlas():
     son = src["sonic_explosion"]
     for f in range(8):
         put(f"sonic{f}", son.crop((0, 32 * (f * 2), 32, 32 * (f * 2) + 32)), 32 * f, 64, (.85, .85, .85))
+    # V4.38 still particles (Particle Props): more of Minecraft's sprites, rows 96+ of the atlas
+    put("happy", cell(16, 40), 0, 96)
+    for i, tint in enumerate([(.2, 1, .2), (1, .3, .6), (.3, .8, 1), (1, .85, .2)]):  # music note colours
+        put(f"note{i}", cell(0, 32), 8 + 8 * i, 96, tint)
+    for f in range(4):
+        put(f"endrod{f}", cell(56 - 8 * f, 88), 40 + 8 * f, 96)
+    put("lava", pt.crop((10, 26, 14, 30)), 72, 96)
+    put("spark", cell(16, 48), 80, 96, (1, .9, 1))
+    for f in range(3):
+        put(f"dragon{f}", cell(40 + 8 * f, 0), 88 + 8 * f, 96, (.8, 0, .9))
+    for f in range(4):
+        put(f"soul{f}", src["soul"].crop((0, 16 * f, 16, 16 * f + 16)), 112 + 16 * f, 96)
+    for f in range(4):
+        put(f"campsmoke{f}", src["campfire_smoke"].crop((0, 16 * f, 16, 16 * f + 16)), 176 + 16 * f, 96)
     os.makedirs(os.path.join(ROOT, "RP", "textures", "entity", "npcstudio"), exist_ok=True)
     at.save(os.path.join(ROOT, "RP", "textures", "entity", "npcstudio", "fx_atlas.png"))
 
@@ -159,6 +174,18 @@ def effects():
     E["splash"] = spl
     rng = R(9)
     E["dust"] = [sprite(i, f"dust{rng.randrange(1, 5)}", (rng.uniform(-10, 10), rng.uniform(0, 6), rng.uniform(-10, 10)), rng.uniform(4, 8)) for i in range(18)]
+    # still particles (Particle Props), sized like the vanilla ones
+    rng = R(10)
+    E["happy"] = [sprite(i, "happy", (rng.uniform(-10, 10), rng.uniform(0, 22), rng.uniform(-10, 10)), 2.3) for i in range(14)]
+    rng = R(11)
+    E["notes"] = [sprite(i, f"note{rng.randrange(4)}", (rng.uniform(-8, 8), rng.uniform(4, 20), rng.uniform(-8, 8)), rng.uniform(4, 5.5)) for i in range(7)]
+    E["endrod"] = cloud(R(12), 16, [f"endrod{f}" for f in range(4)], (0, 6, 0), 14, (1.8, 3.2))
+    rng = R(13)
+    E["lava"] = [sprite(i, "lava", (rng.uniform(-8, 8), rng.uniform(0, 12), rng.uniform(-8, 8)), rng.uniform(1.2, 2.8)) for i in range(14)]
+    E["spark"] = cloud(R(14), 16, ["spark"], (0, 4, 0), 12, (1.6, 2.6))
+    E["dragon"] = cloud(R(15), 26, [f"dragon{f}" for f in range(3)], (0, 2, 0), 12, (1.6, 2.4), (1, 0.4, 1))
+    E["soul"] = cloud(R(16), 8, [f"soul{f}" for f in range(4)], (0, 6, 0), 12, (2.4, 4.2))
+    E["campsmoke"] = [sprite(i, f"campsmoke{i % 4}", (math.sin(i * 1.7) * 3, 6 + i * 7, math.cos(i * 1.3) * 3), 10 + i * 2.5) for i in range(6)]
     # single sprites (trail pieces)
     E["crit1"] = [sprite(0, "crit6", (0, 0, 0), 4.2)]
     E["smoke1"] = [sprite(0, "smoke_mid2", (0, 0, 0), 5)]
@@ -285,6 +312,14 @@ KINDS = [
     (31, "soul_fire", "Soul Fire", "fx", {"block": "soulfire", "lit": False}),
     (32, "lightning", "Lightning Bolt", "fx", {"bolt": 4, "lit": False, "vars": ["Bolt 1", "Bolt 2", "Bolt 3", "Bolt 4"]}),
     (33, "ice", "Ice Block", "fx", {"ice": True}),
+    (34, "happy", "Happy Sparkles", "fx", {"sprites": "happy", "lit": False}),
+    (35, "notes", "Music Notes", "fx", {"sprites": "notes", "lit": False}),
+    (36, "endrod", "End Rod Glow", "fx", {"sprites": "endrod", "lit": False}),
+    (37, "lava", "Lava Pops", "fx", {"sprites": "lava", "lit": False}),
+    (38, "spark", "Electric Spark", "fx", {"sprites": "spark", "lit": False}),
+    (39, "dragon", "Dragon Breath", "fx", {"sprites": "dragon", "lit": False}),
+    (44, "soul", "Soul", "fx", {"sprites": "soul", "lit": False}),
+    (45, "campsmoke", "Campfire Smoke", "fx", {"sprites": "campsmoke"}),
     (40, "crit1", "Crit (trail)", "part", {"sprites": "crit1", "lit": False}),
     (41, "smoke1", "Smoke (trail)", "part", {"sprites": "smoke1"}),
     (42, "portal1", "Portal (trail)", "part", {"sprites": "portal1", "lit": False}),

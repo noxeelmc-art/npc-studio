@@ -21,6 +21,8 @@ import { setVariant } from "./look.js";
 import { POSE_CATEGORIES } from "./poses.js";
 import { equipBasic, searchItems } from "./wardrobe.js";
 import { setProp, select, getSelection } from "./selection.js";
+import { spawnFx, fxPic, fxKind } from "./fx.js";
+import { FX_ID } from "./fxdata.js";
 
 const blockOf = (l) => ({ x: Math.floor(l.x), y: Math.floor(l.y), z: Math.floor(l.z) });
 
@@ -120,23 +122,49 @@ function saveParticles(list) {
   setJson(world, PKEY, list);
 }
 
+// V4.38: particles as still pictures around the NPC (Minecraft's own sprites, frozen like a photo)
+const STILL = [
+  ["Fire", "fire"], ["Soul Fire", "soul_fire"], ["Campfire Smoke", "campsmoke"], ["Hearts", "hearts"], ["Angry", "angry"],
+  ["Happy Sparkles", "happy"], ["Crit Sparks", "crit"], ["Magic Sparks", "magic"], ["End Rod Glow", "endrod"], ["Totem Burst", "totem"],
+  ["Music Notes", "notes"], ["Explosion", "explosion"], ["Lava Pops", "lava"], ["Snow", "snow"], ["Electric Spark", "spark"],
+  ["Dragon Breath", "dragon"], ["Soul", "soul"], ["Smoke Puff", "smoke"], ["Water Splash", "splash"], ["Dust Kick", "dust"]
+];
+
 export function openParticleMenu(player, back) {
   const self = () => openParticleMenu(player, back);
   const list = particleProps();
   const near = list.filter((p) => p.dim === player.dimension.id && Math.hypot(p.x - player.location.x, p.z - player.location.z) < 48);
-  const m = menu("Particle Props", `§7${near.length} near you. They play while a player is within 64 blocks.`);
-  m.section("add", "Place One (2 blocks in front of you)", ICON("plus"));
+  const npc = getSelection(player)[0];
+  const m = menu("Particle Props", npc?.isValid
+    ? `§7Still particles go around §f${npc.nameTag || "the NPC"}§7, frozen like a picture. Tap one with the Baton to move, turn or size it.`
+    : "§7Still particles go where you look (select or look at an NPC to put them around it). Tap one with the Baton to edit it.").reopen(self);
+  m.section("still", "Still (frozen, like a picture)", ICON("fx_burst"));
+  for (const [name, key] of STILL)
+    m.btn(name, fxPic(key), () => {
+      const fx = spawnFx(player, key);
+      if (fx) msg(player, `§a${name} placed${npc?.isValid ? " around the NPC" : ""}. §7It stays still. Tap it with the Baton to move or size it.`);
+      self();
+    }, { wide: true });
+  m.btn("§cRemove Still Particles Near Me", ICON("clear_x"), () => {
+    let n = 0;
+    for (const e of player.dimension.getEntities({ type: FX_ID, location: player.location, maxDistance: 16 }))
+      if (STILL.some(([, k]) => fxKind(e)?.key === k)) (e.remove(), n++);
+    msg(player, `§aRemoved ${n}.`);
+    self();
+  }, { wide: true });
+  // the old moving ones, for anyone who wants motion
+  m.section("live", "Moving (live particles)", ICON("play"));
   PARTICLES.forEach(([name, id, icon]) =>
-    m.btn(`Place ${name}`, icon ?? ICON("plus"), () => {
+    m.btn(`Moving ${name}`, icon ?? ICON("plus"), () => {
       const f = forward(player.getRotation().y);
       const p = { id, name, dim: player.dimension.id, x: player.location.x + f.x * 2, y: player.location.y + 1, z: player.location.z + f.z * 2, every: 4 };
       saveParticles([...particleProps(), p]);
-      msg(player, `§aPlaced ${name}. §7It plays 2 blocks in front of where you stood.`);
+      msg(player, `§aPlaced moving ${name}. §7It plays 2 blocks in front of where you stood.`);
       self();
     }, { wide: true })
   );
   if (near.length) {
-    m.section("remove", "Remove", ICON("delete"));
+    m.section("remove", "Remove Moving Particles", ICON("delete"));
     m.btn("§cRemove Nearest", ICON("delete"), () => {
       const all = particleProps();
       let best = -1, bd = Infinity;

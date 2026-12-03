@@ -104,6 +104,14 @@
     "fx_bolt2": "geometry.npcstudio.fx.bolt2",
     "fx_bolt3": "geometry.npcstudio.fx.bolt3",
     "fx_ice": "geometry.npcstudio.fx.ice",
+    "fx_happy": "geometry.npcstudio.fx.happy",
+    "fx_notes": "geometry.npcstudio.fx.notes",
+    "fx_endrod": "geometry.npcstudio.fx.endrod",
+    "fx_lava": "geometry.npcstudio.fx.lava",
+    "fx_spark": "geometry.npcstudio.fx.spark",
+    "fx_dragon": "geometry.npcstudio.fx.dragon",
+    "fx_soul": "geometry.npcstudio.fx.soul",
+    "fx_campsmoke": "geometry.npcstudio.fx.campsmoke",
     "fx_crit1": "geometry.npcstudio.fx.crit1",
     "fx_smoke1": "geometry.npcstudio.fx.smoke1",
     "fx_portal1": "geometry.npcstudio.fx.portal1",
@@ -195,6 +203,30 @@
      "controller.render.npcstudio.fx.ice": "v.k == 33"
     },
     {
+     "controller.render.npcstudio.fx.happy": "v.k == 34"
+    },
+    {
+     "controller.render.npcstudio.fx.notes": "v.k == 35"
+    },
+    {
+     "controller.render.npcstudio.fx.endrod": "v.k == 36"
+    },
+    {
+     "controller.render.npcstudio.fx.lava": "v.k == 37"
+    },
+    {
+     "controller.render.npcstudio.fx.spark": "v.k == 38"
+    },
+    {
+     "controller.render.npcstudio.fx.dragon": "v.k == 39"
+    },
+    {
+     "controller.render.npcstudio.fx.soul": "v.k == 44"
+    },
+    {
+     "controller.render.npcstudio.fx.campsmoke": "v.k == 45"
+    },
+    {
      "controller.render.npcstudio.fx.crit1": "v.k == 40"
     },
     {
@@ -244,6 +276,14 @@
     "soul_fire": "animation.npcstudio.fx.soul_fire",
     "lightning": "animation.npcstudio.fx.lightning",
     "ice": "animation.npcstudio.fx.ice",
+    "happy": "animation.npcstudio.fx.happy",
+    "notes": "animation.npcstudio.fx.notes",
+    "endrod": "animation.npcstudio.fx.endrod",
+    "lava": "animation.npcstudio.fx.lava",
+    "spark": "animation.npcstudio.fx.spark",
+    "dragon": "animation.npcstudio.fx.dragon",
+    "soul": "animation.npcstudio.fx.soul",
+    "campsmoke": "animation.npcstudio.fx.campsmoke",
     "crit1": "animation.npcstudio.fx.crit1",
     "smoke1": "animation.npcstudio.fx.smoke1",
     "portal1": "animation.npcstudio.fx.portal1",
@@ -338,6 +378,30 @@
      },
      {
       "ice": "v.k == 33"
+     },
+     {
+      "happy": "v.k == 34"
+     },
+     {
+      "notes": "v.k == 35"
+     },
+     {
+      "endrod": "v.k == 36"
+     },
+     {
+      "lava": "v.k == 37"
+     },
+     {
+      "spark": "v.k == 38"
+     },
+     {
+      "dragon": "v.k == 39"
+     },
+     {
+      "soul": "v.k == 44"
+     },
+     {
+      "campsmoke": "v.k == 45"
      },
      {
       "crit1": "v.k == 40"

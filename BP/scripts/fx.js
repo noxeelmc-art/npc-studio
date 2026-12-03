@@ -35,8 +35,13 @@ const PIC = {
   wind_charge: "textures/items/wind_charge", splash_potion: "textures/items/potion_bottle_splash", xp_bottle: "textures/items/experience_bottle",
   firework: "textures/items/fireworks", totem: "textures/items/totem", snow: "textures/items/snowball", ice: "textures/blocks/ice",
   splash: "textures/items/bucket_water", explosion: "textures/blocks/tnt_side", lightning: "textures/blocks/lightning_rod",
-  cracks: "textures/items/iron_pickaxe", shulker_box: "textures/blocks/shulker_top_purple", end_crystal: "textures/items/end_crystal"
+  cracks: "textures/items/iron_pickaxe", shulker_box: "textures/blocks/shulker_top_purple", end_crystal: "textures/items/end_crystal",
+  crit: "textures/items/diamond_sword", magic: "textures/items/book_enchanted", smoke: "textures/items/campfire", hearts: "textures/ui/heart_new",
+  angry: "textures/items/redstone_dust", dust: "textures/blocks/dirt", fire: "textures/items/blaze_powder", soul_fire: "textures/items/soul_campfire",
+  happy: "textures/items/emerald", notes: "textures/items/record_cat", endrod: "textures/blocks/end_rod", lava: "textures/items/bucket_lava",
+  spark: "textures/items/copper_ingot", dragon: "textures/items/dragons_breath", soul: "textures/blocks/soul_torch", campsmoke: "textures/items/campfire"
 };
+export const fxPic = (key) => PIC[key] ?? ICON("fx_burst");
 const pic = (k) => PIC[k.key] ?? ICON("fx_burst");
 const wrap180 = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
 
@@ -166,7 +171,7 @@ function groundPoint(player) {
   return { x: p.x, y: Math.floor(p.y), z: p.z };
 }
 const npcSize = (npc) => getScale(npc) / 0.9375; // 1 = normal player size
-const GROUND = new Set(["splash", "dust", "fire", "soul_fire", "lightning", "ice", "totem", "snow", "shulker_box", "end_crystal"]);
+const GROUND = new Set(["splash", "dust", "fire", "soul_fire", "lightning", "ice", "totem", "snow", "shulker_box", "end_crystal", "campsmoke", "lava"]);
 /** Block Cracks sit exactly on the block you look at (its bottom centre). */
 function blockSpot(player) {
   try {
@@ -181,7 +186,7 @@ function blockSpot(player) {
   const p = aimPoint(player);
   return { x: Math.floor(p.x) + 0.5, y: Math.floor(p.y), z: Math.floor(p.z) + 0.5 };
 }
-const HEAD = new Set(["hearts", "angry"]);
+const HEAD = new Set(["hearts", "angry", "notes"]);
 
 // =====================================================================================
 // Spawning

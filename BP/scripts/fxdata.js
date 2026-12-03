@@ -292,6 +292,86 @@ export const FX_KINDS = [
   "frames": 0
  },
  {
+  "id": 34,
+  "key": "happy",
+  "name": "Happy Sparkles",
+  "group": "fx",
+  "vars": [],
+  "trail": 0,
+  "aim": false,
+  "frames": 0
+ },
+ {
+  "id": 35,
+  "key": "notes",
+  "name": "Music Notes",
+  "group": "fx",
+  "vars": [],
+  "trail": 0,
+  "aim": false,
+  "frames": 0
+ },
+ {
+  "id": 36,
+  "key": "endrod",
+  "name": "End Rod Glow",
+  "group": "fx",
+  "vars": [],
+  "trail": 0,
+  "aim": false,
+  "frames": 0
+ },
+ {
+  "id": 37,
+  "key": "lava",
+  "name": "Lava Pops",
+  "group": "fx",
+  "vars": [],
+  "trail": 0,
+  "aim": false,
+  "frames": 0
+ },
+ {
+  "id": 38,
+  "key": "spark",
+  "name": "Electric Spark",
+  "group": "fx",
+  "vars": [],
+  "trail": 0,
+  "aim": false,
+  "frames": 0
+ },
+ {
+  "id": 39,
+  "key": "dragon",
+  "name": "Dragon Breath",
+  "group": "fx",
+  "vars": [],
+  "trail": 0,
+  "aim": false,
+  "frames": 0
+ },
+ {
+  "id": 44,
+  "key": "soul",
+  "name": "Soul",
+  "group": "fx",
+  "vars": [],
+  "trail": 0,
+  "aim": false,
+  "frames": 0
+ },
+ {
+  "id": 45,
+  "key": "campsmoke",
+  "name": "Campfire Smoke",
+  "group": "fx",
+  "vars": [],
+  "trail": 0,
+  "aim": false,
+  "frames": 0
+ },
+ {
   "id": 40,
   "key": "crit1",
   "name": "Crit (trail)",
