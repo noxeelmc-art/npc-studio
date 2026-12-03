@@ -8,7 +8,7 @@
         "outline": "entity_alphatest",
         "outline_sil": "npcstudio_outline",
         "mob_glow": "entity_emissive_alpha",
-        "ghost": "entity_alphablend"
+        "ghost": "warden_bioluminescent_layer"
       },
       "textures": {
         "skin0": "textures/entity/npcstudio/steve",
@@ -185,7 +185,13 @@
         "mob_axolotl_v4": "textures/entity/axolotl/axolotl_blue",
         "mob_frog": "textures/entity/frog/temperate_frog",
         "mob_frog_v1": "textures/entity/frog/warm_frog",
-        "mob_frog_v2": "textures/entity/frog/cold_frog"
+        "mob_frog_v2": "textures/entity/frog/cold_frog",
+        "mob_armor_0": "textures/entity/horse2/armor/horse_armor_leather",
+        "mob_armor_1": "textures/entity/horse2/armor/horse_armor_iron",
+        "mob_armor_2": "textures/entity/horse2/armor/horse_armor_gold",
+        "mob_armor_3": "textures/entity/horse2/armor/horse_armor_diamond",
+        "mob_armor_4": "textures/entity/horse2/armor/horse_armor_copper",
+        "mob_armor_5": "textures/entity/horse2/armor/horse_armor_netherite"
       },
       "geometry": {
         "default": "geometry.npcstudio.player",
@@ -259,6 +265,7 @@
         "mob_wolf": "geometry.npcstudio.mob.wolf",
         "mob_fox": "geometry.npcstudio.mob.fox",
         "mob_horse": "geometry.npcstudio.mob.horse",
+        "mob_horse_armor": "geometry.npcstudio.mob.horse_armor",
         "mob_camel": "geometry.npcstudio.mob.camel",
         "mob_spider": "geometry.npcstudio.mob.spider",
         "mob_axolotl": "geometry.npcstudio.mob.axolotl",
@@ -635,6 +642,9 @@
           {
             "mobx_spider": "query.property('npcstudio:skin_index') == 68"
           }
+        ],
+        "pre_animation": [
+          "variable.npcs_t = math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.life_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05;"
         ]
       },
       "render_controllers": [
@@ -655,6 +665,9 @@
         },
         {
           "controller.render.npcstudio.mob_bright": "(query.property('npcstudio:skin_index') >= 42) && math.mod(math.floor(query.property('npcstudio:flags') / 64), 2) == 0 && math.mod(math.floor(query.property('npcstudio:flags') / 2), 2) == 1"
+        },
+        {
+          "controller.render.npcstudio.mob_armor": "(query.property('npcstudio:skin_index') == 66) && math.mod(math.floor(query.property('npcstudio:flags') / 64), 2) == 0 && math.mod(math.floor(query.property('npcstudio:look') / 1048576), 8) > 0"
         },
         {
           "controller.render.npcstudio.outline": "(query.property('npcstudio:skin_index') < 32) && math.mod(query.property('npcstudio:flags'), 2) == 1 && math.mod(math.floor(query.property('npcstudio:flags') / 64), 2) == 0 && math.mod(math.floor(query.property('npcstudio:flags') / 512), 2) == 1"

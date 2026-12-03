@@ -7370,6 +7370,105 @@
      ]
     },
     {
+     "name": "Bridle",
+     "parent": "Head_v",
+     "pivot": [
+      0,
+      17,
+      -8
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        28,
+        -13
+       ],
+       "size": [
+        4,
+        5,
+        2
+       ],
+       "uv": [
+        19,
+        0
+       ],
+       "inflate": 0.25
+      },
+      {
+       "origin": [
+        -3,
+        28,
+        -11
+       ],
+       "size": [
+        6,
+        5,
+        7
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "inflate": 0.25
+      }
+     ]
+    },
+    {
+     "name": "BitL",
+     "parent": "Bridle",
+     "pivot": [
+      0,
+      17,
+      -8
+     ],
+     "cubes": [
+      {
+       "origin": [
+        2,
+        29,
+        -14
+       ],
+       "size": [
+        1,
+        2,
+        2
+       ],
+       "uv": [
+        29,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "name": "BitR",
+     "parent": "Bridle",
+     "pivot": [
+      0,
+      17,
+      -8
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        29,
+        -14
+       ],
+       "size": [
+        1,
+        2,
+        2
+       ],
+       "uv": [
+        29,
+        5
+       ]
+      }
+     ]
+    },
+    {
      "name": "Mane",
      "parent": "head",
      "pivot": [
@@ -7394,6 +7493,496 @@
         36
        ]
       }
+     ]
+    },
+    {
+     "name": "Saddle",
+     "parent": "torso_v",
+     "pivot": [
+      0,
+      22,
+      2
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        12,
+        -3.5
+       ],
+       "size": [
+        10,
+        9,
+        9
+       ],
+       "uv": [
+        26,
+        0
+       ],
+       "inflate": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": {
+    "identifier": "geometry.npcstudio.mob.horse_armor",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 16,
+    "visible_bounds_height": 16,
+    "visible_bounds_offset": [
+     0,
+     5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      13,
+      9
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "torso_v",
+     "pivot": [
+      0,
+      13,
+      9
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        11,
+        -11
+       ],
+       "size": [
+        10,
+        10,
+        22
+       ],
+       "uv": [
+        0,
+        32
+       ],
+       "inflate": 0.06
+      }
+     ],
+     "locators": {
+      "multi_lead_1": [
+       5,
+       21,
+       7
+      ],
+      "multi_lead_2": [
+       5,
+       21,
+       -7
+      ],
+      "multi_lead_3": [
+       -5,
+       21,
+       -7
+      ],
+      "multi_lead_4": [
+       -5,
+       21,
+       7
+      ],
+      "lead_hold": [
+       0,
+       38,
+       0
+      ]
+     },
+     "parent": "body"
+    },
+    {
+     "name": "Tail",
+     "parent": "torso_v",
+     "pivot": [
+      0,
+      20,
+      11
+     ],
+     "rotation": [
+      25,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        6,
+        9
+       ],
+       "size": [
+        3,
+        14,
+        4
+       ],
+       "uv": [
+        42,
+        36
+       ],
+       "inflate": 0.06
+      }
+     ]
+    },
+    {
+     "name": "leftLeg",
+     "parent": "torso_v",
+     "pivot": [
+      3,
+      11,
+      9
+     ],
+     "cubes": [
+      {
+       "origin": [
+        1,
+        0,
+        7
+       ],
+       "size": [
+        4,
+        11,
+        4
+       ],
+       "uv": [
+        48,
+        21
+       ],
+       "mirror": true,
+       "inflate": 0.06
+      }
+     ]
+    },
+    {
+     "name": "rightLeg",
+     "parent": "torso_v",
+     "pivot": [
+      -3,
+      11,
+      9
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        0,
+        7
+       ],
+       "size": [
+        4,
+        11,
+        4
+       ],
+       "uv": [
+        48,
+        21
+       ],
+       "inflate": 0.06
+      }
+     ]
+    },
+    {
+     "name": "leftArm",
+     "parent": "torso_v",
+     "pivot": [
+      3,
+      11,
+      -9
+     ],
+     "cubes": [
+      {
+       "origin": [
+        1,
+        0,
+        -11
+       ],
+       "size": [
+        4,
+        11,
+        4
+       ],
+       "uv": [
+        48,
+        21
+       ],
+       "mirror": true,
+       "inflate": 0.06
+      }
+     ]
+    },
+    {
+     "name": "rightArm",
+     "parent": "torso_v",
+     "pivot": [
+      -3,
+      11,
+      -9
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        0,
+        -11
+       ],
+       "size": [
+        4,
+        11,
+        4
+       ],
+       "uv": [
+        48,
+        21
+       ],
+       "inflate": 0.06
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "parent": "torso_v",
+     "pivot": [
+      0,
+      17,
+      -8
+     ],
+     "rotation": [
+      30,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        16,
+        -11
+       ],
+       "size": [
+        4,
+        12,
+        7
+       ],
+       "uv": [
+        0,
+        35
+       ],
+       "inflate": 0.06
+      }
+     ],
+     "locators": {
+      "lead": [
+       0,
+       17,
+       -8
+      ]
+     }
+    },
+    {
+     "name": "Head_v",
+     "parent": "head",
+     "pivot": [
+      0,
+      28,
+      -11
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        28,
+        -11
+       ],
+       "size": [
+        6,
+        5,
+        7
+       ],
+       "uv": [
+        0,
+        13
+       ],
+       "inflate": 0.06
+      }
+     ]
+    },
+    {
+     "name": "Muzzle",
+     "parent": "Head_v",
+     "pivot": [
+      0,
+      28,
+      -11
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        28,
+        -16
+       ],
+       "size": [
+        4,
+        5,
+        5
+       ],
+       "uv": [
+        0,
+        25
+       ],
+       "inflate": 0.06
+      }
+     ]
+    },
+    {
+     "name": "EarL",
+     "parent": "Head_v",
+     "pivot": [
+      0,
+      17,
+      -8
+     ],
+     "rotation": [
+      0,
+      0,
+      5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.5,
+        32,
+        -5.01
+       ],
+       "size": [
+        2,
+        3,
+        1
+       ],
+       "uv": [
+        19,
+        16
+       ],
+       "mirror": true,
+       "inflate": 0.06
+      }
+     ]
+    },
+    {
+     "name": "EarR",
+     "parent": "Head_v",
+     "pivot": [
+      0,
+      17,
+      -8
+     ],
+     "rotation": [
+      0,
+      0,
+      -5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        32,
+        -5.01
+       ],
+       "size": [
+        2,
+        3,
+        1
+       ],
+       "uv": [
+        19,
+        16
+       ],
+       "inflate": 0.06
+      }
+     ]
+    },
+    {
+     "name": "Bridle",
+     "parent": "Head_v",
+     "pivot": [
+      0,
+      17,
+      -8
+     ]
+    },
+    {
+     "name": "BitL",
+     "parent": "Bridle",
+     "pivot": [
+      0,
+      17,
+      -8
+     ]
+    },
+    {
+     "name": "BitR",
+     "parent": "Bridle",
+     "pivot": [
+      0,
+      17,
+      -8
+     ]
+    },
+    {
+     "name": "Mane",
+     "parent": "head",
+     "pivot": [
+      0,
+      17,
+      -8
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        17,
+        -3.95
+       ],
+       "size": [
+        2,
+        16,
+        2
+       ],
+       "uv": [
+        56,
+        36
+       ],
+       "inflate": 0.06
+      }
+     ]
+    },
+    {
+     "name": "Saddle",
+     "parent": "torso_v",
+     "pivot": [
+      0,
+      22,
+      2
      ]
     }
    ]
@@ -7515,6 +8104,68 @@
      }
     },
     {
+     "name": "saddle",
+     "parent": "torso_v",
+     "pivot": [
+      0.5,
+      20,
+      9.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.5,
+        32,
+        -6
+       ],
+       "size": [
+        9,
+        5,
+        11
+       ],
+       "inflate": 0.1,
+       "uv": [
+        74,
+        64
+       ]
+      },
+      {
+       "origin": [
+        -3.5,
+        37,
+        -6
+       ],
+       "size": [
+        7,
+        3,
+        11
+       ],
+       "inflate": 0.1,
+       "uv": [
+        92,
+        114
+       ]
+      },
+      {
+       "origin": [
+        -7.5,
+        20,
+        -14
+       ],
+       "size": [
+        15,
+        12,
+        27
+       ],
+       "inflate": 0.1,
+       "uv": [
+        0,
+        89
+       ]
+      }
+     ]
+    },
+    {
      "name": "tail",
      "parent": "torso_v",
      "pivot": [
@@ -7616,6 +8267,101 @@
        -15
       ]
      }
+    },
+    {
+     "name": "bridle",
+     "parent": "head",
+     "pivot": [
+      0.5,
+      25,
+      -10
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.5,
+        22,
+        -25
+       ],
+       "size": [
+        7,
+        8,
+        19
+       ],
+       "inflate": 0.1,
+       "uv": [
+        60,
+        87
+       ]
+      },
+      {
+       "origin": [
+        -3.5,
+        30,
+        -25
+       ],
+       "size": [
+        7,
+        14,
+        7
+       ],
+       "inflate": 0.1,
+       "uv": [
+        21,
+        64
+       ]
+      },
+      {
+       "origin": [
+        -2.5,
+        39,
+        -31.1
+       ],
+       "size": [
+        5,
+        5,
+        6
+       ],
+       "inflate": 0.1,
+       "uv": [
+        50,
+        64
+       ]
+      },
+      {
+       "origin": [
+        2.5,
+        40,
+        -28
+       ],
+       "size": [
+        1,
+        2,
+        2
+       ],
+       "uv": [
+        74,
+        70
+       ]
+      },
+      {
+       "origin": [
+        -3.5,
+        40,
+        -28
+       ],
+       "size": [
+        1,
+        2,
+        2
+       ],
+       "uv": [
+        74,
+        70
+       ],
+       "mirror": true
+      }
+     ]
     },
     {
      "name": "left_ear",

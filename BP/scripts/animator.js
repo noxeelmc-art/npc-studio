@@ -45,7 +45,7 @@ function captureKey(npc, t, ease = "smooth") {
 function applyKeyInstant(npc, k) {
   applyPose(npc, k.pose);
   setScale(npc, k.scale ?? 0.9375);
-  setAnim(npc, k.anim ?? 0);
+  setAnim(npc, k.anim ?? 0, true);
   npc.teleport(k.loc, { rotation: { x: 0, y: k.yaw } });
 }
 
@@ -94,7 +94,7 @@ export function playTimeline(npc, onEnd) {
     setScale(npc, lerp(a.scale ?? 0.9375, b.scale ?? 0.9375, u));
     if ((a.anim ?? 0) !== lastAnim) {
       lastAnim = a.anim ?? 0;
-      setAnim(npc, lastAnim);
+      setAnim(npc, lastAnim, true);
     }
     const yaw = a.yaw + wrapDeg(b.yaw - a.yaw) * u;
     try {

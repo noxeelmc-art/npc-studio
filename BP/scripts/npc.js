@@ -7,7 +7,7 @@ import {
   world, system, menu, modal, msg, confirm, ICON, NPC_ID, NPC_FAMILY, clamp, wrapDeg, toDeg,
   getJson, setJson, isLocked, npcsNear, npcLabel, forward, right
 } from "./core.js";
-import { readPose, applyPose, pushUndo, getScale, setScale, getAnim, setAnim, getRot, setRot, expandPreset } from "./rig.js";
+import { readPose, applyPose, pushUndo, getScale, setScale, getAnim, setAnim, readAnim, writeAnim, getRot, setRot, expandPreset } from "./rig.js";
 import { ALL_POSES, LOOP_ANIMS } from "./poses.js";
 import { openPoseEditor, openPoseLibrary, openScaleMenu, openLoopAnims } from "./poseEditor.js";
 import { openWardrobe, openBulkWardrobe, readAllEquip, applyEquipInfo, SLOTS } from "./wardrobe.js";
@@ -91,7 +91,7 @@ export function cloneNpc(player, npc) {
   applyLook(c, readLook(npc));
   applyPose(c, readPose(npc));
   setScale(c, getScale(npc));
-  setAnim(c, getAnim(npc));
+  writeAnim(c, readAnim(npc));
   c.nameTag = `${npc.nameTag || "NPC"} (Clone)`;
   const eq = readAllEquip(npc);
   for (const { key } of SLOTS) if (eq[key]) applyEquipInfo(c, key, eq[key]);
@@ -113,7 +113,7 @@ export function savePreset(player, npc, name) {
     look: readLook(npc),
     pose: readPose(npc),
     scale: getScale(npc),
-    anim: getAnim(npc),
+    anim: readAnim(npc),
     nameTag: npc.nameTag,
     equip: readAllEquip(npc),
     cape: getCape(npc),
@@ -143,7 +143,7 @@ export function applyPresetData(npc, d) {
   applyLook(npc, d.look ?? 0);
   applyPose(npc, d.pose ?? {});
   if (d.scale) setScale(npc, d.scale);
-  setAnim(npc, d.anim ?? 0);
+  writeAnim(npc, d.anim ?? 0);
   if (d.nameTag) npc.nameTag = d.nameTag;
   const eq = d.equip ?? Object.fromEntries(Object.entries(d.equipment ?? {}).map(([k, v]) => [k, v ? { id: v } : null]));
   for (const { key } of SLOTS) applyEquipInfo(npc, key, eq[key]);
@@ -497,7 +497,7 @@ export function syncFrom(src, targets, what) {
       setSlim(t, isSlim(src));
     }
     if (what.pose) applyPose(t, readPose(src));
-    if (what.anim) setAnim(t, getAnim(src));
+    if (what.anim) writeAnim(t, readAnim(src));
     if (what.turn) {
       t.setRotation({ x: 0, y: src.getRotation().y });
       setRot(t, "root", /** @type {[number, number, number]} */ (getRot(src, "root")));
@@ -534,14 +534,14 @@ export function openBulkMenu(player, back) {
       modal("Bulk Pose").dropdown("p", "Pose", names, 0).toggle("rand", "Also add the Breathing animation", false).show(player, (v) => {
         for (const n of npcs) {
           applyPose(n, expandPreset(ALL_POSES[names[v.p]]));
-          if (v.rand) setAnim(n, 1);
+          if (v.rand) setAnim(n, 1, true);
         }
         msg(player, `§aPosed ${npcs.length} NPCs.`);
       });
     }))
     .btn("Bulk Looping Animation", ICON("animate"), radius((npcs) =>
-      modal("Bulk Animation").dropdown("a", "Animation", ["None", ...LOOP_ANIMS], 0).show(player, (v) => {
-        npcs.forEach((n) => setAnim(n, v.a));
+      modal("Bulk Animation").dropdown("a", "Animation", ["None", ...LOOP_ANIMS], 0).toggle("play", "Keep playing (off = stand still on frame 0)", true).show(player, (v) => {
+        npcs.forEach((n) => setAnim(n, v.a, !!v.play));
         msg(player, `§aUpdated ${npcs.length} NPCs.`);
       })
     ))

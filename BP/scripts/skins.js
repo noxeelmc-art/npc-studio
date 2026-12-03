@@ -17,7 +17,9 @@ import { fixOldBends } from "./rig.js";
 export const PREMADE = ["Steve", "Alex", "Dream", "Technoblade", "Warden", "Soldier", "Knight", "Mage", "Assassin", "NoxeelMC", "Mercenary", "Scientist"];
 export const CUSTOM_COUNT = 20;
 /** Head icon made from the skin itself (tools/make_icons.py; skin packs can override it). */
-export const headIcon = (i) => `textures/ui/npcstudio/heads/skin${i}`;
+// mobs use the game's own spawn egg picture (crisp, everyone knows it); players / models their face
+export const headIcon = (i) =>
+  i >= MOB_FIRST && i < MOB_FIRST + MOBS.length ? `textures/items/spawn_eggs/spawn_egg_${MOBS[i - MOB_FIRST].key}` : `textures/ui/npcstudio/heads/skin${i}`;
 export const npcHead = (npc) => headIcon(npc.getProperty("npcstudio:skin_index") ?? 0);
 export const SKIN_COUNT = PREMADE.length + CUSTOM_COUNT; // must match RP texture count (32)
 // skin_index 32-41 = custom 3D models (tools/make_custom.py); a player's pack replaces model + texture

@@ -101,13 +101,14 @@ MOBS = [
     ("horse", "Horse", "geometry.horse.v3", "textures/entity/horse2/horse_brown",
      {"head": "Neck", "body": "Body", "right_arm": "LegFR", "left_arm": "LegFL", "right_leg": "LegBR", "left_leg": "LegBL"},
      {"labels": {"head": "Head & neck", **LEGS4}, "kind": "animal", "icon": "Head",
-      "hide": ["MuleEarL", "MuleEarR", "ReinsL", "ReinsR", "Bridle", "BagL", "BagR", "Saddle"],
+      "hide": ["MuleEarL", "MuleEarR", "ReinsL", "ReinsR", "BagL", "BagR"],
+      "saddle": ["Saddle", "Bridle", "BitL", "BitR"], "armor": True,
       "variants": [(n, f"textures/entity/horse2/horse_{t}") for n, t in (
           ("Brown", "brown"), ("White", "white"), ("Creamy", "creamy"), ("Chestnut", "chestnut"), ("Dark Brown", "darkbrown"),
           ("Gray", "gray"), ("Black", "black"), ("Skeleton", "skeleton"), ("Zombie", "zombie"))]}),
     ("camel", "Camel", "geometry.camel", "textures/entity/camel/camel",
      {"head": "head", "body": "body", "right_arm": "right_front_leg", "left_arm": "left_front_leg", "right_leg": "right_hind_leg", "left_leg": "left_hind_leg"},
-     {"labels": LEGS4, "kind": "animal", "hide": ["saddle", "bridle", "reins"]}),
+     {"labels": LEGS4, "kind": "animal", "hide": ["reins"], "saddle": ["saddle", "bridle"]}),
     ("spider", "Spider", "geometry.spider.v1.8", "textures/entity/spider/spider",
      {"head": "head", "body": "body0", "right_arm": "leg6", "left_arm": "leg7", "right_leg": "leg0", "left_leg": "leg1"},
      {"labels": {"right_arm": "Right front legs", "left_arm": "Left front legs", "right_leg": "Right back legs", "left_leg": "Left back legs"},
@@ -171,9 +172,11 @@ MOB_ANIMS = {
 AI_DRIVEN = [
     ("query.modified_distance_moved", "(query.anim_time * 6)"), ("query.modified_move_speed", "1"), ("query.walk_distance", "(query.anim_time * 6)"),
     ("variable.attack_time", "math.mod(query.anim_time * 1.2, 1)"), ("variable.tcos0", "(math.cos(query.anim_time * 229) * 57.3)"),
+    ("query.life_time", "query.anim_time"),
 ]
-FREEZE = ("math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : "
-          "query.anim_time + query.delta_time")
+# npcstudio:anim / 64: 1023 = playing, otherwise the frame it stands still on (x 0.05 s)
+FREEZE = ("math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : "
+          "math.floor(query.property('npcstudio:anim') / 64) * 0.05")
 _anim_cache = {}
 low_ = lambda s: (s or "").lower()
 
@@ -190,6 +193,31 @@ def _swap(o):
     return o
 
 
+def _rel_this(ch, base):
+    """Vanilla writes some poses as absolutes: "-18 - this" cancels whatever came before. Our model
+    already stands like vanilla after its setup animation, and the user's pose comes before the mob
+    animation, so `this` becomes the setup value: the animation moves the part relative to how it
+    stands and keeps the user's pose (V4.37: wolf Sit sank the wolf a block into the ground)."""
+    out = {}
+    zero = lambda x: re.sub(r"\bthis\b", "0", x) if isinstance(x, str) else x  # the setup's own value, without its `this`
+    for chan, val in ch.items():
+        b = (base or {}).get(chan)
+        b = [zero(x) for x in b] if isinstance(b, list) else zero(b)
+        if isinstance(val, list):
+            vals = []
+            for i, v in enumerate(val):
+                if isinstance(v, str) and re.search(r"\bthis\b", v):
+                    sv = b[i] if isinstance(b, list) and i < len(b) else (b if b is not None and not isinstance(b, list) else 0)
+                    v = re.sub(r"\bthis\b", f"({sv})", v)
+                vals.append(v)
+            out[chan] = vals
+        elif isinstance(val, str) and re.search(r"\bthis\b", val):
+            out[chan] = re.sub(r"\bthis\b", f"({b if b is not None and not isinstance(b, list) else 0})", val)
+        else:
+            out[chan] = val
+    return out
+
+
 def mob_anims(key, rename, hidden, bones):
     out = []
     for label, file, aid in MOB_ANIMS.get(key, []):
@@ -199,6 +227,8 @@ def mob_anims(key, rename, hidden, bones):
         if not src:
             print(f"  ({key}: {aid} not found, skipped)")
             continue
+        setup = next((a for k, a in _anim_cache[file].items() if k.endswith(".setup")), {}).get("bones", {})
+        setup = {low_(k): v for k, v in setup.items()}
         nb = {}
         for bn, ch in src.get("bones", {}).items():
             n = low_(bn)
@@ -207,7 +237,7 @@ def mob_anims(key, rename, hidden, bones):
             new = rename.get(n, bn)
             if low_(new) not in bones:
                 continue
-            nb[new] = _swap(ch)
+            nb[new] = _swap(_rel_this(ch, setup.get(n)))
         if not nb:
             continue
         length = float(src.get("animation_length", 2.0))
@@ -216,6 +246,9 @@ def mob_anims(key, rename, hidden, bones):
     return out
 
 
+# horse armor: look bits 20-22 (0 none, then this list)
+HORSE_ARMOR = ["leather", "iron", "gold", "diamond", "copper", "netherite"]
+ARMOR_BITS = "math.mod(math.floor(query.property('npcstudio:look') / 1048576), 8)"
 VARIANT_STRIDE = 16  # texture slots per mob in the render controller (look bits 12-15)
 DEFAULT_LABELS = {"head": "Head", "body": "Body", "right_arm": "Right arm", "left_arm": "Left arm", "right_leg": "Right leg", "left_leg": "Left leg"}
 
@@ -459,6 +492,20 @@ def main():
                 mob_anim_use.append((key, i, n))
         if opt.get("variants"):
             entry["variants"] = [v[0] for v in opt["variants"]]
+        if opt.get("saddle"):
+            entry["saddle"] = True
+        if opt.get("armor"):
+            entry["armor"] = True
+            # V4.37 horse armor: the same horse a hair bigger, drawn with Minecraft's armor texture on top
+            skip = {low_(n) for n in opt.get("saddle", [])}
+            arm = json.loads(json.dumps(geo))
+            arm["description"]["identifier"] = f"geometry.npcstudio.mob.{key}_armor"
+            for b in arm["bones"]:
+                if low_(b["name"]) in skip:
+                    b.pop("cubes", None)
+                for c in b.get("cubes", []):
+                    c["inflate"] = round(c.get("inflate", 0) + 0.06, 3)
+            geos.append(arm)
         js.append(entry)
     with open(os.path.join(RP, "models", "entity", "npcstudio_mobs.geo.json"), "w") as f:
         json.dump({"format_version": "1.16.0", "minecraft:geometry": geos}, f, indent=1)
@@ -483,6 +530,8 @@ def main():
         del d["textures"][k]
     for key, _, _, tex, _, opt in MOBS:
         d["geometry"][f"mob_{key}"] = f"geometry.npcstudio.mob.{key}"
+        if opt.get("armor"):
+            d["geometry"][f"mob_{key}_armor"] = f"geometry.npcstudio.mob.{key}_armor"
         d["textures"][f"mob_{key}"] = tex
         for n, (_, vt) in enumerate(opt.get("variants", [])[1:], 1):
             d["textures"][f"mob_{key}_v{n}"] = vt
@@ -501,6 +550,12 @@ def main():
     rcs = [rc for rc in d["render_controllers"] if not (isinstance(rc, dict) and ".mob" in next(iter(rc)))]
     rcs.insert(4, {"controller.render.npcstudio.mob": f"({skin} >= {FIRST_MOB}) && {prop} && {bright} == 0"})
     rcs.insert(5, {"controller.render.npcstudio.mob_bright": f"({skin} >= {FIRST_MOB}) && {prop} && {bright} == 1"})
+    armored = [FIRST_MOB + i for i, m in enumerate(MOBS) if m[5].get("armor")]
+    if armored:
+        on = "(" + " || ".join(f"{skin} == {k}" for k in armored) + ")"
+        rcs.insert(6, {"controller.render.npcstudio.mob_armor": f"{on} && {prop} && {ARMOR_BITS} > 0"})
+    for n, t in enumerate(HORSE_ARMOR):
+        d["textures"][f"mob_armor_{n}"] = f"textures/entity/horse2/armor/horse_armor_{t}"
     d["render_controllers"] = rcs
     d["materials"]["mob_glow"] = "entity_emissive_alpha"
     json.dump(ent, open(ep, "w"), indent=2)
@@ -524,6 +579,18 @@ def main():
             "textures": [f"Array.tex[({skin} - {FIRST_MOB}) * {VARIANT_STRIDE} + {variant}]"],
             **({"ignore_lighting": True} if lit else {})}
         rc["render_controllers"][f"controller.render.npcstudio.{name}"]["arrays"]["materials"] = {"Array.mat": ["Material.default", "Material.mob_glow"]}
+    # saddles: shown with look bit 6
+    saddle_bones = sorted({b for m in MOBS for b in m[5].get("saddle", [])})
+    vis = [{"*": True}] + [{b: f"math.mod(math.floor(query.property('npcstudio:look') / 64), 2) == 1"} for b in saddle_bones]
+    for name in ("mob", "mob_bright"):
+        rc["render_controllers"][f"controller.render.npcstudio.{name}"]["part_visibility"] = vis
+    rc["render_controllers"]["controller.render.npcstudio.mob_armor"] = {
+        "arrays": {"textures": {"Array.armor": [f"Texture.mob_armor_{n}" for n in range(len(HORSE_ARMOR))]}},
+        "geometry": "Geometry.mob_horse_armor",
+        "materials": [{"*": "Material.default"}],
+        "textures": [f"Array.armor[{ARMOR_BITS} - 1]"],
+        # leather horse armor is a grey texture Minecraft tints; a saddle-brown tint here
+        "overlay_color": {"r": 0.55, "g": 0.33, "b": 0.18, "a": f"{ARMOR_BITS} == 1 ? 0.6 : 0.0"}}
     json.dump(rc, open(rp, "w"), indent=2)
 
     bp = os.path.join(BP, "entities", "npc_studio.json")

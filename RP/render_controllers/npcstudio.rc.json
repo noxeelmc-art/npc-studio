@@ -85,52 +85,76 @@
           "jacket": "math.mod(math.floor(query.property('npcstudio:look') / 2), 2) == 0"
         },
         {
-          "rightArm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightArm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "rightSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightArmWhole": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) == 0"
         },
         {
-          "rightForearm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "rightForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightSleeveWhole": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) == 0"
         },
         {
-          "leftArm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "rightForearm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "leftSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "rightForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "leftForearm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "leftArm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "leftForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "leftArmWhole": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) == 0"
         },
         {
-          "rightLeg": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "rightPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftSleeveWhole": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) == 0"
         },
         {
-          "rightShin": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftForearm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "rightShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "leftLeg": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightLeg": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
         },
         {
-          "leftPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightLegWhole": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) == 0"
         },
         {
-          "leftShin": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
         },
         {
-          "leftShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightPantsWhole": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) == 0"
+        },
+        {
+          "rightShin": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
+        },
+        {
+          "rightShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
+        },
+        {
+          "leftLeg": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
+        },
+        {
+          "leftLegWhole": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) == 0"
+        },
+        {
+          "leftPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
+        },
+        {
+          "leftPantsWhole": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) == 0"
+        },
+        {
+          "leftShin": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
+        },
+        {
+          "leftShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
         }
       ],
       "color": {
@@ -225,52 +249,76 @@
           "jacket": "math.mod(math.floor(query.property('npcstudio:look') / 2), 2) == 0"
         },
         {
-          "rightArm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightArm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "rightSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightArmWhole": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) == 0"
         },
         {
-          "rightForearm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "rightForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightSleeveWhole": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) == 0"
         },
         {
-          "leftArm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "rightForearm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "leftSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "rightForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "leftForearm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "leftArm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "leftForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "leftArmWhole": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) == 0"
         },
         {
-          "rightLeg": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "rightPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftSleeveWhole": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) == 0"
         },
         {
-          "rightShin": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftForearm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "rightShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "leftLeg": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightLeg": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
         },
         {
-          "leftPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightLegWhole": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) == 0"
         },
         {
-          "leftShin": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
         },
         {
-          "leftShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightPantsWhole": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) == 0"
+        },
+        {
+          "rightShin": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
+        },
+        {
+          "rightShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
+        },
+        {
+          "leftLeg": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
+        },
+        {
+          "leftLegWhole": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) == 0"
+        },
+        {
+          "leftPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
+        },
+        {
+          "leftPantsWhole": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) == 0"
+        },
+        {
+          "leftShin": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
+        },
+        {
+          "leftShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
         }
       ],
       "color": {
@@ -316,52 +364,76 @@
           "jacket": "math.mod(math.floor(query.property('npcstudio:look') / 2), 2) == 0"
         },
         {
-          "rightArm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightArm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "rightSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightArmWhole": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) == 0"
         },
         {
-          "rightForearm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "rightForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightSleeveWhole": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) == 0"
         },
         {
-          "leftArm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "rightForearm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "leftSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "rightForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "leftForearm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "leftArm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "leftForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "leftArmWhole": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) == 0"
         },
         {
-          "rightLeg": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "rightPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftSleeveWhole": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) == 0"
         },
         {
-          "rightShin": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftForearm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "rightShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "leftLeg": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightLeg": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
         },
         {
-          "leftPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightLegWhole": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) == 0"
         },
         {
-          "leftShin": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
         },
         {
-          "leftShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightPantsWhole": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) == 0"
+        },
+        {
+          "rightShin": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
+        },
+        {
+          "rightShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
+        },
+        {
+          "leftLeg": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
+        },
+        {
+          "leftLegWhole": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) == 0"
+        },
+        {
+          "leftPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
+        },
+        {
+          "leftPantsWhole": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) == 0"
+        },
+        {
+          "leftShin": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
+        },
+        {
+          "leftShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
         }
       ]
     },
@@ -531,52 +603,76 @@
           "jacket": "math.mod(math.floor(query.property('npcstudio:look') / 2), 2) == 0"
         },
         {
-          "rightArm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightArm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "rightSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightArmWhole": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) == 0"
         },
         {
-          "rightForearm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "rightForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0"
+          "rightSleeveWhole": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) == 0"
         },
         {
-          "leftArm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "rightForearm": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "leftSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "rightForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 4), 2) == 0 && math.mod(query.property('npcstudio:bends'), 64) != 0"
         },
         {
-          "leftForearm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "leftArm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "leftForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0"
+          "leftArmWhole": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) == 0"
         },
         {
-          "rightLeg": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftSleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "rightPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftSleeveWhole": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) == 0"
         },
         {
-          "rightShin": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftForearm": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "rightShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0"
+          "leftForesleeve": "math.mod(math.floor(query.property('npcstudio:look') / 8), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 64), 64) != 0"
         },
         {
-          "leftLeg": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightLeg": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
         },
         {
-          "leftPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightLegWhole": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) == 0"
         },
         {
-          "leftShin": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
         },
         {
-          "leftShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0"
+          "rightPantsWhole": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) == 0"
+        },
+        {
+          "rightShin": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
+        },
+        {
+          "rightShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 16), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 4096), 64) != 0"
+        },
+        {
+          "leftLeg": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
+        },
+        {
+          "leftLegWhole": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) == 0"
+        },
+        {
+          "leftPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
+        },
+        {
+          "leftPantsWhole": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) == 0"
+        },
+        {
+          "leftShin": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
+        },
+        {
+          "leftShinPants": "math.mod(math.floor(query.property('npcstudio:look') / 32), 2) == 0 && math.mod(math.floor(query.property('npcstudio:bends') / 262144), 64) != 0"
         }
       ]
     },
@@ -1219,6 +1315,29 @@
       "textures": [
         "Array.tex[(query.property('npcstudio:skin_index') - 42) * 16 + math.mod(math.floor(query.property('npcstudio:look') / 4096), 16)]"
       ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "BitL": "math.mod(math.floor(query.property('npcstudio:look') / 64), 2) == 1"
+        },
+        {
+          "BitR": "math.mod(math.floor(query.property('npcstudio:look') / 64), 2) == 1"
+        },
+        {
+          "Bridle": "math.mod(math.floor(query.property('npcstudio:look') / 64), 2) == 1"
+        },
+        {
+          "Saddle": "math.mod(math.floor(query.property('npcstudio:look') / 64), 2) == 1"
+        },
+        {
+          "bridle": "math.mod(math.floor(query.property('npcstudio:look') / 64), 2) == 1"
+        },
+        {
+          "saddle": "math.mod(math.floor(query.property('npcstudio:look') / 64), 2) == 1"
+        }
+      ],
       "overlay_color": {
         "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
         "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
@@ -1753,6 +1872,29 @@
         "Array.tex[(query.property('npcstudio:skin_index') - 42) * 16 + math.mod(math.floor(query.property('npcstudio:look') / 4096), 16)]"
       ],
       "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "BitL": "math.mod(math.floor(query.property('npcstudio:look') / 64), 2) == 1"
+        },
+        {
+          "BitR": "math.mod(math.floor(query.property('npcstudio:look') / 64), 2) == 1"
+        },
+        {
+          "Bridle": "math.mod(math.floor(query.property('npcstudio:look') / 64), 2) == 1"
+        },
+        {
+          "Saddle": "math.mod(math.floor(query.property('npcstudio:look') / 64), 2) == 1"
+        },
+        {
+          "bridle": "math.mod(math.floor(query.property('npcstudio:look') / 64), 2) == 1"
+        },
+        {
+          "saddle": "math.mod(math.floor(query.property('npcstudio:look') / 64), 2) == 1"
+        }
+      ],
       "overlay_color": {
         "r": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 1.0 : 0.6",
         "g": "math.mod(math.floor(query.property('npcstudio:flags') / 262144), 2) ? 0.0 : 0.86",
@@ -1764,6 +1906,35 @@
         "g": 1.0,
         "b": 1.0,
         "a": "math.mod(math.floor(query.property('npcstudio:look') / 262144), 4) == 0 ? 1.0 : (math.mod(math.floor(query.property('npcstudio:look') / 262144), 4) == 1 ? 0.75 : (math.mod(math.floor(query.property('npcstudio:look') / 262144), 4) == 2 ? 0.5 : 0.25))"
+      }
+    },
+    "controller.render.npcstudio.mob_armor": {
+      "arrays": {
+        "textures": {
+          "Array.armor": [
+            "Texture.mob_armor_0",
+            "Texture.mob_armor_1",
+            "Texture.mob_armor_2",
+            "Texture.mob_armor_3",
+            "Texture.mob_armor_4",
+            "Texture.mob_armor_5"
+          ]
+        }
+      },
+      "geometry": "Geometry.mob_horse_armor",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.armor[math.mod(math.floor(query.property('npcstudio:look') / 1048576), 8) - 1]"
+      ],
+      "overlay_color": {
+        "r": 0.55,
+        "g": 0.33,
+        "b": 0.18,
+        "a": "math.mod(math.floor(query.property('npcstudio:look') / 1048576), 8) == 1 ? 0.6 : 0.0"
       }
     }
   }

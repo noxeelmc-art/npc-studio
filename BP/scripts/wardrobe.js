@@ -151,10 +151,51 @@ export function equipTrim(npc, slotKey, itemId, pattern, material, glint) {
   return true;
 }
 
-export function equipGlint(npc, slotKey, itemId) {
-  if (slotKey === "Mainhand") return enchantMainhand(npc, itemId, [["unbreaking", 1]]).ok;
+// V4.37: the first of these the item accepts gives it the glint (Curse of Vanishing fits heads,
+// pumpkins, compasses and everything else that can be enchanted at all)
+const GLINT_TRY = ["unbreaking", "vanishing", "mending", "protection", "sharpness", "power", "efficiency", "loyalty", "lure"];
+/** A copy of the item with one enchantment, or undefined when Minecraft can't enchant it. */
+export function glintStack(itemId) {
+  try {
+    const st = new ItemStack(itemId, 1);
+    const en = st.getComponent("minecraft:enchantable");
+    if (!en) return undefined;
+    for (const id of GLINT_TRY) {
+      const type = EnchantmentTypes.get(id);
+      if (!type) continue;
+      const e = { type, level: 1 };
+      try {
+        if (en.canAddEnchantment(e)) {
+          en.addEnchantment(e);
+          return st;
+        }
+      } catch {
+        /* not this one */
+      }
+    }
+  } catch {
+    /* unknown item */
+  }
+  return undefined;
+}
+export function equipGlint(npc, slotKey, itemId, player) {
+  if (slotKey === "Mainhand") {
+    for (const id of GLINT_TRY.slice(0, 3)) {
+      const r = enchantMainhand(npc, itemId, [[id, 1]]);
+      if (!r.ok) return false;
+      if (r.applied.length) return true;
+    }
+    return false;
+  }
   const table = glintTablePath(itemId);
-  if (!table || !lootReplace(npc, slotKey, table)) return false;
+  if (!table) {
+    // no ready-made shiny copy: the NPC picks up an enchanted copy (any enchantable item, any armor slot)
+    const st = player && slotKey !== "Offhand" ? glintStack(itemId) : undefined;
+    if (!st) return false;
+    giveExact(player, npc, [{ slotKey, stack: st }]);
+    return true;
+  }
+  if (!lootReplace(npc, slotKey, table)) return false;
   setEquipCache(npc, slotKey, { id: itemId, glint: true });
   return true;
 }
@@ -216,7 +257,9 @@ export function giveExact(player, npc, entries, onDone) {
     // V4.32: plain items (no name, lore, dye or trim-able armor) also go by command: instant, and it
     // can't go wrong when NPCs stand close together (the pick-up trick could hand the copy to the
     // wrong NPC or wait for you to step back).
-    const pickupOk = e.slotKey !== "Offhand" && !(e.slotKey === "Head" && !/_helmet$/.test(id)) && needsExactCopy(e.stack);
+    // enchanted items with no shiny loot table keep their glint by the pick-up route too
+    const shinyNoTable = e.slotKey !== "Mainhand" && !glintTablePath(id) && !!infoFromStack(e.stack).ench?.length;
+    const pickupOk = e.slotKey !== "Offhand" && !(e.slotKey === "Head" && !/_helmet$/.test(id)) && (needsExactCopy(e.stack) || shinyNoTable);
     if (pickupOk) {
       viaPickup.push(e);
     } else {
@@ -378,12 +421,12 @@ export function giveHeld(player, npc, onDone) {
 }
 
 /** Shift + right-click with any item. */
-export function quickEquip(player, npc, stack) {
+export function quickEquip(player, npc, stack, ask = true) {
   if (!npc.isValid || isLocked(npc)) return msg(player, "§cThat NPC is locked.");
   const slotKey = slotForItem(stack.typeId);
   const cur = getEquip(npc, slotKey);
   const go = () => giveExact(player, npc, [{ slotKey, stack, fromHand: true }]);
-  if (cur) confirm(player, "Replace item?", `${slotKey} has ${niceId(cur.id)}.\nReplace it with ${niceId(stack.typeId)}?`, "Replace", go);
+  if (cur && ask) confirm(player, "Replace item?", `${slotKey} has ${niceId(cur.id)}.\nReplace it with ${niceId(stack.typeId)}?`, "Replace", go);
   else go();
 }
 
@@ -476,7 +519,7 @@ export function openSlotMenu(player, npc, slotKey, back) {
     if (ARMOR_KEYS.includes(slotKey) && isTrimmable(cur.id)) m.btn("Add / Change Trim", ICON("trim"), () => trimPage(player, npc, self, [slotKey]));
     m.btn("Enchant This Item...", ICON("enchant"), () => openEnchantEditor(player, npc, slotKey, self));
     m.btn("Quick Glint (shiny)", ICON("enchant"), () => {
-      msg(player, equipGlint(npc, slotKey, cur.id) ? "§bGlint added." : "§cThis item can't glow from the menu — enchant it yourself and use Give Item In My Hand.");
+      msg(player, equipGlint(npc, slotKey, cur.id, player) ? "§bGlint added." : "§cMinecraft can't enchant this item, so it can't glint (blocks, food, sticks...). Tools, weapons, armor, elytra, books, compasses and more can.");
       self();
     });
     m.btn("Clear Slot", ICON("clear_x"), () => {

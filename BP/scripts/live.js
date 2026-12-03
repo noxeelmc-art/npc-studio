@@ -5,7 +5,7 @@
  * Copyright (c) 2026 NoxeelMC.
  */
 import { EasingType } from "@minecraft/server";
-import { system, world, menu, keep, sfx, clamp, orbitPoint, CAM_PRESET, ICON, npcLabel } from "./core.js";
+import { system, world, menu, modal, keep, sfx, clamp, orbitPoint, CAM_PRESET, ICON, npcLabel, NUM_MODES, getNumInput, setNumInput } from "./core.js";
 import { partLabel, isPlayerShaped } from "./skins.js";
 import { getRot, setRot, getPos, setPos, getScale, setScale, pushUndo, BONES, POS_LIMIT, jointOf, getBend, setBend, BEND_MIN, BEND_MAX } from "./rig.js";
 import { TRIM_DATA, MATERIAL_LABELS, isTrimmable } from "./trimdata.js";
@@ -51,6 +51,9 @@ export function poseRows(m, player, npc, partRow = true) {
   const pos = getPos(npc, bone.key);
   if (partRow) m.cycle("Part", partLabel(npc, bone.key, bone.label), (d) => (s.bone = wrap(s.bone + d, BONES.length)));
   m.choices("Step", STEPS.map((x) => x.name), s.step, (i) => (s.step = i));
+  // V4.37 tutorials give exact numbers: tap a number = type it (Manual) or look left / right (Motion)
+  m.choices("Tap a number", NUM_MODES.map((x) => x.split(" ")[0]), getNumInput(player), (i) => setNumInput(player, i));
+  m.btn("Type All Numbers (exact)", ICON("rename"), () => typeAll(player, npc, bone, () => m.again()), { wide: true });
   ["Tilt", "Turn", "Roll"].forEach((name, i) =>
     m.slider(name, Math.round(rot[i] * 10) / 10, { min: -180, max: 180, step: bone.key === "root" ? Math.max(1.5, step.rot) : step.rot, unit: "°" }, (v) => {
       if (!npc.isValid) return;
@@ -77,6 +80,32 @@ export function poseRows(m, player, npc, partRow = true) {
       undoOnce(npc);
       setBend(npc, k, v);
     });
+}
+
+/** One form with every number of the part (rotation, offset, elbow / knee): copy a tutorial exactly. */
+function typeAll(player, npc, bone, done) {
+  if (!npc?.isValid) return done?.();
+  const r = getRot(npc, bone.key), p = getPos(npc, bone.key);
+  const k = jointOf(bone.key);
+  const bend = k >= 0 && isPlayerShaped(npc);
+  const f = modal(`${partLabel(npc, bone.key, bone.label)}: exact numbers`);
+  const fmt = (v) => String(Math.round(v * 100) / 100);
+  ["Tilt (X)", "Turn (Y)", "Roll (Z)"].forEach((n, i) => f.text(`r${i}`, `${n} degrees, -180 to 180`, "0", fmt(r[i])));
+  ["Move X", "Move Y", "Move Z"].forEach((n, i) => f.text(`p${i}`, `${n} pixels, ${-POS_LIMIT} to ${POS_LIMIT}`, "0", fmt(p[i])));
+  if (bend) f.text("b", `${bone.key.endsWith("arm") ? "Elbow" : "Knee"} degrees, ${BEND_MIN} to ${BEND_MAX}`, "0", fmt(getBend(npc, k)));
+  f.show(player, (v) => {
+    if (!npc.isValid) return done?.();
+    const num = (x, d, lo, hi) => {
+      const n = parseFloat(String(x ?? "").replace(",", "."));
+      return Number.isFinite(n) ? clamp(n, lo, hi) : d;
+    };
+    undoOnce(npc);
+    setRot(npc, bone.key, /** @type {[number, number, number]} */ ([0, 1, 2].map((i) => num(v[`r${i}`], r[i], -180, 180))));
+    setPos(npc, bone.key, /** @type {[number, number, number]} */ ([0, 1, 2].map((i) => num(v[`p${i}`], p[i], -POS_LIMIT, POS_LIMIT))));
+    if (bend) setBend(npc, k, num(v.b, getBend(npc, k), BEND_MIN, BEND_MAX));
+    sfx(player, "ok");
+    done?.();
+  }, done);
 }
 
 /** Reset the part picked in the Pose rows. */

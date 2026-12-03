@@ -127,19 +127,34 @@ export function getScale(npc) {
 export function setScale(npc, s) {
   safeSet(npc, "scale", clamp(s, 0.1, 5));
 }
-// npcstudio:anim: low 6 bits = which animation (32+ = the mob's own), the rest = frozen frame + 1
+// npcstudio:anim: low 6 bits = which animation (32+ = the mob's own); / 64 = the frame it stands still
+// on (n x 0.05 s), or ANIM_PLAY = keeps playing. V4.37: animations stop on a frame unless you press
+// Play (a thumbnail tool: frame 5 means frame 5); the Frame slider picks the moment.
+export const ANIM_PLAY = 1023;
+export const ANIM_FRAMES = 60; // the Frame slider of the player animations (3 s)
 export function getAnim(npc) {
   return Number(safeGet(npc, "anim", 0)) % 64;
 }
-export function setAnim(npc, i) {
-  safeSet(npc, "anim", clamp(Math.round(i), 0, 63)); // a new animation plays from the start
+/** play: keep it moving (Living, the animator); otherwise it stands still on frame 0. */
+export function setAnim(npc, i, play = false) {
+  safeSet(npc, "anim", clamp(Math.round(i), 0, 63) + (play ? 64 * ANIM_PLAY : 0));
 }
-/** Java's frame slider: 0 = playing, n = frozen at (n - 1) x 0.05 s. */
+export const isAnimPlaying = (npc) => Math.floor(Number(safeGet(npc, "anim", 0)) / 64) === ANIM_PLAY;
+export function setAnimPlaying(npc, on) {
+  safeSet(npc, "anim", getAnim(npc) + 64 * (on ? ANIM_PLAY : 0));
+}
+/** The frame it stands still on (0 while playing). */
 export function getAnimFrame(npc) {
-  return Math.floor(Number(safeGet(npc, "anim", 0)) / 64);
+  const f = Math.floor(Number(safeGet(npc, "anim", 0)) / 64);
+  return f === ANIM_PLAY ? 0 : f;
 }
 export function setAnimFrame(npc, n) {
-  safeSet(npc, "anim", getAnim(npc) + 64 * clamp(Math.round(n), 0, 1023));
+  safeSet(npc, "anim", getAnim(npc) + 64 * clamp(Math.round(n), 0, ANIM_PLAY - 1));
+}
+/** The whole animation setting (which one + frame / playing), for copies. */
+export const readAnim = (npc) => Number(safeGet(npc, "anim", 0));
+export function writeAnim(npc, v) {
+  safeSet(npc, "anim", clamp(Math.round(Number(v) || 0), 0, 65535));
 }
 
 /** Full pose snapshot: { bone: {r:[x,y,z], p:[x,y,z]} } */

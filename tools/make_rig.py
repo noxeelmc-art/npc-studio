@@ -167,6 +167,29 @@ def split_geometry(g, skin):
     return True
 
 
+WHOLE = "Whole"  # suffix: the uncut limb / layer cube, shown while its joint is straight
+
+
+def add_whole(g):
+    """V4.37 seamless limbs: a cut limb shows a thin line at the joint. Each limb (and its sleeve /
+    pants layer) gets one more child bone with the original uncut cube; the render controller shows
+    it while the joint is straight and the two halves only once it bends."""
+    bones = g["bones"]
+    by = {b["name"]: b for b in bones}
+    pairs = [(limb, low) for limb, (low, _k, _s) in LIMBS.items()]
+    pairs += [(layer, lname) for layer, (_limb, lname) in LAYERS.items()]
+    added = False
+    for upper_name, lower_name in pairs:
+        up, low = by.get(upper_name), by.get(lower_name)
+        if not up or not low or not up.get("cubes") or not low.get("cubes") or upper_name + WHOLE in by:
+            continue
+        u, l = up["cubes"][0], low["cubes"][0]
+        whole = {**u, "origin": list(l["origin"]), "size": [u["size"][0], u["size"][1] + l["size"][1], u["size"][2]]}
+        bones.append({"name": upper_name + WHOLE, "parent": upper_name, "pivot": list(up["pivot"]), "cubes": [whole]})
+        added = True
+    return added
+
+
 def patch_models():
     done = 0
     for fn, skin in (("npcstudio_player.geo.json", True), ("npcstudio_outline.geo.json", False),
@@ -175,6 +198,7 @@ def patch_models():
         d = load(path)
         for g in d["minecraft:geometry"]:
             done += split_geometry(g, skin)
+            done += add_whole(g)
         save(path, d)
     return done
 
@@ -190,12 +214,44 @@ def patch_freepose():
     save(path, d)
 
 
+# ---------- 3b. player animations: stand still on a frame (V4.37) ----------
+ANIM_T = "variable.npcs_t"
+def patch_procedural():
+    """The player animations ran on query.life_time (always moving). They now read variable.npcs_t:
+    the real time while Play is on (npcstudio:anim / 64 == 1023), else the chosen frame x 0.05 s."""
+    path = P("RP", "animations", "npcstudio.procedural.json")
+    d = load(path)
+    d = deep_replace(d, "query.life_time", ANIM_T)
+    save(path, d)
+    path = P("RP", "entity", "npc_studio.json")
+    e = load(path)
+    sc = e["minecraft:client_entity"]["description"]["scripts"]
+    f = "math.floor(query.property('npcstudio:anim') / 64)"
+    sc["pre_animation"] = [f"{ANIM_T} = {f} == 1023 ? query.life_time : {f} * 0.05;"]
+    save(path, e)
+
+
 # ---------- 4. render controllers ----------
+def bend_of(limb):
+    k = LIMBS[limb][1]
+    return f"math.mod(math.floor({BD} / {64 ** k}), 64)" if k else f"math.mod({BD}, 64)"
+
+
 def part_visibility(extra_hide=None):
     vis = [{"*": True}]
+    limb_of = {**{l: l for l in LIMBS}, **{low: l for l, (low, _k, _s) in LIMBS.items()},
+               **{lay: limb for lay, (limb, _n) in LAYERS.items()}, **{n: limb for _lay, (limb, n) in LAYERS.items()}}
     for i, group in enumerate(PART_BONES):
         for bone in group:
-            vis.append({bone: f"{bit(LK, i)} == 0"})
+            shown = f"{bit(LK, i)} == 0"
+            limb = limb_of.get(bone)
+            if limb:
+                # the two halves only while the joint is bent; straight = the uncut cube (no seam)
+                vis.append({bone: f"{shown} && {bend_of(limb)} != 0"})
+                if bone in LIMBS or bone in LAYERS:
+                    vis.append({bone + WHOLE: f"{shown} && {bend_of(limb)} == 0"})
+            else:
+                vis.append({bone: shown})
     return vis
 
 
@@ -258,7 +314,9 @@ def patch_render_controllers():
     de = ce["minecraft:client_entity"]["description"]
     for i in range(16):
         de["textures"][f"glow{i}"] = f"textures/entity/npcstudio/glow{i}"
-    de["materials"]["ghost"] = "entity_alphablend"
+    # V4.37: plain entity_alphablend ignores the render controller's colour alpha (tested in game).
+    # Minecraft's warden fades its glowing layers with exactly that alpha, so its material does too.
+    de["materials"]["ghost"] = "warden_bioluminescent_layer"
     old = de["render_controllers"]
     cond_sil = (f"(query.property('npcstudio:skin_index') < 32) && {bit(FL, 6)} == 0 && "
                 f"((math.mod({FL}, 2) == 1 && {bit(FL, 9)} == 0) || {bit(LK, 7)} == 1)")
@@ -317,6 +375,7 @@ def main():
     n = patch_properties()
     m = patch_models()
     patch_freepose()
+    patch_procedural()
     patch_render_controllers()
     patch_bounds()
     left = check_no_slim_left()

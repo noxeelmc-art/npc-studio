@@ -6,7 +6,7 @@
       "bones": {
         "body": {
           "rotation": [
-            "math.sin(query.life_time * 120 + 0) * 1.2",
+            "math.sin(variable.npcs_t * 120 + 0) * 1.2",
             0,
             0
           ]
@@ -15,19 +15,19 @@
           "rotation": [
             0,
             0,
-            "(math.sin(query.life_time * 120 + 0) + 1) * 2.5"
+            "(math.sin(variable.npcs_t * 120 + 0) + 1) * 2.5"
           ]
         },
         "leftArm": {
           "rotation": [
             0,
             0,
-            "-(math.sin(query.life_time * 120 + 0) + 1) * 2.5"
+            "-(math.sin(variable.npcs_t * 120 + 0) + 1) * 2.5"
           ]
         },
         "head": {
           "rotation": [
-            "math.sin(query.life_time * 120 + 1) * 1.5",
+            "math.sin(variable.npcs_t * 120 + 1) * 1.5",
             0,
             0
           ]
@@ -39,28 +39,28 @@
       "bones": {
         "rightLeg": {
           "rotation": [
-            "math.sin(query.life_time * 400 + 0) * 30",
+            "math.sin(variable.npcs_t * 400 + 0) * 30",
             0,
             0
           ]
         },
         "leftLeg": {
           "rotation": [
-            "-math.sin(query.life_time * 400 + 0) * 30",
+            "-math.sin(variable.npcs_t * 400 + 0) * 30",
             0,
             0
           ]
         },
         "rightArm": {
           "rotation": [
-            "-math.sin(query.life_time * 400 + 0) * 30",
+            "-math.sin(variable.npcs_t * 400 + 0) * 30",
             0,
             0
           ]
         },
         "leftArm": {
           "rotation": [
-            "math.sin(query.life_time * 400 + 0) * 30",
+            "math.sin(variable.npcs_t * 400 + 0) * 30",
             0,
             0
           ]
@@ -68,7 +68,7 @@
         "root": {
           "position": [
             0,
-            "math.abs(math.sin(query.life_time * 400 + 0)) * 0.8",
+            "math.abs(math.sin(variable.npcs_t * 400 + 0)) * 0.8",
             0
           ]
         }
@@ -79,28 +79,28 @@
       "bones": {
         "rightLeg": {
           "rotation": [
-            "math.sin(query.life_time * 760 + 0) * 55",
+            "math.sin(variable.npcs_t * 760 + 0) * 55",
             0,
             0
           ]
         },
         "leftLeg": {
           "rotation": [
-            "-math.sin(query.life_time * 760 + 0) * 55",
+            "-math.sin(variable.npcs_t * 760 + 0) * 55",
             0,
             0
           ]
         },
         "rightArm": {
           "rotation": [
-            "-math.sin(query.life_time * 760 + 0) * 60",
+            "-math.sin(variable.npcs_t * 760 + 0) * 60",
             0,
             0
           ]
         },
         "leftArm": {
           "rotation": [
-            "math.sin(query.life_time * 760 + 0) * 60",
+            "math.sin(variable.npcs_t * 760 + 0) * 60",
             0,
             0
           ]
@@ -115,7 +115,7 @@
         "root": {
           "position": [
             0,
-            "math.abs(math.sin(query.life_time * 760 + 0)) * 1.6",
+            "math.abs(math.sin(variable.npcs_t * 760 + 0)) * 1.6",
             0
           ]
         }
@@ -127,7 +127,7 @@
         "root": {
           "position": [
             0,
-            "math.abs(math.sin(query.life_time * 240 + 0)) * 10",
+            "math.abs(math.sin(variable.npcs_t * 240 + 0)) * 10",
             0
           ]
         },
@@ -135,26 +135,26 @@
           "rotation": [
             0,
             0,
-            "math.abs(math.sin(query.life_time * 240 + 0)) * 35"
+            "math.abs(math.sin(variable.npcs_t * 240 + 0)) * 35"
           ]
         },
         "leftArm": {
           "rotation": [
             0,
             0,
-            "-math.abs(math.sin(query.life_time * 240 + 0)) * 35"
+            "-math.abs(math.sin(variable.npcs_t * 240 + 0)) * 35"
           ]
         },
         "rightLeg": {
           "rotation": [
-            "-math.abs(math.sin(query.life_time * 240 + 0)) * 20",
+            "-math.abs(math.sin(variable.npcs_t * 240 + 0)) * 20",
             0,
             0
           ]
         },
         "leftLeg": {
           "rotation": [
-            "-math.abs(math.sin(query.life_time * 240 + 0)) * 20",
+            "-math.abs(math.sin(variable.npcs_t * 240 + 0)) * 20",
             0,
             0
           ]
@@ -168,7 +168,7 @@
           "rotation": [
             -160,
             0,
-            "20 + math.sin(query.life_time * 600 + 0) * 20"
+            "20 + math.sin(variable.npcs_t * 600 + 0) * 20"
           ]
         },
         "head": {
@@ -185,21 +185,21 @@
       "bones": {
         "head": {
           "rotation": [
-            "math.sin(query.life_time * 500 + 0) * 4",
-            "math.sin(query.life_time * 170 + 0) * 8",
+            "math.sin(variable.npcs_t * 500 + 0) * 4",
+            "math.sin(variable.npcs_t * 170 + 0) * 8",
             0
           ]
         },
         "rightArm": {
           "rotation": [
-            "-35 + math.sin(query.life_time * 260 + 0) * 12",
-            "math.sin(query.life_time * 200 + 0) * 15",
+            "-35 + math.sin(variable.npcs_t * 260 + 0) * 12",
+            "math.sin(variable.npcs_t * 200 + 0) * 15",
             0
           ]
         },
         "leftArm": {
           "rotation": [
-            "-15 + math.sin(query.life_time * 230 + 2) * 8",
+            "-15 + math.sin(variable.npcs_t * 230 + 2) * 8",
             0,
             0
           ]
@@ -213,19 +213,19 @@
           "rotation": [
             0,
             0,
-            "math.sin(query.life_time * 360 + 0) * 10"
+            "math.sin(variable.npcs_t * 360 + 0) * 10"
           ]
         },
         "rightArm": {
           "rotation": [
-            "-150 + math.sin(query.life_time * 720 + 0) * 25",
+            "-150 + math.sin(variable.npcs_t * 720 + 0) * 25",
             0,
             15
           ]
         },
         "leftArm": {
           "rotation": [
-            "-150 - math.sin(query.life_time * 720 + 0) * 25",
+            "-150 - math.sin(variable.npcs_t * 720 + 0) * 25",
             0,
             -15
           ]
@@ -233,7 +233,7 @@
         "root": {
           "position": [
             0,
-            "math.abs(math.sin(query.life_time * 360 + 0)) * 2",
+            "math.abs(math.sin(variable.npcs_t * 360 + 0)) * 2",
             0
           ]
         },
@@ -241,7 +241,7 @@
           "rotation": [
             0,
             0,
-            "-math.sin(query.life_time * 360 + 0) * 8"
+            "-math.sin(variable.npcs_t * 360 + 0) * 8"
           ]
         }
       }
@@ -251,8 +251,8 @@
       "bones": {
         "head": {
           "rotation": [
-            "math.sin(query.life_time * 45 + 0) * 8",
-            "math.sin(query.life_time * 60 + 0) * 50",
+            "math.sin(variable.npcs_t * 45 + 0) * 8",
+            "math.sin(variable.npcs_t * 60 + 0) * 50",
             0
           ]
         }
@@ -263,15 +263,15 @@
       "bones": {
         "rightArm": {
           "rotation": [
-            "-110 + math.pow(math.abs(math.sin(query.life_time * 270 + 0)), 3) * 110",
-            "math.sin(query.life_time * 270 + 0) * 20",
+            "-110 + math.pow(math.abs(math.sin(variable.npcs_t * 270 + 0)), 3) * 110",
+            "math.sin(variable.npcs_t * 270 + 0) * 20",
             0
           ]
         },
         "body": {
           "rotation": [
             0,
-            "math.sin(query.life_time * 270 + 0) * 12",
+            "math.sin(variable.npcs_t * 270 + 0) * 12",
             0
           ]
         }
@@ -283,14 +283,14 @@
         "rightArm": {
           "rotation": [
             -75,
-            "35 + math.sin(query.life_time * 900 + 0) * 18",
+            "35 + math.sin(variable.npcs_t * 900 + 0) * 18",
             0
           ]
         },
         "leftArm": {
           "rotation": [
             -75,
-            "-35 - math.sin(query.life_time * 900 + 0) * 18",
+            "-35 - math.sin(variable.npcs_t * 900 + 0) * 18",
             0
           ]
         }
@@ -301,28 +301,28 @@
       "bones": {
         "rightArm": {
           "rotation": [
-            "-90 + math.sin(query.life_time * 200 + 0) * 5",
+            "-90 + math.sin(variable.npcs_t * 200 + 0) * 5",
             0,
             0
           ]
         },
         "leftArm": {
           "rotation": [
-            "-90 - math.sin(query.life_time * 200 + 0) * 5",
+            "-90 - math.sin(variable.npcs_t * 200 + 0) * 5",
             0,
             0
           ]
         },
         "rightLeg": {
           "rotation": [
-            "math.sin(query.life_time * 220 + 0) * 20",
+            "math.sin(variable.npcs_t * 220 + 0) * 20",
             0,
             0
           ]
         },
         "leftLeg": {
           "rotation": [
-            "-math.sin(query.life_time * 220 + 0) * 20",
+            "-math.sin(variable.npcs_t * 220 + 0) * 20",
             0,
             0
           ]
@@ -334,14 +334,14 @@
       "bones": {
         "rightLeg": {
           "rotation": [
-            "math.sin(query.life_time * 150 + 0) * 12",
+            "math.sin(variable.npcs_t * 150 + 0) * 12",
             0,
             0
           ]
         },
         "leftLeg": {
           "rotation": [
-            "-math.sin(query.life_time * 150 + 0) * 12",
+            "-math.sin(variable.npcs_t * 150 + 0) * 12",
             0,
             0
           ]
@@ -354,7 +354,7 @@
         "root": {
           "position": [
             0,
-            "4 + math.sin(query.life_time * 100 + 0) * 2",
+            "4 + math.sin(variable.npcs_t * 100 + 0) * 2",
             0
           ]
         },
@@ -362,14 +362,14 @@
           "rotation": [
             0,
             0,
-            "8 + math.sin(query.life_time * 100 + 0) * 4"
+            "8 + math.sin(variable.npcs_t * 100 + 0) * 4"
           ]
         },
         "leftArm": {
           "rotation": [
             0,
             0,
-            "-8 - math.sin(query.life_time * 100 + 0) * 4"
+            "-8 - math.sin(variable.npcs_t * 100 + 0) * 4"
           ]
         }
       }
@@ -379,14 +379,14 @@
       "bones": {
         "rightArm": {
           "rotation": [
-            "-165 + math.sin(query.life_time * 700 + 0) * 12",
+            "-165 + math.sin(variable.npcs_t * 700 + 0) * 12",
             0,
             10
           ]
         },
         "leftArm": {
           "rotation": [
-            "-165 - math.sin(query.life_time * 700 + 0) * 12",
+            "-165 - math.sin(variable.npcs_t * 700 + 0) * 12",
             0,
             -10
           ]
@@ -394,7 +394,7 @@
         "root": {
           "position": [
             0,
-            "math.abs(math.sin(query.life_time * 350 + 0)) * 3",
+            "math.abs(math.sin(variable.npcs_t * 350 + 0)) * 3",
             0
           ]
         },
@@ -412,7 +412,7 @@
       "bones": {
         "head": {
           "rotation": [
-            "math.sin(query.life_time * 500 + 0) * 14",
+            "math.sin(variable.npcs_t * 500 + 0) * 14",
             0,
             0
           ]
@@ -425,7 +425,7 @@
         "head": {
           "rotation": [
             0,
-            "math.sin(query.life_time * 600 + 0) * 25",
+            "math.sin(variable.npcs_t * 600 + 0) * 25",
             0
           ]
         }
@@ -438,7 +438,7 @@
           "rotation": [
             -150,
             -40,
-            "55 + math.sin(query.life_time * 90 + 0) * 2"
+            "55 + math.sin(variable.npcs_t * 90 + 0) * 2"
           ]
         },
         "head": {
@@ -461,20 +461,20 @@
           ],
           "position": [
             0,
-            "2 + (math.sin(query.life_time * 300 + 0) + 1) * 0.5 * 5",
+            "2 + (math.sin(variable.npcs_t * 300 + 0) + 1) * 0.5 * 5",
             0
           ]
         },
         "rightArm": {
           "rotation": [
-            "-90 + (math.sin(query.life_time * 300 + 0) + 1) * 0.5 * 50",
+            "-90 + (math.sin(variable.npcs_t * 300 + 0) + 1) * 0.5 * 50",
             0,
             0
           ]
         },
         "leftArm": {
           "rotation": [
-            "-90 + (math.sin(query.life_time * 300 + 0) + 1) * 0.5 * 50",
+            "-90 + (math.sin(variable.npcs_t * 300 + 0) + 1) * 0.5 * 50",
             0,
             0
           ]
@@ -494,7 +494,7 @@
         "head": {
           "rotation": [
             0,
-            "math.sin(query.life_time * 40 + 0) * 35",
+            "math.sin(variable.npcs_t * 40 + 0) * 35",
             0
           ]
         },
@@ -507,7 +507,7 @@
         },
         "body": {
           "rotation": [
-            "math.sin(query.life_time * 120 + 0) * 1",
+            "math.sin(variable.npcs_t * 120 + 0) * 1",
             0,
             0
           ]

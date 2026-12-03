@@ -277,7 +277,7 @@ export function openLoopAnims(player, npc, back) {
   const cur = getAnim(npc);
   const list = animList(npc);
   const mob = mobOf(npc);
-  const m = menu("Animation", mob?.anims ? `§7${mob.name}s have their own Minecraft animations at the top. Freeze one on any frame in Display.` : "§7Plays on top of the current pose, forever, on every client. Pick None to stop.");
+  const m = menu("Animation", mob?.anims ? `§7${mob.name}s have their own Minecraft animations at the top. It stands still: pick the frame in Display > Frame, or turn on Play.` : "§7Stands still on frame 0 on top of the pose: pick the frame with Display > Frame, or turn on Play.");
   const pick = (a) => () => {
     if (!npc.isValid) return;
     pushUndo(npc);
@@ -434,11 +434,21 @@ function candidates(player, s) {
       const len = Math.hypot(v.x, v.y, v.z) || 1;
       return len < 2.5 || (v.x * dir.x + v.y * dir.y + v.z * dir.z) / len > 0.6; // within ~50 degrees of the crosshair
     };
-    for (const n of dim.getEntities({ families: [NPC_FAMILY], location: at, maxDistance: 24 }).filter((n) => inFront(n.location)).slice(0, 16)) {
-      BONES.forEach((b, i) => out.push(i === ROOT_I ? tNpc(n) : tBone(n, i)));
-      if (isPlayerShaped(n)) JOINTS.forEach((_, k) => out.push(tJoint(n, k)));
+    const fxOnly = s.scopeFx !== undefined;
+    const mine = new Set();
+    if (!fxOnly) {
+      for (const n of getSelection(player)) if (n?.isValid) mine.add(n.id);
+      if (s.startNpc) mine.add(s.startNpc);
     }
-    for (const e of dim.getEntities({ type: FX_ID, location: at, maxDistance: 24 })) if (e.getDynamicProperty(FX_PARENT) === undefined) out.push(tFx(e));
+    const ok = (n) => !mine.size || mine.has(n.id);
+    if (!fxOnly)
+      for (const n of dim.getEntities({ families: [NPC_FAMILY], location: at, maxDistance: 24 }).filter((n) => ok(n) && inFront(n.location)).slice(0, 16)) {
+        BONES.forEach((b, i) => out.push(i === ROOT_I ? tNpc(n) : tBone(n, i)));
+        if (isPlayerShaped(n)) JOINTS.forEach((_, k) => out.push(tJoint(n, k)));
+      }
+    if (fxOnly || !mine.size)
+      for (const e of dim.getEntities({ type: FX_ID, location: at, maxDistance: 24 }))
+        if (e.getDynamicProperty(FX_PARENT) === undefined && (!fxOnly || e.id === s.scopeFx)) out.push(tFx(e));
   } catch {
     /* ignore */
   }
@@ -603,7 +613,10 @@ function begin(player, target, back, mode = "select") {
   const r0 = player.getRotation();
   const s = {
     player, target, mode: "select", axis: 0, last: { x: r0.x, y: r0.y }, sneak: player.isSneaking, jump: player.isJumping,
-    back, grace: 4, walk: poseWalkOn(player), undo: [], first: new Map(), grab: undefined, dirty: new Set(), space: stateFor(player).space
+    back, grace: 4, walk: poseWalkOn(player), undo: [], first: new Map(), grab: undefined, dirty: new Set(), space: stateFor(player).space,
+    // V4.37 scope: the gizmo only grabs what you chose. Started on an effect = that effect only;
+    // otherwise the NPC it started on + your selected NPCs / mobs / block props (nothing selected = any)
+    scopeFx: target?.kind === "fx" ? target.fx.id : undefined, startNpc: target?.npc?.id
   };
   gizmos.set(player.id, s);
   if (!s.walk) setWalk(player, false);
@@ -1050,6 +1063,8 @@ function tickGizmo(player, s) {
 /** Choose a target from a menu: the crosshair leaves it alone until you look somewhere else. */
 function choose(player, s, t) {
   s.target = t;
+  if (t?.npc) s.startNpc = t.npc.id; // picked from the list: it is yours to grab now
+  else if (t?.kind === "fx" && s.scopeFx !== undefined) s.scopeFx = t.fx.id;
   const r = player.getRotation();
   s.hold = { x: r.x, y: r.y };
 }
@@ -1150,6 +1165,7 @@ function duplicate(player, s, t, resume) {
     const c = duplicateFx(t.fx);
     if (c) {
       s.target = tFx(c);
+      if (s.scopeFx !== undefined) s.scopeFx = c.id; // the copy is what you work on now
       s.cand = undefined;
       setMode(player, s, "pos");
     }
@@ -1162,6 +1178,7 @@ function duplicate(player, s, t, resume) {
     const copy = t.npc.dimension.getEntities({ families: [NPC_FAMILY], location: t.npc.location, maxDistance: 6 }).find((n) => !before.has(n.id));
     if (copy) {
       s.target = tNpc(copy);
+      s.startNpc = copy.id;
       s.cand = undefined;
       setMode(player, s, "pos");
     }

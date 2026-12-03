@@ -13,6 +13,7 @@
 import { world, system, menu, modal, msg, ICON, NPC_FAMILY, NPC_ID, MOB_TAG, CAMERA_ID, forward, right, getJson, setJson, npcLabel, npcsNear } from "./core.js";
 import { applyPose, expandPreset, pushUndo, getScale, getRot, setRot } from "./rig.js";
 import { ALL_POSES } from "./poses.js";
+import { npcHead } from "./skins.js";
 
 // saddle height (blocks) and forward offset, from vanilla seat positions
 const SEATS = {
@@ -309,7 +310,7 @@ export function openPutNpcOn(player, mob, back) {
     return back?.();
   }
   const m = menu(`Who rides the ${mobName(mob)}?`);
-  npcs.forEach((n) => m.btn(npcLabel(n), `textures/ui/npcstudio/heads/skin${n.getProperty("npcstudio:skin_index") ?? 0}`, () => {
+  npcs.forEach((n) => m.btn(npcLabel(n), npcHead(n), () => {
     mountNpc(player, n, mob);
     back?.();
   }));

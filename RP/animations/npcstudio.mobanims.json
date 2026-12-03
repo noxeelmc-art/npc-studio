@@ -4,20 +4,20 @@
   "animation.npcstudio.mobanim.zombie.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "-90.0 - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 1.2 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0) * 57.3) * 0.4) - (math.sin(query.life_time * 76.776372) * 2.865) - this",
-      "5.73 - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 0.6) - this",
-      "math.cos(query.life_time * 103.13244) * -2.865 - 2.865 - this"
+      "-90.0 - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 1.2 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0) * 57.3) * 0.4) - (math.sin(query.anim_time * 76.776372) * 2.865) - (0)",
+      "5.73 - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 0.6) - (0)",
+      "math.cos(query.anim_time * 103.13244) * -2.865 - 2.865 - (0)"
      ]
     },
     "rightArm": {
      "rotation": [
-      "90.0 * (variable.is_brandishing_spear - 1.0) - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 1.2 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0) * 57.3) * 0.4) + (math.sin(query.life_time * 76.776372) * 2.865) - this",
-      "(math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 0.6 - 5.73 - this",
-      "math.cos(query.life_time * 103.13244) * 2.865 + 2.865 - this"
+      "90.0 * (variable.is_brandishing_spear - 1.0) - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 1.2 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0) * 57.3) * 0.4) + (math.sin(query.anim_time * 76.776372) * 2.865) - (0)",
+      "(math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 0.6 - 5.73 - (0)",
+      "math.cos(query.anim_time * 103.13244) * 2.865 + 2.865 - (0)"
      ]
     }
    }
@@ -25,20 +25,20 @@
   "animation.npcstudio.mobanim.husk.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "-90.0 - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 1.2 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0) * 57.3) * 0.4) - (math.sin(query.life_time * 76.776372) * 2.865) - this",
-      "5.73 - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 0.6) - this",
-      "math.cos(query.life_time * 103.13244) * -2.865 - 2.865 - this"
+      "-90.0 - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 1.2 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0) * 57.3) * 0.4) - (math.sin(query.anim_time * 76.776372) * 2.865) - (0)",
+      "5.73 - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 0.6) - (0)",
+      "math.cos(query.anim_time * 103.13244) * -2.865 - 2.865 - (0)"
      ]
     },
     "rightArm": {
      "rotation": [
-      "90.0 * (variable.is_brandishing_spear - 1.0) - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 1.2 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0) * 57.3) * 0.4) + (math.sin(query.life_time * 76.776372) * 2.865) - this",
-      "(math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 0.6 - 5.73 - this",
-      "math.cos(query.life_time * 103.13244) * 2.865 + 2.865 - this"
+      "90.0 * (variable.is_brandishing_spear - 1.0) - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 1.2 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0) * 57.3) * 0.4) + (math.sin(query.anim_time * 76.776372) * 2.865) - (0)",
+      "(math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 0.6 - 5.73 - (0)",
+      "math.cos(query.anim_time * 103.13244) * 2.865 + 2.865 - (0)"
      ]
     }
    }
@@ -46,20 +46,20 @@
   "animation.npcstudio.mobanim.drowned.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "-90.0 - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 1.2 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0) * 57.3) * 0.4) - (math.sin(query.life_time * 76.776372) * 2.865) - this",
-      "5.73 - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 0.6) - this",
-      "math.cos(query.life_time * 103.13244) * -2.865 - 2.865 - this"
+      "-90.0 - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 1.2 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0) * 57.3) * 0.4) - (math.sin(query.anim_time * 76.776372) * 2.865) - (0)",
+      "5.73 - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 0.6) - (0)",
+      "math.cos(query.anim_time * 103.13244) * -2.865 - 2.865 - (0)"
      ]
     },
     "rightArm": {
      "rotation": [
-      "90.0 * (variable.is_brandishing_spear - 1.0) - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 1.2 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0) * 57.3) * 0.4) + (math.sin(query.life_time * 76.776372) * 2.865) - this",
-      "(math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 0.6 - 5.73 - this",
-      "math.cos(query.life_time * 103.13244) * 2.865 + 2.865 - this"
+      "90.0 * (variable.is_brandishing_spear - 1.0) - ((math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 1.2 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0) * 57.3) * 0.4) + (math.sin(query.anim_time * 76.776372) * 2.865) - (0)",
+      "(math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 57.3) * 0.6 - 5.73 - (0)",
+      "math.cos(query.anim_time * 103.13244) * 2.865 + 2.865 - (0)"
      ]
     }
    }
@@ -67,20 +67,20 @@
   "animation.npcstudio.mobanim.skeleton.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "-68.75 * math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) + 22.92 * (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) - 90.0 - this",
-      "5.73 - math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 34.38 - this",
-      "-this"
+      "-68.75 * math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) + 22.92 * (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) - 90.0 - (0)",
+      "5.73 - math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 34.38 - (0)",
+      "-(0)"
      ]
     },
     "rightArm": {
      "rotation": [
-      "-68.75 * math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) + 22.92 * (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) - 90.0 - this",
-      "-5.73 + math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 34.38 - this",
-      "-this"
+      "-68.75 * math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) + 22.92 * (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) - 90.0 - (0)",
+      "-5.73 + math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 34.38 - (0)",
+      "-(0)"
      ]
     }
    }
@@ -88,20 +88,20 @@
   "animation.npcstudio.mobanim.wither_skeleton.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "-68.75 * math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) + 22.92 * (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) - 90.0 - this",
-      "5.73 - math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 34.38 - this",
-      "-this"
+      "-68.75 * math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) + 22.92 * (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) - 90.0 - (0)",
+      "5.73 - math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 34.38 - (0)",
+      "-(0)"
      ]
     },
     "rightArm": {
      "rotation": [
-      "-68.75 * math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) + 22.92 * (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) - 90.0 - this",
-      "-5.73 + math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 34.38 - this",
-      "-this"
+      "-68.75 * math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) + 22.92 * (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) - 90.0 - (0)",
+      "-5.73 + math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 34.38 - (0)",
+      "-(0)"
      ]
     }
    }
@@ -109,19 +109,19 @@
   "animation.npcstudio.mobanim.enderman.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "hat": {
      "position": [
       0.0,
-      "-5.0 - this",
+      "-5.0 - (0)",
       0.0
      ]
     },
     "head": {
      "position": [
       0.0,
-      "5.0 - this",
+      "5.0 - (0)",
       0.0
      ]
     }
@@ -130,20 +130,20 @@
   "animation.npcstudio.mobanim.enderman.1": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "-28.65 - this",
+      "-28.65 - (0)",
       0.0,
-      "-2.87 - this"
+      "-2.87 - (0)"
      ]
     },
     "rightArm": {
      "rotation": [
-      "-28.65 - this",
+      "-28.65 - (0)",
       0.0,
-      "2.87 - this"
+      "2.87 - (0)"
      ]
     }
    }
@@ -151,7 +151,7 @@
   "animation.npcstudio.mobanim.creeper.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "scale": [
@@ -200,32 +200,32 @@
   "animation.npcstudio.mobanim.creeper.1": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "rightLeg": {
      "rotation": [
-      "variable.leg_rot - this",
+      "variable.leg_rot - (0)",
       0.0,
       0.0
      ]
     },
     "leftLeg": {
      "rotation": [
-      "-variable.leg_rot - this",
+      "-variable.leg_rot - (0)",
       0.0,
       0.0
      ]
     },
     "rightArm": {
      "rotation": [
-      "-variable.leg_rot - this",
+      "-variable.leg_rot - (0)",
       0.0,
       0.0
      ]
     },
     "leftArm": {
      "rotation": [
-      "variable.leg_rot - this",
+      "variable.leg_rot - (0)",
       0.0,
       0.0
      ]
@@ -235,19 +235,19 @@
   "animation.npcstudio.mobanim.pillager.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "math.lerp(-90.0 + 34.38, -90.0, variable.crossbow_charge)  -this",
-      "math.lerp(22.92, 48.70, variable.crossbow_charge) -this",
+      "math.lerp(-90.0 + 34.38, -90.0, variable.crossbow_charge)  -(0)",
+      "math.lerp(22.92, 48.70, variable.crossbow_charge) -(0)",
       0.0
      ]
     },
     "rightArm": {
      "rotation": [
-      "-90.0 + 34.38 -this",
-      "-45.84 -this",
+      "-90.0 + 34.38 -(0)",
+      "-45.84 -(0)",
       0.0
      ]
     }
@@ -256,19 +256,19 @@
   "animation.npcstudio.mobanim.pillager.1": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "-85.94 + query.target_x_rotation -this",
-      "34.38 + math.clamp(query.target_y_rotation, -45, 25) -this",
+      "-85.94 + query.target_x_rotation -(0)",
+      "34.38 + math.clamp(query.target_y_rotation, -45, 25) -(0)",
       0.0
      ]
     },
     "rightArm": {
      "rotation": [
-      "-90.0 + 5.73 + query.target_x_rotation -this",
-      "-17.19 + math.clamp(query.target_y_rotation, -25, 45) -this",
+      "-90.0 + 5.73 + query.target_x_rotation -(0)",
+      "-17.19 + math.clamp(query.target_y_rotation, -25, 45) -(0)",
       0.0
      ]
     }
@@ -277,18 +277,18 @@
   "animation.npcstudio.mobanim.vindicator.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "query.is_riding ? 0.0 : ((math.cos(query.life_time * 20.0 * 10.89) * 28.65) + (math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 68.76 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) * 22.92))",
+      "query.is_riding ? 0.0 : ((math.cos(query.anim_time * 20.0 * 10.89) * 28.65) + (math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 68.76 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) * 22.92))",
       0.0,
       0.0
      ]
     },
     "rightArm": {
      "rotation": [
-      "(-108 + math.cos(query.life_time * 20.0 * 3.84) * 2.87) + (math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 126.05 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) * 22.92)",
+      "(-108 + math.cos(query.anim_time * 20.0 * 3.84) * 2.87) + (math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 126.05 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) * 22.92)",
       0.0,
       0.0
      ]
@@ -298,21 +298,21 @@
   "animation.npcstudio.mobanim.evoker.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "math.cos(query.life_time * 763.4) * 14.3239 - this",
-      "-this",
-      "-135.0 - this"
+      "math.cos(query.anim_time * 763.4) * 14.3239 - (0)",
+      "-(0)",
+      "-135.0 - (0)"
      ],
      "scale": 1.0
     },
     "rightArm": {
      "rotation": [
-      "math.cos(query.life_time * 763.4) * 14.3239 - this",
-      "-this",
-      "135.0 - this"
+      "math.cos(query.anim_time * 763.4) * 14.3239 - (0)",
+      "-(0)",
+      "135.0 - (0)"
      ],
      "scale": 1.0
     }
@@ -321,7 +321,7 @@
   "animation.npcstudio.mobanim.piglin.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
@@ -342,7 +342,7 @@
   "animation.npcstudio.mobanim.piglin.1": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftear": {
      "rotation": [
@@ -391,20 +391,20 @@
   "animation.npcstudio.mobanim.piglin.2": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "(math.cos(query.life_time * 20.0 * 10.89) * 28.65) + (math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 68.76 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) * 22.92)",
+      "(math.cos(query.anim_time * 20.0 * 10.89) * 28.65) + (math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 68.76 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) * 22.92)",
       0.0,
       0.0
      ]
     },
     "rightArm": {
      "rotation": [
-      "-100 + (variable.attack2 * 2.2 - variable.attack * 0.4) + variable.x_bob - this",
-      "variable.attack2 * 0.6 - 5.73 - this",
-      "variable.z_bob - this"
+      "-100 + (variable.attack2 * 2.2 - variable.attack * 0.4) + variable.x_bob - (0)",
+      "variable.attack2 * 0.6 - 5.73 - (0)",
+      "variable.z_bob - (0)"
      ]
     }
    }
@@ -412,19 +412,19 @@
   "animation.npcstudio.mobanim.piglin.3": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "-85.94 + query.target_x_rotation -this",
-      "34.38 + math.clamp(query.target_y_rotation, -45, 25) -this",
+      "-85.94 + query.target_x_rotation -(0)",
+      "34.38 + math.clamp(query.target_y_rotation, -45, 25) -(0)",
       0.0
      ]
     },
     "rightArm": {
      "rotation": [
-      "-90.0 + 5.73 + query.target_x_rotation -this",
-      "-17.19 + math.clamp(query.target_y_rotation, -25, 45) -this",
+      "-90.0 + 5.73 + query.target_x_rotation -(0)",
+      "-17.19 + math.clamp(query.target_y_rotation, -25, 45) -(0)",
       0.0
      ]
     }
@@ -433,7 +433,7 @@
   "animation.npcstudio.mobanim.piglin_brute.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
@@ -454,7 +454,7 @@
   "animation.npcstudio.mobanim.piglin_brute.1": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftear": {
      "rotation": [
@@ -503,20 +503,20 @@
   "animation.npcstudio.mobanim.piglin_brute.2": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "(math.cos(query.life_time * 20.0 * 10.89) * 28.65) + (math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 68.76 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) * 22.92)",
+      "(math.cos(query.anim_time * 20.0 * 10.89) * 28.65) + (math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 68.76 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) * 22.92)",
       0.0,
       0.0
      ]
     },
     "rightArm": {
      "rotation": [
-      "-100 + (variable.attack2 * 2.2 - variable.attack * 0.4) + variable.x_bob - this",
-      "variable.attack2 * 0.6 - 5.73 - this",
-      "variable.z_bob - this"
+      "-100 + (variable.attack2 * 2.2 - variable.attack * 0.4) + variable.x_bob - (0)",
+      "variable.attack2 * 0.6 - 5.73 - (0)",
+      "variable.z_bob - (0)"
      ]
     }
    }
@@ -524,19 +524,19 @@
   "animation.npcstudio.mobanim.piglin_brute.3": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "-85.94 + query.target_x_rotation -this",
-      "34.38 + math.clamp(query.target_y_rotation, -45, 25) -this",
+      "-85.94 + query.target_x_rotation -(0)",
+      "34.38 + math.clamp(query.target_y_rotation, -45, 25) -(0)",
       0.0
      ]
     },
     "rightArm": {
      "rotation": [
-      "-90.0 + 5.73 + query.target_x_rotation -this",
-      "-17.19 + math.clamp(query.target_y_rotation, -25, 45) -this",
+      "-90.0 + 5.73 + query.target_x_rotation -(0)",
+      "-17.19 + math.clamp(query.target_y_rotation, -25, 45) -(0)",
       0.0
      ]
     }
@@ -545,7 +545,7 @@
   "animation.npcstudio.mobanim.zombified_piglin.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
@@ -566,7 +566,7 @@
   "animation.npcstudio.mobanim.zombified_piglin.1": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftear": {
      "rotation": [
@@ -615,20 +615,20 @@
   "animation.npcstudio.mobanim.zombified_piglin.2": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "(math.cos(query.life_time * 20.0 * 10.89) * 28.65) + (math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 68.76 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) * 22.92)",
+      "(math.cos(query.anim_time * 20.0 * 10.89) * 28.65) + (math.sin(math.mod(query.anim_time * 1.2, 1) * 180.0) * 68.76 - (math.sin((1.0 - (1.0 - math.mod(query.anim_time * 1.2, 1)) * (1.0 - math.mod(query.anim_time * 1.2, 1))) * 180.0)) * 22.92)",
       0.0,
       0.0
      ]
     },
     "rightArm": {
      "rotation": [
-      "-100 + (variable.attack2 * 2.2 - variable.attack * 0.4) + variable.x_bob - this",
-      "variable.attack2 * 0.6 - 5.73 - this",
-      "variable.z_bob - this"
+      "-100 + (variable.attack2 * 2.2 - variable.attack * 0.4) + variable.x_bob - (0)",
+      "variable.attack2 * 0.6 - 5.73 - (0)",
+      "variable.z_bob - (0)"
      ]
     }
    }
@@ -636,19 +636,19 @@
   "animation.npcstudio.mobanim.zombified_piglin.3": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": [
-      "-85.94 + query.target_x_rotation -this",
-      "34.38 + math.clamp(query.target_y_rotation, -45, 25) -this",
+      "-85.94 + query.target_x_rotation -(0)",
+      "34.38 + math.clamp(query.target_y_rotation, -45, 25) -(0)",
       0.0
      ]
     },
     "rightArm": {
      "rotation": [
-      "-90.0 + 5.73 + query.target_x_rotation -this",
-      "-17.19 + math.clamp(query.target_y_rotation, -25, 45) -this",
+      "-90.0 + 5.73 + query.target_x_rotation -(0)",
+      "-17.19 + math.clamp(query.target_y_rotation, -25, 45) -(0)",
       0.0
      ]
     }
@@ -657,20 +657,20 @@
   "animation.npcstudio.mobanim.vex.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "rightArm": {
      "rotation": [
-      "variable.empty_handed ? -70.0 - this : (query.is_item_equipped(0) ? 210.0 - this : this)",
-      "variable.empty_handed ? this : (query.is_item_equipped(0) ? 15.0 - this : this)",
-      "variable.empty_handed ? this : (query.is_item_equipped(0) ? -25.0 - 32.34 - this : this)"
+      "variable.empty_handed ? -70.0 - (0) : (query.is_item_equipped(0) ? 210.0 - (0) : (0))",
+      "variable.empty_handed ? (0) : (query.is_item_equipped(0) ? 15.0 - (0) : (0))",
+      "variable.empty_handed ? (0) : (query.is_item_equipped(0) ? -25.0 - 32.34 - (0) : (0))"
      ]
     },
     "leftArm": {
      "rotation": [
-      "variable.empty_handed ? -70.0 - this : (query.is_item_equipped(1) ? 210.0 - this : this)",
-      "variable.empty_handed ? this : (query.is_item_equipped(1) ? -15.0 - this : this)",
-      "variable.empty_handed ? this : (query.is_item_equipped(1) ? 25.0 + 32.34 - this : this)"
+      "variable.empty_handed ? -70.0 - (0) : (query.is_item_equipped(1) ? 210.0 - (0) : (0))",
+      "variable.empty_handed ? (0) : (query.is_item_equipped(1) ? -15.0 - (0) : (0))",
+      "variable.empty_handed ? (0) : (query.is_item_equipped(1) ? 25.0 + 32.34 - (0) : (0))"
      ]
     }
    }
@@ -678,7 +678,7 @@
   "animation.npcstudio.mobanim.vex.1": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": {
@@ -720,16 +720,16 @@
     },
     "leftLeg": {
      "rotation": [
-      "27.0 - this",
-      "-(15.0 + math.cos(query.life_time * 916.8) * 9.0) - this",
-      "-45.0 - this"
+      "27.0 - (0)",
+      "-(15.0 + math.cos(query.anim_time * 916.8) * 9.0) - (0)",
+      "-45.0 - (0)"
      ]
     },
     "rightLeg": {
      "rotation": [
-      "27.0 - this",
-      "15.0 + math.cos(query.life_time * 916.8) * 9.0 - this",
-      "45.0 - this"
+      "27.0 - (0)",
+      "15.0 + math.cos(query.anim_time * 916.8) * 9.0 - (0)",
+      "45.0 - (0)"
      ]
     },
     "rightItem": {
@@ -743,7 +743,7 @@
   "animation.npcstudio.mobanim.iron_golem.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "rightArm": {
      "rotation": [
@@ -764,7 +764,7 @@
   "animation.npcstudio.mobanim.iron_golem.1": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "rightArm": {
      "rotation": [
@@ -778,7 +778,7 @@
   "animation.npcstudio.mobanim.iron_golem.2": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": [
@@ -813,7 +813,7 @@
   "animation.npcstudio.mobanim.warden.0": {
    "loop": true,
    "animation_length": 4.2,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {
@@ -1388,7 +1388,7 @@
   "animation.npcstudio.mobanim.warden.1": {
    "loop": true,
    "animation_length": 3.32,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {
@@ -1619,7 +1619,7 @@
   "animation.npcstudio.mobanim.warden.2": {
    "loop": true,
    "animation_length": 6.64,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {
@@ -3262,7 +3262,7 @@
   "animation.npcstudio.mobanim.warden.3": {
    "loop": true,
    "animation_length": 5.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {
@@ -4142,7 +4142,7 @@
   "animation.npcstudio.mobanim.warden.4": {
    "loop": true,
    "animation_length": 3.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {
@@ -4709,7 +4709,7 @@
   "animation.npcstudio.mobanim.warden.5": {
    "loop": true,
    "animation_length": 0.33333,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {
@@ -4996,7 +4996,7 @@
   "animation.npcstudio.mobanim.warden.6": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "left_tendril": {
      "rotation": [
@@ -5017,7 +5017,7 @@
   "animation.npcstudio.mobanim.allay.0": {
    "loop": true,
    "animation_length": 2.75,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "head": {
      "rotation": {
@@ -5176,7 +5176,7 @@
   "animation.npcstudio.mobanim.allay.1": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "head": {
      "rotation": {
@@ -5541,7 +5541,7 @@
   "animation.npcstudio.mobanim.allay.2": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "head": {
      "position": {
@@ -5790,7 +5790,7 @@
   "animation.npcstudio.mobanim.allay.3": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "rightArm": {
      "rotation": {
@@ -5834,7 +5834,7 @@
   "animation.npcstudio.mobanim.cow.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "rightLeg": {
      "rotation": [
@@ -5869,7 +5869,7 @@
   "animation.npcstudio.mobanim.mooshroom.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "rightLeg": {
      "rotation": [
@@ -5904,7 +5904,7 @@
   "animation.npcstudio.mobanim.pig.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "rightLeg": {
      "rotation": [
@@ -5939,73 +5939,73 @@
   "animation.npcstudio.mobanim.wolf.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "position": [
-      "-this",
-      "-18 - this",
-      "-this"
+      "-(-0)",
+      "-18 - (-14 - 0)",
+      "-(2.0 - 0)"
      ],
      "rotation": [
-      "45.0 - this",
+      "45.0 - (90 - 0)",
       0.0,
       0.0
      ]
     },
     "rightLeg": {
      "position": [
-      "-2.5 - this",
-      "-22 - this",
-      "2 - this"
+      "-2.5 - (-2.5 - 0)",
+      "-22 - (-16 - 0)",
+      "2 - (7 - 0)"
      ],
      "rotation": [
-      "270 - this",
+      "270 - (0)",
       0.0,
       0.0
      ]
     },
     "leftLeg": {
      "position": [
-      "0.5 - this",
-      "-22 - this",
-      "2 - this"
+      "0.5 - (0.5 - 0)",
+      "-22 - (-16 - 0)",
+      "2 - (7 - 0)"
      ],
      "rotation": [
-      "270 - this",
+      "270 - (0)",
       0.0,
       0.0
      ]
     },
     "rightArm": {
      "position": [
-      "-2.49 - this",
-      "-17 - this",
-      "-4 - this"
+      "-2.49 - (-2.5 - 0)",
+      "-17 - (-16 - 0)",
+      "-4 - (-4 - 0)"
      ],
      "rotation": [
-      "333 - this",
+      "333 - (0)",
       0.0,
       0.0
      ]
     },
     "leftArm": {
      "position": [
-      "0.51 - this",
-      "-17 - this",
-      "-4 - this"
+      "0.51 - (0.5 - 0)",
+      "-17 - (-16 - 0)",
+      "-4 - (-4 - 0)"
      ],
      "rotation": [
-      "333 - this",
+      "333 - (0)",
       0.0,
       0.0
      ]
     },
     "tail": {
      "position": [
-      "-1.0 - this",
-      "-21 - this",
-      "6.0 - this"
+      "-1.0 - (-1.0 - 0)",
+      "-21 - (-12 - 0)",
+      "6.0 - (8.0 - 0)"
      ],
      "rotation": [
       0.0,
@@ -6015,13 +6015,13 @@
     },
     "upperbody": {
      "position": [
-      "-1.0 - this",
-      "-16 - this",
-      "-3.0 - this"
+      "-1.0 - (-1.0 - 0)",
+      "-16 - (-14 - 0)",
+      "-3.0 - (-3.0 - 0)"
      ],
      "rotation": [
-      "72 - this",
-      "-this",
+      "72 - (90 - 0)",
+      "-(0.0)",
       0.0
      ]
     }
@@ -6030,20 +6030,20 @@
   "animation.npcstudio.mobanim.wolf.1": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": [
       0.0,
       0.0,
-      "variable.body_rot_z - this"
+      "variable.body_rot_z - (0.0)"
      ]
     },
     "upperbody": {
      "rotation": [
       0.0,
       0.0,
-      "variable.upper_body_rot_z - this"
+      "variable.upper_body_rot_z - (0.0)"
      ]
     }
    }
@@ -6051,7 +6051,7 @@
   "animation.npcstudio.mobanim.wolf.2": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "rightLeg": {
      "rotation": [
@@ -6086,7 +6086,7 @@
   "animation.npcstudio.mobanim.fox.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "position": [
@@ -6177,7 +6177,7 @@
   "animation.npcstudio.mobanim.fox.1": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "position": [
@@ -6200,7 +6200,7 @@
      "rotation": [
       0.0,
       -115.0,
-      "math.cos(query.anim_time * 160.0) + 90 -this"
+      "math.cos(query.anim_time * 160.0) + 90 -(0)"
      ]
     },
     "tail": {
@@ -6220,7 +6220,7 @@
   "animation.npcstudio.mobanim.fox.2": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "position": [
@@ -6299,7 +6299,7 @@
   "animation.npcstudio.mobanim.fox.3": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "position": [
@@ -6330,7 +6330,7 @@
   "animation.npcstudio.mobanim.fox.4": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "position": [
@@ -6340,7 +6340,7 @@
      ],
      "rotation": [
       0.0,
-      "math.cos(query.life_time * 20.0 * 53.7) * 5.0 -this",
+      "math.cos(query.anim_time * 20.0 * 53.7) * 5.0 -(0.0)",
       0.0
      ]
     },
@@ -6407,7 +6407,7 @@
     "tail": {
      "rotation": [
       0.0,
-      "math.cos(query.life_time * 20.0 * 53.7) * 10.0 -this",
+      "math.cos(query.anim_time * 20.0 * 53.7) * 10.0 -(0)",
       0.0
      ]
     }
@@ -6416,7 +6416,7 @@
   "animation.npcstudio.mobanim.fox.5": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "rightLeg": {
      "rotation": [
@@ -6451,7 +6451,7 @@
   "animation.npcstudio.mobanim.horse.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": [
@@ -6476,14 +6476,14 @@
     },
     "leftArm": {
      "rotation": [
-      "(-60.0 + math.cos((query.life_time * 20.0) * 34.38) * 57.3) * variable.stand_anim",
+      "(-60.0 + math.cos((query.anim_time * 20.0) * 34.38) * 57.3) * variable.stand_anim",
       0.0,
       0.0
      ]
     },
     "rightArm": {
      "rotation": [
-      "(-60.0 - math.cos((query.life_time * 20.0) * 34.38) * 57.3) * variable.stand_anim",
+      "(-60.0 - math.cos((query.anim_time * 20.0) * 34.38) * 57.3) * variable.stand_anim",
       0.0,
       0.0
      ]
@@ -6507,11 +6507,11 @@
   "animation.npcstudio.mobanim.horse.1": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "head": {
      "rotation": [
-      "variable.eat_anim * (110.0 + math.sin((query.life_time * 20.0) * 57.3) * 2.86)",
+      "variable.eat_anim * (110.0 + math.sin((query.anim_time * 20.0) * 57.3) * 2.86)",
       0.0,
       0.0
      ]
@@ -6521,7 +6521,7 @@
   "animation.npcstudio.mobanim.horse.2": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftLeg": {
      "rotation": [
@@ -6556,7 +6556,7 @@
   "animation.npcstudio.mobanim.camel.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": [
@@ -6630,7 +6630,7 @@
   "animation.npcstudio.mobanim.camel.1": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {
@@ -6965,7 +6965,7 @@
   "animation.npcstudio.mobanim.camel.2": {
    "loop": true,
    "animation_length": 2.6,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {
@@ -7435,7 +7435,7 @@
   "animation.npcstudio.mobanim.camel.3": {
    "loop": true,
    "animation_length": 0.5,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {
@@ -7748,7 +7748,7 @@
   "animation.npcstudio.mobanim.camel.4": {
    "loop": true,
    "animation_length": 4.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "head": {
      "rotation": [
@@ -7918,7 +7918,7 @@
   "animation.npcstudio.mobanim.camel.5": {
    "loop": true,
    "animation_length": 1.5,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "root_v": {
      "rotation": {
@@ -8365,7 +8365,7 @@
   "animation.npcstudio.mobanim.spider.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "rightLeg": {
      "rotation": [
@@ -8428,7 +8428,7 @@
   "animation.npcstudio.mobanim.axolotl.0": {
    "loop": true,
    "animation_length": 2.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": [
@@ -8477,7 +8477,7 @@
   "animation.npcstudio.mobanim.axolotl.1": {
    "loop": true,
    "animation_length": 2.8,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {
@@ -8892,7 +8892,7 @@
   "animation.npcstudio.mobanim.axolotl.2": {
    "loop": true,
    "animation_length": 1.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {
@@ -9421,7 +9421,7 @@
   "animation.npcstudio.mobanim.axolotl.3": {
    "loop": true,
    "animation_length": 2.72,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {
@@ -9980,7 +9980,7 @@
   "animation.npcstudio.mobanim.frog.0": {
    "loop": true,
    "animation_length": 0.375,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {
@@ -10117,7 +10117,7 @@
   "animation.npcstudio.mobanim.frog.1": {
    "loop": true,
    "animation_length": 1.25,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "leftArm": {
      "rotation": {
@@ -10397,7 +10397,7 @@
   "animation.npcstudio.mobanim.frog.2": {
    "loop": true,
    "animation_length": 1.04167,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {
@@ -10848,7 +10848,7 @@
   "animation.npcstudio.mobanim.frog.3": {
    "loop": true,
    "animation_length": 3.0,
-   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) > 0 ? (math.floor(query.property('npcstudio:anim') / 64) - 1) * 0.05 : query.anim_time + query.delta_time",
+   "anim_time_update": "math.floor(query.property('npcstudio:anim') / 64) == 1023 ? query.anim_time + query.delta_time : math.floor(query.property('npcstudio:anim') / 64) * 0.05",
    "bones": {
     "body": {
      "rotation": {

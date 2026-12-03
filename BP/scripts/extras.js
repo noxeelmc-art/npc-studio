@@ -44,7 +44,7 @@ export function setSneak(npc, on) {
 // ---------- Living: the breathing idle loop ----------
 export const isLiving = (npc) => getAnim(npc) === 1;
 export function setLiving(npc, on) {
-  setAnim(npc, on ? 1 : 0);
+  setAnim(npc, on ? 1 : 0, true); // breathing always moves
 }
 
 // ---------- Look At / Flip ----------

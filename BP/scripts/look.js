@@ -10,6 +10,7 @@
  *   12-15  mob variant
  *   18-19  opacity (0 solid, 1 = 75 %, 2 = 50 %, 3 = 25 %)
  *   16-17  hurt flash strength
+ *   6      saddle (horse, camel)          20-22  horse armor (0 none, then HORSE_ARMOR)
  * Copyright (c) 2026 NoxeelMC.
  */
 import { refreshOutline } from "./selection.js";
@@ -81,6 +82,18 @@ export const OPACITY = [100, 75, 50, 25];
 export const getOpacity = (npc) => bits(npc, 18, 3);
 export function setOpacity(npc, n) {
   setBits(npc, 18, 3, Math.max(0, Math.min(3, n | 0)));
+}
+
+// ---------- mob gear (V4.37): saddle and horse armor ----------
+export const HORSE_ARMOR = ["None", "Leather", "Iron", "Gold", "Diamond", "Copper", "Netherite"];
+export const HORSE_ARMOR_ITEMS = [undefined, "leather_horse_armor", "iron_horse_armor", "golden_horse_armor", "diamond_horse_armor", "copper_horse_armor", "netherite_horse_armor"];
+export const hasSaddle = (npc) => bits(npc, 6, 1) === 1;
+export function setSaddle(npc, on) {
+  setBits(npc, 6, 1, on ? 1 : 0);
+}
+export const getHorseArmor = (npc) => Math.min(bits(npc, 20, 7), HORSE_ARMOR.length - 1);
+export function setHorseArmor(npc, n) {
+  setBits(npc, 20, 7, Math.max(0, Math.min(HORSE_ARMOR.length - 1, n | 0)));
 }
 
 // ---------- hurt flash strength / mob variant ----------

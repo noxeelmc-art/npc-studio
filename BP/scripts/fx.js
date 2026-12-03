@@ -34,7 +34,7 @@ const PIC = {
   dragon_fireball: "textures/items/dragon_fireball", snowball: "textures/items/snowball", egg: "textures/items/egg", ender_pearl: "textures/items/ender_pearl",
   wind_charge: "textures/items/wind_charge", splash_potion: "textures/items/potion_bottle_splash", xp_bottle: "textures/items/experience_bottle",
   firework: "textures/items/fireworks", totem: "textures/items/totem", snow: "textures/items/snowball", ice: "textures/blocks/ice",
-  splash: "textures/items/bucket_water", explosion: "textures/blocks/tnt_side", lightning: "textures/items/lightning_rod",
+  splash: "textures/items/bucket_water", explosion: "textures/blocks/tnt_side", lightning: "textures/blocks/lightning_rod",
   cracks: "textures/items/iron_pickaxe", shulker_box: "textures/blocks/shulker_top_purple", end_crystal: "textures/items/end_crystal"
 };
 const pic = (k) => PIC[k.key] ?? ICON("fx_burst");

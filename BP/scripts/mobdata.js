@@ -604,7 +604,9 @@ export const MOBS = [
    "Black",
    "Skeleton",
    "Zombie"
-  ]
+  ],
+  "saddle": true,
+  "armor": true
  },
  {
   "key": "camel",
@@ -642,7 +644,8 @@ export const MOBS = [
     "name": "Walk",
     "len": 1.5
    }
-  ]
+  ],
+  "saddle": true
  },
  {
   "key": "spider",

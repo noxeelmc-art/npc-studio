@@ -24,11 +24,12 @@ import { isStudioTempItem, purgeTempItems } from "./hotbar.js";
 import { startMountLoop, reapplyMobPoses } from "./mount.js";
 import { inFlyCam, flyCamLock, flyCamZoom } from "./flycam.js";
 import { applyPose, expandPreset, pushUndo } from "./rig.js";
-import { dropPlayer } from "./selection.js";
+import { dropPlayer, isProp } from "./selection.js";
+import { HORSE_ARMOR, HORSE_ARMOR_ITEMS, hasSaddle, setSaddle, getHorseArmor, setHorseArmor } from "./look.js";
 // import "./viewport.js"; // free look handlers: back on together with NPCS_FREELOOK
 import { restoreFog } from "./fog.js";
 import { ALL_POSES, QUICK_CYCLE } from "./poses.js";
-import { migrateV4, markV4 } from "./skins.js";
+import { migrateV4, markV4, mobOf } from "./skins.js";
 import { isCarryingHolo, dropHologram } from "./holo.js";
 
 // V3.1: only two items. Everything else lives in the editor (Baton) and its bottom bar.
@@ -195,6 +196,29 @@ safeOn(() => world.beforeEvents.itemUse, (ev) => {
   });
 }, "itemUse");
 
+/** Tap an NPC holding an item: saddle / horse armor on a horse, gear on anyone with hands. */
+function tapEquip(player, npc, held) {
+  if (isLocked(npc)) return msg(player, "§cThat NPC is locked.");
+  const id = held.typeId.replace("minecraft:", "");
+  const mob = mobOf(npc);
+  if (id === "saddle" && mob?.saddle) {
+    pushUndo(npc);
+    setSaddle(npc, !hasSaddle(npc));
+    sfx(player, "click");
+    return actionbar(player, hasSaddle(npc) ? "§aSaddle on." : "§7Saddle off.");
+  }
+  const armor = HORSE_ARMOR_ITEMS.indexOf(id);
+  if (armor > 0) {
+    if (!mob?.armor) return actionbar(player, "§cOnly horses wear horse armor.");
+    pushUndo(npc);
+    setHorseArmor(npc, getHorseArmor(npc) === armor ? 0 : armor);
+    sfx(player, "click");
+    return actionbar(player, getHorseArmor(npc) ? `§a${HORSE_ARMOR[armor]} horse armor on.` : "§7Horse armor off.");
+  }
+  if (isProp(npc) || (mob && mob.parts?.right_arm !== "Right arm")) return openManageMenu(player, npc); // animals / block props: their menu
+  quickEquip(player, npc, held, false);
+}
+
 // ---------- right-click directly on things ----------
 safeOn(() => world.beforeEvents.playerInteractWithEntity, (ev) => {
   const { player, target } = ev;
@@ -220,10 +244,11 @@ safeOn(() => world.beforeEvents.playerInteractWithEntity, (ev) => {
     const sneaking = player.isSneaking;
     system.run(() => {
       if (isInGizmo(player)) return;
-      if (sneaking && held && !TOOL_IDS.includes(held.typeId)) return quickEquip(player, target, held);
+      // V4.37 like an armor stand: tap while holding gear = it wears / holds it (Sneak + tap = the menu)
+      if (!sneaking && held && !TOOL_IDS.includes(held.typeId)) return tapEquip(player, target, held);
       if (held?.typeId === STAMP_ID) return stampCopy(player, target);
       if (held?.typeId === ROTATOR_ID) return rotateToMe(player, target);
-      if (!held || held.typeId === WAND_ID) openManageMenu(player, target);
+      if (!held || held.typeId === WAND_ID || sneaking) openManageMenu(player, target);
     });
   }
 }, "playerInteractWithEntity");

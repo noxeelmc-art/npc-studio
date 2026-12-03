@@ -27,10 +27,14 @@ const blockOf = (l) => ({ x: Math.floor(l.x), y: Math.floor(l.y), z: Math.floor(
 // =====================================================================================
 // Block & item props
 // =====================================================================================
+// [block id, the game's texture for its button] (block ids and texture names differ a lot)
 const BLOCK_SHORTCUTS = [
-  "grass_block", "dirt", "stone", "cobblestone", "oak_planks", "oak_log", "glass", "tnt", "sand", "gravel", "obsidian",
-  "diamond_block", "gold_block", "iron_block", "netherite_block", "crafting_table", "chest", "bookshelf", "barrel", "anvil",
-  "netherrack", "end_stone", "ice", "deepslate", "bedrock", "beacon"
+  ["grass_block", "grass_side_carried"], ["dirt", "dirt"], ["stone", "stone"], ["cobblestone", "cobblestone"], ["oak_planks", "planks_oak"],
+  ["oak_log", "log_oak"], ["glass", "glass"], ["tnt", "tnt_side"], ["sand", "sand"], ["gravel", "gravel"], ["obsidian", "obsidian"],
+  ["diamond_block", "diamond_block"], ["gold_block", "gold_block"], ["iron_block", "iron_block"], ["netherite_block", "netherite_block"],
+  ["crafting_table", "crafting_table_front"], ["chest", "chest_front"], ["bookshelf", "bookshelf"], ["barrel", "barrel_side"],
+  ["anvil", "anvil_top_damaged_0"], ["netherrack", "netherrack"], ["end_stone", "end_stone"], ["ice", "ice"],
+  ["deepslate", "deepslate/deepslate"], ["bedrock", "bedrock"], ["beacon", "beacon"]
 ];
 
 export function spawnProp(player, itemId) {
@@ -78,7 +82,7 @@ export function openPropMenu(player, back) {
       r.back(self).show(player);
     }, self)
   );
-  BLOCK_SHORTCUTS.forEach((b) => m.btn(b.replace(/_/g, " "), `textures/blocks/${b}`, () => spawnProp(player, `minecraft:${b}`)));
+  BLOCK_SHORTCUTS.forEach(([b, tex]) => m.btn(b.replace(/_/g, " "), `textures/blocks/${tex}`, () => spawnProp(player, `minecraft:${b}`)));
   if (back) m.back(back);
   m.show(player);
 }
@@ -87,22 +91,22 @@ export function openPropMenu(player, back) {
 // Particle props
 // =====================================================================================
 export const PARTICLES = [
-  ["Fire", "minecraft:basic_flame_particle"],
-  ["Soul Fire", "minecraft:blue_flame_particle"],
-  ["Campfire Smoke", "minecraft:campfire_smoke_particle"],
-  ["Hearts", "minecraft:heart_particle"],
-  ["Angry", "minecraft:villager_angry"],
-  ["Happy Sparkles", "minecraft:villager_happy"],
-  ["Crit Sparks", "minecraft:critical_hit_emitter"],
-  ["End Rod Glow", "minecraft:endrod"],
-  ["Totem Burst", "minecraft:totem_particle"],
-  ["Music Notes", "minecraft:note_particle"],
-  ["Explosion", "minecraft:large_explosion"],
-  ["Lava Pops", "minecraft:lava_particle"],
-  ["Snow", "minecraft:snowflake_particle"],
-  ["Electric Spark", "minecraft:electric_spark_particle"],
-  ["Dragon Breath", "minecraft:dragon_breath_trail"],
-  ["Soul", "minecraft:soul_particle"]
+  ["Fire", "minecraft:basic_flame_particle", "textures/items/blaze_powder"],
+  ["Soul Fire", "minecraft:blue_flame_particle", "textures/items/soul_campfire"],
+  ["Campfire Smoke", "minecraft:campfire_smoke_particle", "textures/items/campfire"],
+  ["Hearts", "minecraft:heart_particle", "textures/ui/heart_new"],
+  ["Angry", "minecraft:villager_angry", "textures/items/redstone_dust"],
+  ["Happy Sparkles", "minecraft:villager_happy", "textures/items/emerald"],
+  ["Crit Sparks", "minecraft:critical_hit_emitter", "textures/items/diamond_sword"],
+  ["End Rod Glow", "minecraft:endrod", "textures/blocks/end_rod"],
+  ["Totem Burst", "minecraft:totem_particle", "textures/items/totem"],
+  ["Music Notes", "minecraft:note_particle", "textures/items/record_cat"],
+  ["Explosion", "minecraft:large_explosion", "textures/items/gunpowder"],
+  ["Lava Pops", "minecraft:lava_particle", "textures/items/bucket_lava"],
+  ["Snow", "minecraft:snowflake_particle", "textures/items/snowball"],
+  ["Electric Spark", "minecraft:electric_spark_particle", "textures/items/copper_ingot"],
+  ["Dragon Breath", "minecraft:dragon_breath_trail", "textures/items/dragons_breath"],
+  ["Soul", "minecraft:soul_particle", "textures/blocks/soul_torch"]
 ];
 const PKEY = "npcstudio:particle_props";
 let particleCache;
@@ -121,16 +125,18 @@ export function openParticleMenu(player, back) {
   const list = particleProps();
   const near = list.filter((p) => p.dim === player.dimension.id && Math.hypot(p.x - player.location.x, p.z - player.location.z) < 48);
   const m = menu("Particle Props", `§7${near.length} near you. They play while a player is within 64 blocks.`);
-  PARTICLES.forEach(([name, id]) =>
-    m.btn(`+ ${name}`, ICON("plus"), () => {
+  m.section("add", "Place One (2 blocks in front of you)", ICON("plus"));
+  PARTICLES.forEach(([name, id, icon]) =>
+    m.btn(`Place ${name}`, icon ?? ICON("plus"), () => {
       const f = forward(player.getRotation().y);
       const p = { id, name, dim: player.dimension.id, x: player.location.x + f.x * 2, y: player.location.y + 1, z: player.location.z + f.z * 2, every: 4 };
       saveParticles([...particleProps(), p]);
       msg(player, `§aPlaced ${name}. §7It plays 2 blocks in front of where you stood.`);
       self();
-    })
+    }, { wide: true })
   );
   if (near.length) {
+    m.section("remove", "Remove", ICON("delete"));
     m.btn("§cRemove Nearest", ICON("delete"), () => {
       const all = particleProps();
       let best = -1, bd = Infinity;

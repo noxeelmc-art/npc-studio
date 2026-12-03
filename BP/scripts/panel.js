@@ -13,8 +13,8 @@ import { itemStateRow } from "./itemstate.js";
 import {
   isSneaking, setSneak, isLiving, setLiving, lookAtPlayer, flip, isOnFire, setOnFire, worldBright, setWorldBright, GAMERULES, ruleOn, setRule
 } from "./extras.js";
-import { menu, modal, msg, confirm, ICON, npcLabel, npcsNear, isLocked, setLocked, setEditorHooks, NPC_FAMILY } from "./core.js";
-import { BONES, focusUndo, getRot, setRot, getAnim, setAnim, getAnimFrame, setAnimFrame, readPose, applyPose, mirrorPose, pushUndo, undo, redo, historySize } from "./rig.js";
+import { menu, modal, msg, confirm, ICON, getNumInput, setNumInput, NUM_MODES, npcLabel, npcsNear, isLocked, setLocked, setEditorHooks, NPC_FAMILY } from "./core.js";
+import { BONES, focusUndo, getRot, setRot, getAnim, setAnim, getAnimFrame, setAnimFrame, isAnimPlaying, setAnimPlaying, ANIM_FRAMES, readPose, applyPose, mirrorPose, pushUndo, undo, redo, historySize } from "./rig.js";
 import { pickSkin, setSkin, skinLabel, npcHead, headIcon, pickModel, setModel, isCustomModel, isPlayerShaped, mobOf, pickMob, setMob, animList, animLabel, partLabel } from "./skins.js";
 import { openWardrobe, openSlotMenu, getEquip, equipIcon, SLOTS } from "./wardrobe.js";
 import { openPoseEditor, openPoseLibrary, openLoopAnims, startGizmo, poseWalkOn, setPoseWalk } from "./poseEditor.js";
@@ -42,7 +42,8 @@ import {
 import { openFxMenu } from "./fx.js";
 import {
   PARTS, isPartHidden, setPartHidden, isBodyInvisible, setBodyInvisible, isGlowing, setGlowing, getGlowColor, setGlowColor, glowLabel,
-  HURT_LEVELS, getHurtLevel, setHurtLevel, getVariant, setVariant, getOpacity, setOpacity, OPACITY
+  HURT_LEVELS, getHurtLevel, setHurtLevel, getVariant, setVariant, getOpacity, setOpacity, OPACITY,
+  HORSE_ARMOR, hasSaddle, setSaddle, getHorseArmor, setHorseArmor
 } from "./look.js";
 import { openHologramMenu } from "./holo.js";
 import { hasGravity, setGravity } from "./extras.js";
@@ -268,11 +269,13 @@ function displayTab(player, m, npc, self) {
   if (!model) m.toggle("Sneak", isSneaking(npc), () => (setSneak(npc, !isSneaking(npc)), self()));
   m.toggle("Living", isLiving(npc), () => (setLiving(npc, !isLiving(npc)), self()));
   m.field("Animation", animLabel(npc, anim), ICON("animate"), () => openLoopAnims(player, npc, self), anim ? () => setAnim(npc, 0) : undefined);
-  // Java's frame slider: freeze a mob's own animation on any frame (0 = keep playing)
-  const own = animList(npc).find((a) => a.value === anim && a.own);
-  if (own) {
-    const frames = Math.max(1, Math.round(own.len * 20));
-    m.slider("Frame", Math.min(getAnimFrame(npc), frames), { min: 0, max: frames, step: 1 }, (v) => setAnimFrame(npc, v));
+  // V4.37 (thumbnails): every animation stands still on the frame you pick; Play makes it move
+  if (anim) {
+    const own = animList(npc).find((a) => a.value === anim && a.own);
+    const frames = own ? Math.max(1, Math.round(own.len * 20)) : ANIM_FRAMES;
+    const playing = isAnimPlaying(npc);
+    m.toggle("Play", playing, () => (setAnimPlaying(npc, !playing), self()));
+    if (!playing) m.slider("Frame", Math.min(getAnimFrame(npc), frames), { min: 0, max: frames, step: 1 }, (v) => setAnimFrame(npc, v));
   }
   // custom 3D models from the player's own pack (Pack Builder website > Models)
   if (!mob) m.field("Custom", isCustomModel(npc) ? skinLabel(skinIdx) : "None", isCustomModel(npc) ? headIcon(skinIdx) : ICON("prop"), () =>
@@ -280,6 +283,15 @@ function displayTab(player, m, npc, self) {
     isCustomModel(npc) ? () => setModel(npc, 0) : undefined
   );
 
+  if (mob?.saddle || mob?.armor) {
+    // V4.37 rideable mobs: their own inventory, like Minecraft's horse screen
+    m.section("inv", "Inventory", ICON("equip"));
+    if (mob.saddle) m.toggle("Saddle", hasSaddle(npc), () => (setSaddle(npc, !hasSaddle(npc)), self()));
+    if (mob.armor) {
+      const a = getHorseArmor(npc);
+      m.cycle("Horse Armor", HORSE_ARMOR[a], (d) => setHorseArmor(npc, (a + d + HORSE_ARMOR.length) % HORSE_ARMOR.length));
+    }
+  }
   if (biped) {
     // animals can't hold or wear anything: no Inventory for them
     m.section("inv", "Inventory", ICON("equip"));
@@ -292,7 +304,8 @@ function displayTab(player, m, npc, self) {
 
   m.section("tr", "Transform", ICON("move"));
   const at = npc.location;
-  const move = () => openMoveMenu(player, npc, self);
+  // Manual mode (Pose › Tap a number): type X Y Z; Motion: the move menu
+  const move = () => (getNumInput(player) === 1 ? typePosition(player, npc, self) : openMoveMenu(player, npc, self));
   m.trio("Position", [at.x, at.y, at.z].map((v) => ({ text: (Math.round(v * 100) / 100).toFixed(2), fn: move })));
   transformRows(m, npc);
   m.trio("Look At", [
@@ -527,6 +540,7 @@ function worldTab(player, m, npc, self) {
   m.field("Playing on", deviceName(player), ICON("tools"), self);
   m.cycle("PC keybinds", KEY_MODES[getKeyMode(player)], (d) => setKeyMode(player, (getKeyMode(player) + d + 3) % 3));
   m.btn("Keybind Help", ICON("debug"), () => keyHelp(player, self));
+  m.choices("Tap a number", NUM_MODES.map((x) => x.split(" ")[0]), getNumInput(player), (i) => setNumInput(player, i));
   m.toggle("Baton opens Live Editor", !!player.getDynamicProperty("npcstudio:live_first"), () => (player.setDynamicProperty("npcstudio:live_first", !player.getDynamicProperty("npcstudio:live_first")), self()));
   m.section("time", "Time and weather", ICON("day"));
   timeRows(m, player, self);
@@ -603,4 +617,25 @@ function layersTab(player, m, npc, self) {
   m.section("photo", "Photo", ICON("photo"));
   m.btn("Layer Shot (3 photos)", ICON("layers"), () => layerShot(player, 0));
   m.btn("Photo Mode", ICON("photo"), () => photoMode(player));
+}
+
+/** Exact world position: X Y Z typed (tutorials give the numbers). */
+function typePosition(player, npc, back) {
+  const at = npc.location;
+  const f = modal("Position");
+  ["x", "y", "z"].forEach((k) => f.text(k, k.toUpperCase(), "0", String(Math.round(at[k] * 100) / 100)));
+  f.show(player, (v) => {
+    if (!npc.isValid) return back();
+    const n = (k) => {
+      const x = parseFloat(String(v[k] ?? "").replace(",", "."));
+      return Number.isFinite(x) ? x : at[k];
+    };
+    try {
+      pushUndo(npc);
+      npc.teleport({ x: n("x"), y: n("y"), z: n("z") });
+    } catch (e) {
+      msg(player, `§cCan't go there: ${e}`);
+    }
+    back();
+  }, back);
 }

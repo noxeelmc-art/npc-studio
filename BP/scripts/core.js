@@ -384,6 +384,13 @@ const HAS_DRAG = typeof ui.CustomForm === "function" && typeof ui.ObservableNumb
 // The world stays in full view while the NPC changes (Mojang's live form covers the whole screen and
 // no pack can move it). Turn left / right; Sneak or a Baton tap = done, Jump = back to where it was.
 const lookDrags = new Map(); // player.id -> state
+// V4.37 what tapping a number does: 0 Motion (look left / right to change it), 1 Manual (type the exact value)
+const NUM_KEY = "npcstudio:num_input";
+export const NUM_MODES = ["Motion (look)", "Manual (type)"];
+export const getNumInput = (player) => (Number(player?.getDynamicProperty?.(NUM_KEY) ?? 0) === 1 ? 1 : 0);
+export function setNumInput(player, m) {
+  player.setDynamicProperty(NUM_KEY, m === 1 ? 1 : undefined);
+}
 export const inLookDrag = (player) => lookDrags.has(player.id);
 export function endLookDrag(player, reopen = true) {
   const st = lookDrags.get(player.id);
@@ -526,16 +533,21 @@ export function menu(title, body) {
       leave = fn;
       return api;
     },
+    /** Show this screen again (after a form opened from it closes). */
+    again() {
+      again();
+    },
     section(id, text, icon) {
       section = id;
       rows.push({ kind: "hdr", id, text, icon });
       return api;
     },
-    btn(text, icon, fn) {
+    btn(text, icon, fn, opts) {
       const label = cleanLabel(text);
       // translated labels (skin names) are RawMessages: put the tag in front as plain text
       const tagged = typeof label === "string" ? PLAIN + (label || " ") : { rawtext: [{ text: PLAIN }, label] };
-      rows.push({ kind: "row", text: tagged, icon, fn, sec: section, plain: typeof label === "string" ? label : undefined });
+      // opts.wide: always a full row (never shares it with the next short button)
+      rows.push({ kind: "row", text: tagged, icon, fn, sec: section, plain: typeof label === "string" && !opts?.wide ? label : undefined });
       return api;
     },
     /** Up to 4 square tiles in one row: [{ icon, on, fn }] (inventory slots). */
@@ -585,7 +597,7 @@ export function menu(title, body) {
             again();
           }, again);
       // the number: look slider (world stays in view); the label: type an exact value
-      const exact = keep(() => (lookDrag(lastPlayer, label, v, min, max, step, unit, set, again) ? undefined : dragSlider(lastPlayer, label, v, min, max, step, unit, set, again) ? undefined : typed()));
+      const exact = keep(() => getNumInput(lastPlayer) === 1 ? typed() : (lookDrag(lastPlayer, label, v, min, max, step, unit, set, again) ? undefined : dragSlider(lastPlayer, label, v, min, max, step, unit, set, again) ? undefined : typed()));
       const typeIt = keep(typed);
       rows.push({
         kind: "row", text: SLIDE + label, fn: typeIt, sec: section,
