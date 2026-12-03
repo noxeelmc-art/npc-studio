@@ -1,6 +1,6 @@
 # NPC Studio — Changelog
 
-## V4 (4.38.0) — the Java-style update
+## V4 (4.39.0) — the Java-style update
 
 The biggest NPC Studio update yet. Bendable limbs, one gizmo for everything, mob animations,
 FX Lab, a Java-style panel, and full phone + PC support. No experiments needed.
